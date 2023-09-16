@@ -4,9 +4,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include "exemisc.h"
+
 
 #include "exe.h"
+#include "newexe.h"
+#include "exe386.h"
+
+#include "exemisc.h"
 
 int main(int argc, char *argv[])
 {
@@ -15,7 +19,7 @@ int main(int argc, char *argv[])
 
     EXEHDRINFO exehdrinfo = {0};
 
-    struct exe *headermz = {0};
+    struct exe_hdr *headermz = {0};
 
     // no args - print usage and exit
     if (argc == 1)
@@ -83,21 +87,35 @@ int main(int argc, char *argv[])
     printf("Input file       %s\n", exehdrinfo.infile);
     printf("Output file      %s\n", exehdrinfo.outfile);
 
+
+
+
+
+
+
+
+
     // open input file
     FILE *fp = fopen(exehdrinfo.infile, "rb");
     if (fp == NULL)
         return (1);
 
     // buffer to read in header
-    char *header = (char *)calloc(sizeof(struct exe), sizeof(char));
+    char *header = (char *)calloc(sizeof(struct exe_hdr), sizeof(char));
     if (header == NULL)
         return (1);
 
-    int read = fread(header, sizeof(char), sizeof(struct exe), fp);
+    int read = fread(header, sizeof(char), sizeof(struct exe_hdr), fp);
 
     headermz = (struct exe *)header;
 
-    printf("%c%c\n", headermz[0], headermz[1]);
+    if (headermz->e_magic == MZHDRID1 || headermz->e_magic == MZHDRID2)
+        exehdrinfo.MZHeader = 1;
+
+    if (exehdrinfo.MZHeader)
+        printf("MZ Found\n");
+    else
+        printf("MZ Not Found\n");
 
     // close up and get out
     fclose(fp);
