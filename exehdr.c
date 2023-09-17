@@ -68,11 +68,14 @@ int main(int argc, char *argv[])
 
         optind++;
 
+        printf("%d\n", strlen(exehdrinfo.indrive));
+        printf("%d\n", strlen(exehdrinfo.indir));
+
         if (optind != argc)
             // provide output file
             strncpy(exehdrinfo.outfile, argv[optind], strlen(argv[optind]));
         else
-            // need to make an output file
+            // need to make an output file -- !!! template - do I need output file?
             sprintf(exehdrinfo.outfile, "%s%s", exehdrinfo.infname, ".txt");
     }
     else
@@ -91,23 +94,36 @@ int main(int argc, char *argv[])
     printf("Input file       %s\n", exehdrinfo.infile);
     printf("Output file      %s\n", exehdrinfo.outfile);
 
-    findfiletype(&exehdrinfo);
+    // determine file type processing
+    findfiletype(&exehdrinfo); // need error catch
 
     if (exehdrinfo.MZHeader)
-        printf("MZ Signature Found\n");
+        printf("MZ Signature Found [e_lfarlc: 0x02x\n",
+               exehdrinfo.e_lfarlc);
     else
         printf("MZ Signature Not Found\n");
 
     if (exehdrinfo.hdrexttype)
     {
+        if (exehdrinfo.MZHeader && exehdrinfo.hdrexttype == UKHEADER)
+            printf("Probably a 16 bit DOS executable [e_lfarlc: 0x02x\n",
+                   exehdrinfo.e_lfarlc);
+
         if (exehdrinfo.hdrexttype == LXHEADER)
         {
             printf("LX File type\n");
             if (exehdrinfo.LXOnly)
                 printf("LX and no MZ\n");
         }
+
+        // not supported - yet if ever
         if (exehdrinfo.hdrexttype == NEHEADER)
+        {
             printf("NE File type\n");
+            if (exehdrinfo.NEOnly)
+                printf("NE and no MZ\n");
+        }
+
         if (exehdrinfo.hdrexttype == PEHEADER)
             printf("PE File type\n");
         if (exehdrinfo.hdrexttype == LEHEADER)
@@ -117,10 +133,11 @@ int main(int argc, char *argv[])
     }
     else
     {
-        printf("Error file type\n");
+        printf("File not an executable or unknown file type\n");
         return (1);
     }
 
+    // Enough of the playing around - I want to work on LX files
     if (exehdrinfo.hdrexttype == LXHEADER)
     {
         struct e32_exe *lxinfo = {0};
@@ -171,38 +188,77 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
 
     headermz = (struct exe_hdr *)header;
 
+    exehdrinfo->LXOnly = 0; // yeah, going to use this later, make sure 0
+
     if (headermz->e_magic == MZHDRID || headermz->e_magic == ZMHDRID)
         exehdrinfo->MZHeader = 1;
     else
     {
-        // I have not seen a LX file without MZ header but the docs (rev 11)
+        // I have not seen a LX file without MZ stub but the docs (rev 11)
         // states: "The LX module header may optionally be preceded by a DOS 2
         // compatible module header." Therefore, I assume an LX file can start
-        // without MZ. So ...
+        // without MZ. So ... just in case:
+        // set the header type, flag that it is LX only, and set an offset to
+        // 0 for future stuff.
         if (headermz->e_magic == LXHDRID)
         {
             exehdrinfo->hdrexttype = LXHEADER;
             exehdrinfo->LXOnly = 1;
+            exehdrinfo->exthdroffset = 0;
 
+            // close up and get out
+            fclose(fp);
             free(header);
+
             return (0);
         }
-        else
-            exehdrinfo->LXOnly = 0;
+
+        // Okay, this is a bit odd because I cannot find it in any
+        // docs, but the pmdll sources checks from NE being at the head
+        // of the file implying no MZ stub? Anyway, no harm - no foul,
+        // I will track it for reference because I probably will not
+        // play with NE files
+        if (headermz->e_magic == NEHDRID)
+        {
+            exehdrinfo->hdrexttype = NEHEADER;
+            exehdrinfo->NEOnly = 1;
+            exehdrinfo->exthdroffset = 0;
+
+            // close up and get out
+            fclose(fp);
+            free(header);
+
+            return (0);
+        }
 
         // Just for fun - is it ELF?
-        if (headermz->e_magic == LEHDRID &&
+        if (headermz->e_magic == ELHDRID &&
             header[2] == 'L' && header[2] == 'F')
         {
             exehdrinfo->hdrexttype = ELHEADER;
 
+            // close up and get out
+            fclose(fp);
             free(header);
+
             return (0);
         }
     }
 
     // the following reads in the actual type magic number
     // at the e_lfanew off set
+
+    // So ... in the INF: Executable-File Header Format doc it reads:
+    //
+    // The word at offset 18h [e_lfarlc in structure] in the old-style .EXE
+    // header contains the relative byte offset to the stub program's
+    // relocation table. If this offset is 40h, then the double word at
+    // offset 3Ch is assumed to be the relative byte offset from the
+    // beginning of the file to the beginning of the segmented executable
+    // header.
+    //
+    // I am going to track it just for reference
+    exehdrinfo->e_lfarlc = headermz->e_lfarlc;
 
     unsigned long typeid = 0; // holds the type for read
 
@@ -234,6 +290,7 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
         break;
     }
 
+    // save header offset
     exehdrinfo->exthdroffset = headermz->e_lfanew;
 
     // close up and get out
@@ -243,6 +300,18 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
     return (0);
 }
 
+/*************************************************************************
+ * Function:  getlxinfo( )
+ *
+ * Do a quick check of the input file to make sure it can be processed
+ *
+ * 1. Read in the file header
+ * 2. Seek to correct header position
+ * 3. Read LX header into buffer
+ *
+ * Return:    returns error code or 0 for all good
+ *************************************************************************/
+
 int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
     // open input file
@@ -251,17 +320,17 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
         return (1);
 
     if (exehdrinfo->LXOnly)
+        // seek for LX only
         fseek(fp, 0L, SEEK_SET);
     else
+        // seek for LX with MZ stub
         fseek(fp, exehdrinfo->exthdroffset, SEEK_SET);
 
+    // read in LX header
     fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
-
 
     printf("e32_cpu  %lu\n", lxinfo->e32_cpu);
     printf("e32_os  %lu\n", lxinfo->e32_os);
-
-
 
     return 0;
 }
