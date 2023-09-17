@@ -16,6 +16,7 @@ typedef unsigned short DWORD;
 #include "exemisc.h"
 
 int findfiletype(EXEHDRINFO *exehdrinfo);
+int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 
 int main(int argc, char *argv[])
 {
@@ -119,7 +120,21 @@ int main(int argc, char *argv[])
         printf("Error file type\n");
         return (1);
     }
-    
+
+    if (exehdrinfo.hdrexttype == LXHEADER)
+    {
+        struct e32_exe *lxinfo = {0};
+
+        // buffer to read in header
+        char *lxheader = (char *)calloc(sizeof(struct e32_exe), sizeof(char));
+        if (lxheader == NULL)
+            return (1);
+
+        lxinfo = (struct e32_exe *)lxheader;
+
+        getlxinfo(&exehdrinfo, lxinfo);
+    }
+
     printf("Done\n");
 
     return (0);
@@ -172,6 +187,8 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
             free(header);
             return (0);
         }
+        else
+            exehdrinfo->LXOnly = 0;
 
         // Just for fun - is it ELF?
         if (headermz->e_magic == LEHDRID &&
@@ -224,4 +241,27 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
     free(header);
 
     return (0);
+}
+
+int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
+{
+    // open input file
+    FILE *fp = fopen(exehdrinfo->infile, "rb");
+    if (fp == NULL)
+        return (1);
+
+    if (exehdrinfo->LXOnly)
+        fseek(fp, 0L, SEEK_SET);
+    else
+        fseek(fp, exehdrinfo->exthdroffset, SEEK_SET);
+
+    fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
+
+
+    printf("e32_cpu  %lu\n", lxinfo->e32_cpu);
+    printf("e32_os  %lu\n", lxinfo->e32_os);
+
+
+
+    return 0;
 }
