@@ -4,13 +4,18 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <malloc.h>
 
-
-#include "exe.h"
-#include "newexe.h"
+// not correct in exe386.h and not defined in basedev.h
+// bug report submitted 16 Sep 23
+#ifndef DWORD
+typedef unsigned long WORD;
+typedef unsigned short DWORD;
+#endif
 #include "exe386.h"
-
 #include "exemisc.h"
+
+int findfiletype(EXEHDRINFO *exehdrinfo);
 
 int main(int argc, char *argv[])
 {
@@ -18,8 +23,6 @@ int main(int argc, char *argv[])
     int ch = 0; // getopt variable
 
     EXEHDRINFO exehdrinfo = {0};
-
-    struct exe_hdr *headermz = {0};
 
     // no args - print usage and exit
     if (argc == 1)
@@ -87,16 +90,60 @@ int main(int argc, char *argv[])
     printf("Input file       %s\n", exehdrinfo.infile);
     printf("Output file      %s\n", exehdrinfo.outfile);
 
+    findfiletype(&exehdrinfo);
 
+    if (exehdrinfo.MZHeader)
+        printf("MZ Signature Found\n");
+    else
+        printf("MZ Signature Not Found\n");
 
+    if (exehdrinfo.hdrexttype)
+    {
+        if (exehdrinfo.hdrexttype == LXHEADER)
+        {
+            printf("LX File type\n");
+            if (exehdrinfo.LXOnly)
+                printf("LX and no MZ\n");
+        }
+        if (exehdrinfo.hdrexttype == NEHEADER)
+            printf("NE File type\n");
+        if (exehdrinfo.hdrexttype == PEHEADER)
+            printf("PE File type\n");
+        if (exehdrinfo.hdrexttype == LEHEADER)
+            printf("LE File type\n");
+        if (exehdrinfo.hdrexttype == ELHEADER)
+            printf("ELF File type\n");
+    }
+    else
+    {
+        printf("Error file type\n");
+        return (1);
+    }
+    
+    printf("Done\n");
 
+    return (0);
+}
 
+/*************************************************************************
+ * Function:  findfiletype( )
+ *
+ * Do a quick check of the input file to make sure it can be processed
+ *
+ * 1. Read in the file header
+ * 2. Check for MZ header/stub
+ * 3. Get offset to header type
+ * 4. Determine actual file type
+ *
+ * Return:    returns error code or 0 for all good
+ *************************************************************************/
 
-
-
+int findfiletype(EXEHDRINFO *exehdrinfo)
+{
+    struct exe_hdr *headermz = {0};
 
     // open input file
-    FILE *fp = fopen(exehdrinfo.infile, "rb");
+    FILE *fp = fopen(exehdrinfo->infile, "rb");
     if (fp == NULL)
         return (1);
 
@@ -105,17 +152,72 @@ int main(int argc, char *argv[])
     if (header == NULL)
         return (1);
 
-    int read = fread(header, sizeof(char), sizeof(struct exe_hdr), fp);
+    fread(header, sizeof(char), sizeof(struct exe_hdr), fp);
 
-    headermz = (struct exe *)header;
+    headermz = (struct exe_hdr *)header;
 
-    if (headermz->e_magic == MZHDRID1 || headermz->e_magic == MZHDRID2)
-        exehdrinfo.MZHeader = 1;
-
-    if (exehdrinfo.MZHeader)
-        printf("MZ Found\n");
+    if (headermz->e_magic == MZHDRID || headermz->e_magic == ZMHDRID)
+        exehdrinfo->MZHeader = 1;
     else
-        printf("MZ Not Found\n");
+    {
+        // I have not seen a LX file without MZ header but the docs (rev 11)
+        // states: "The LX module header may optionally be preceded by a DOS 2
+        // compatible module header." Therefore, I assume an LX file can start
+        // without MZ. So ...
+        if (headermz->e_magic == LXHDRID)
+        {
+            exehdrinfo->hdrexttype = LXHEADER;
+            exehdrinfo->LXOnly = 1;
+
+            free(header);
+            return (0);
+        }
+
+        // Just for fun - is it ELF?
+        if (headermz->e_magic == LEHDRID &&
+            header[2] == 'L' && header[2] == 'F')
+        {
+            exehdrinfo->hdrexttype = ELHEADER;
+
+            free(header);
+            return (0);
+        }
+    }
+
+    // the following reads in the actual type magic number
+    // at the e_lfanew off set
+
+    unsigned long typeid = 0; // holds the type for read
+
+    fseek(fp, headermz->e_lfanew, SEEK_SET);
+    fread(&typeid, sizeof(unsigned long), 1, fp);
+    if (ferror(fp))
+        return (1);
+
+    switch (typeid)
+    {
+    case LXHDRID:
+        exehdrinfo->hdrexttype = LXHEADER;
+        break;
+
+    case NEHDRID:
+        exehdrinfo->hdrexttype = NEHEADER;
+        break;
+
+    case PEHDRID:
+        exehdrinfo->hdrexttype = PEHEADER;
+        break;
+
+    case LEHDRID:
+        exehdrinfo->hdrexttype = LEHEADER;
+        break;
+
+    default:
+        exehdrinfo->hdrexttype = UKHEADER;
+        break;
+    }
+
+    exehdrinfo->exthdroffset = headermz->e_lfanew;
 
     // close up and get out
     fclose(fp);

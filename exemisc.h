@@ -5,31 +5,54 @@
 
 // #include <stdint.h>
 
-
 // Some reading suggests might be ZM rather than MZ
-// I assume these might be ine offs? 
+// I assume these might be ine offs?
 // magic ID value backwards
 
-#define MZHDRID1    EMAGIC
-#define MZHDRID2    0x4D5A
-#define NEHDRID     NEMAGIC// "NE" indicates the image is a 16-bit Windows executable
+#define MZHDRID 0x5A4D // MZ
+#define ZMHDRID 0x4D5A // ZM
+#define LXHDRID 0x584C // "LX" indicates IBM OS/2 16/32-bit Linear eXecutable Module Format
+#define NEHDRID 0x454E // "NE" indicates the image is a 16-bit Windows executable
+#define PEHDRID 0x4550 // "PE" followed by two zero bytes if the image is a PE32 or PE32+ (PE64)
+#define LEHDRID 0x454C // "LE" indicates the image is a 16-bit Virtual Device Driver (VXD)
+#define ELHDRID 0x457F // ELF executables start with the byte 7F followed by "ELF" (7F 45 4C 46).
 
-#define LXHDRID     E32MAGIC
-         
+#define UKHEADER 0
+#define MZHEADER 1
+#define LXHEADER 2
+#define NEHEADER 3
+#define PEHEADER 4
+#define LEHEADER 5
+#define ELHEADER 6
 
-#define UKHEADER    0
-#define MZHEADER    1
-#define LXHEADER    2
-#define NEHEADER    3
-#define PEHEADER    4
-#define LEHEADER    5
+// from newexe.h
+// #define ERES1WDS 0x0004
+#define ERES2WDS 0x000A
 
-
-// "PE" followed by two zero bytes if the image is a PE32 or PE32+ (PE64) 
-//    and is further determined by the "magic" in the NT Optional Header
-
-// "LE" indicates the image is a 16-bit Virtual Device Driver (VXD)
-// "LX" indicates IBM OS/2 16/32-bit Linear eXecutable Module Format
+struct exe_hdr // DOS 1, 2, 3 .EXE header
+{
+    unsigned short e_magic;          // 00 Magic number
+    unsigned short e_cblp;           // 02 Bytes on last page of file
+    unsigned short e_cp;             // 04 Pages in file
+    unsigned short e_crlc;           // 06 Relocations
+    unsigned short e_cparhdr;        // 08 Size of header in paragraphs
+    unsigned short e_minalloc;       // 0A Minimum extra paragraphs needed
+    unsigned short e_maxalloc;       // 0C Maximum extra paragraphs needed
+    unsigned short e_ss;             // 0E Initial (relative) SS value
+    unsigned short e_sp;             // 10 Initial SP value
+    unsigned short e_csum;           // 12 Checksum
+    unsigned short e_ip;             // 14 Initial IP value
+    unsigned short e_cs;             // 16 Initial (relative) CS value
+    unsigned short e_lfarlc;         // 18 File address of relocation table
+    unsigned short e_ovno;           // 1A Overlay number
+    unsigned long e_sym_tab;         // 1C offset of symbol table file
+    unsigned short e_flags;          // 20 old exe header flags
+    unsigned short e_res;            // 22 RESERVED WORDS
+    unsigned short e_oemid;          // 24 OEM identifier (for e_oeminfo)
+    unsigned short e_oeminfo;        // 26 OEM information; e_oemid specific
+    unsigned short e_res2[ERES2WDS]; // 28 RESERVED WORDS
+    long e_lfanew;                   // 3C File address of header
+};                                   // 40
 
 // Header of message file
 typedef struct _EXEHDRINFO
@@ -42,9 +65,10 @@ typedef struct _EXEHDRINFO
     char inext[_MAX_EXT];
     char outfile[CCHMAXPATH]; // output filename
 
-
     uint8_t MZHeader; // DOS file or DOS2 Stub
-
+    uint8_t LXOnly;
+    uint8_t hdrexttype;
+    uint32_t exthdroffset;
 } EXEHDRINFO;
 
 #endif
