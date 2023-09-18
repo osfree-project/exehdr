@@ -61,15 +61,12 @@ int main(int argc, char *argv[])
             exit(1);
 
         _splitpath(exehdrinfo.infile,
-                   exehdrinfo.indrive,
-                   exehdrinfo.indir,
+                   exehdrinfo.indrive, // will be 0 if not provided
+                   exehdrinfo.indir,   // will be 0 if not provided
                    exehdrinfo.infname,
                    exehdrinfo.inext);
 
         optind++;
-
-        printf("%d\n", strlen(exehdrinfo.indrive));
-        printf("%d\n", strlen(exehdrinfo.indir));
 
         if (optind != argc)
             // provide output file
@@ -106,7 +103,7 @@ int main(int argc, char *argv[])
     if (exehdrinfo.hdrexttype)
     {
         if (exehdrinfo.MZHeader && exehdrinfo.hdrexttype == UKHEADER)
-            printf("Probably a 16 bit DOS executable [e_lfarlc: 0x02x\n",
+            printf("Probably a 16 bit DOS executable [e_lfarlc]: 0x%02X\n",
                    exehdrinfo.e_lfarlc);
 
         if (exehdrinfo.hdrexttype == LXHEADER)
