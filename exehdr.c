@@ -34,7 +34,7 @@ int main(int argc, char *argv[])
     }
 
     // Get program arguments using getopt()
-    while ((ch = getopt(argc, argv, "vV")) != -1)
+    while ((ch = getopt(argc, argv, "s:S:vV")) != -1)
     {
         switch (ch)
         {
@@ -42,6 +42,11 @@ int main(int argc, char *argv[])
             break;
 
         case 'V':
+            break;
+
+        case 's':
+        case 'S':
+            printf("%s\n", optarg);
             break;
 
         default:
