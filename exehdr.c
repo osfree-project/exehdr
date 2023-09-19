@@ -18,6 +18,8 @@ typedef unsigned short DWORD;
 int findfiletype(EXEHDRINFO *exehdrinfo);
 int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 
+extern void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+
 int main(int argc, char *argv[])
 {
     int rc = 0; // return code
@@ -152,6 +154,8 @@ int main(int argc, char *argv[])
         lxinfo = (struct e32_exe *)lxheader;
 
         getlxinfo(&exehdrinfo, lxinfo);
+
+        displaylx(&exehdrinfo, lxinfo);
     }
 
     printf("Done\n");
