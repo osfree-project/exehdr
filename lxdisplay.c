@@ -54,6 +54,29 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
         break;
     }
 
+    switch (lxinfo->e32_os)
+    {
+    case OS_UNKNOWN:
+        printf("Operating System:  Unknown\n");
+        break;
+
+    case OS_OS2:
+        printf("Operating System:  OS/2\n");
+        break;
+
+    case OS_WINDOWS:
+        printf("Operating System:  Windows\n");
+        break;
+
+    case OS_DOS40X:
+        printf("Operating System:  DOS 4.0x\n");
+        break;
+
+    case OS_WIN386:
+        printf("Operating System:  Windows 386\n");
+        break;
+    }
+
     printf("in display\n");
     return;
 }
