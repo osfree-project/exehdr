@@ -62,11 +62,11 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     switch (lxinfo->e32_border)
     {
     case E32LEBO:
-        printf("Little Endian Byte Order\n");
+        printf("Little Endian\n");
         break;
 
     case E32BEBO:
-        printf("Big Endian Byte Order\n");
+        printf("Big Endian\n");
         break;
     }
 
@@ -102,6 +102,39 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
      *   |     +-------------------------------- Module not Loadable
      *   +-------------------------------------- Library Module
      */
+    /*
+     *  Format of E32_MFLAGS(x):
+     *
+     *  High word has the following format:
+     *
+     *  15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  - bit no
+     *                                    | |
+     *                                    | +--- Protected memory library module
+     *                                    +----- Device driver
+     */
+
+    printf("Module flags:  %lu\n", lxinfo->e32_mflags);
+
+    if (E32NOTP & lxinfo->e32_mflags)
+        printf("Library Module - used as NENOTP\n");
+
+    if (E32NOLOAD & lxinfo->e32_mflags)
+        printf("Module not Loadable\n");
+
+    if (E32PMAPI & lxinfo->e32_mflags)
+        printf("Uses PM Windowing API\n");
+
+
+
+
+    if (E32SYSDLL & lxinfo->e32_mflags)
+        printf("System DLL, Internal Fixups discarded\n");
+
+    if (E32MODEXE & lxinfo->e32_mflags)
+        printf("EXE type file\n");
+
+    if (E32MODDLL & lxinfo->e32_mflags)
+        printf("DLL type file\n");
 
     return;
 }

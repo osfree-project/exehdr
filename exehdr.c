@@ -102,7 +102,7 @@ int main(int argc, char *argv[])
     findfiletype(&exehdrinfo); // need error catch
 
     if (exehdrinfo.MZHeader)
-        printf("MZ Signature Found [e_lfarlc: 0x02x\n",
+        printf("MZ Signature Found [e_lfarlc]: 0x%02x\n",
                exehdrinfo.e_lfarlc);
     else
         printf("MZ Signature Not Found\n");

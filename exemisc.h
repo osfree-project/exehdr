@@ -25,6 +25,9 @@
 #define LEHEADER 5 // LE header (16 bit)?
 #define ELHEADER 6 // ELF header (32/64 bit)
 
+
+ 
+
 // from newexe.h
 // #define ERES1WDS 0x0004
 #define ERES2WDS 0x000A
