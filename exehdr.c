@@ -335,8 +335,5 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     // read in LX header
     fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
 
-    printf("e32_cpu  %lu\n", lxinfo->e32_cpu);
-    printf("e32_os  %lu\n", lxinfo->e32_os);
-
     return 0;
 }

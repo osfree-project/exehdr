@@ -16,29 +16,33 @@ typedef unsigned short DWORD;
 
 void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
+    printf("\nLX Information:\n\n");
 
-    switch (lxinfo->e32_border)
+    printf("Operating System:         ");
+    switch (lxinfo->e32_os)
     {
-    case E32LEBO:
-        printf("Big Endian Byte Order\n");
+    case OS_UNKNOWN:
+        printf("Unknown\n");
         break;
 
-    case E32BEBO:
-        printf("Big Endian Byte Order\n");
+    case OS_IBMOS2:
+        printf("OS/2\n");
+        break;
+
+    case OS_WINDOWS:
+        printf("Windows\n");
+        break;
+
+    case OS_DOS40X:
+        printf("DOS 4.0x\n");
+        break;
+
+    case OS_WIN386:
+        printf("Windows 386\n");
         break;
     }
 
-    switch (lxinfo->e32_worder)
-    {
-    case E32LEWO:
-        printf("Little Endian Word Order\n");
-        break;
-
-    case E32BEWO:
-        printf("Big Endian Word Order\n");
-        break;
-    }
-
+    printf("CPU Type:                 ");
     switch (lxinfo->e32_cpu)
     {
     case E32CPU286:
@@ -54,29 +58,50 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
         break;
     }
 
-    switch (lxinfo->e32_os)
+    printf("Byte Order:               ");
+    switch (lxinfo->e32_border)
     {
-    case OS_UNKNOWN:
-        printf("Operating System:  Unknown\n");
+    case E32LEBO:
+        printf("Little Endian Byte Order\n");
         break;
 
-    case OS_OS2:
-        printf("Operating System:  OS/2\n");
-        break;
-
-    case OS_WINDOWS:
-        printf("Operating System:  Windows\n");
-        break;
-
-    case OS_DOS40X:
-        printf("Operating System:  DOS 4.0x\n");
-        break;
-
-    case OS_WIN386:
-        printf("Operating System:  Windows 386\n");
+    case E32BEBO:
+        printf("Big Endian Byte Order\n");
         break;
     }
 
-    printf("in display\n");
+    printf("Word Order:               ");
+    switch (lxinfo->e32_worder)
+    {
+    case E32LEWO:
+        printf("Little Endian\n");
+        break;
+
+    case E32BEWO:
+        printf("Big Endian\n");
+        break;
+    }
+
+    printf("The EXE format level      %lu\n", lxinfo->e32_level);
+    printf("Module version            %lu\n", lxinfo->e32_ver);
+
+    /*
+     *  Format of E32_MFLAGS(x):
+     *
+     *  Low word has the following format:
+     *
+     *  15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  - bit no
+     *   |     |          | |     | | | |
+     *   |     |          | |     | | | +------- Per-Process Library Initialization
+     *   |     |          | |     | | +--------- SystemDLL (internal fixups discarded)
+     *   |     |          | |     | +----------- No Internal Fixups for Module in .EXE
+     *   |     |          | |     +------------- No External Fixups for Module in .EXE
+     *   |     |          | +------------------- Incompatible with PM Windowing
+     *   |     |          +--------------------- Compatible with PM Windowing
+     *   |     |                                 Uses PM Windowing API
+     *   |     +-------------------------------- Module not Loadable
+     *   +-------------------------------------- Library Module
+     */
+
     return;
 }
