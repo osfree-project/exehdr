@@ -113,28 +113,65 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
      *                                    +----- Device driver
      */
 
-    printf("Module flags:  %lu\n", lxinfo->e32_mflags);
+    printf("\nModule flags:  (0x%x)\n", lxinfo->e32_mflags);
 
     if (E32NOTP & lxinfo->e32_mflags)
-        printf("Library Module - used as NENOTP\n");
+        printf(" -Library Module - used as NENOTP\n");
 
     if (E32NOLOAD & lxinfo->e32_mflags)
-        printf("Module not Loadable\n");
+        printf(" -Module not Loadable\n");
 
     if (E32PMAPI & lxinfo->e32_mflags)
-        printf("Uses PM Windowing API\n");
+        printf(" -Uses PM Windowing API\n");
 
+    if (E32PMW & lxinfo->e32_mflags)
+        printf(" -Compatible with PM Windowing\n");
 
+    if (E32NOPMW & lxinfo->e32_mflags)
+        printf(" -Incompatible with PM Windowing\n");
 
+    if (E32NOEXTFIX & lxinfo->e32_mflags)
+        printf(" -NO External Fixups in .EXE\n");
+
+    if (E32NOINTFIX & lxinfo->e32_mflags)
+        printf(" -NO Internal Fixups in .EXE\n");
 
     if (E32SYSDLL & lxinfo->e32_mflags)
-        printf("System DLL, Internal Fixups discarded\n");
+        printf(" -System DLL, Internal Fixups discarded\n");
+
+    if (E32LIBINIT & lxinfo->e32_mflags)
+        printf(" -Per-Process Library Initialization\n");
+
+    if (E32LIBTERM & lxinfo->e32_mflags)
+        printf(" -Per-Process Library Termination\n");
+
+    if (E32APPMASK & lxinfo->e32_mflags)
+        printf(" -Application Type Mask\n");
+
+    if (E32PROTDLL & lxinfo->e32_mflags)
+        printf(" -Protected memory library module (1)\n");
+
+    if (E32DEVICE & lxinfo->e32_mflags)
+        printf(" -Device driver\n");
 
     if (E32MODEXE & lxinfo->e32_mflags)
-        printf("EXE type file\n");
+        printf(" -EXE type file\n");
 
     if (E32MODDLL & lxinfo->e32_mflags)
-        printf("DLL type file\n");
+        printf(" -DLL type file\n");
+
+    if (E32MODPROTDLL & lxinfo->e32_mflags)
+        printf(" -Protected memory library module (2)\n");
+
+    if (E32MODPDEV & lxinfo->e32_mflags)
+        printf(" -Physical device driver\n");
+
+    if (E32MODVDEV & lxinfo->e32_mflags)
+        printf(" -Virtual device driver\n");
+
+    if (E32MODMASK & lxinfo->e32_mflags)
+        printf(" -Module type mask\n");
+
 
     return;
 }

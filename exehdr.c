@@ -48,8 +48,22 @@ int main(int argc, char *argv[])
 
         case 's':
         case 'S':
-            printf("%s\n", optarg);
-            break;
+printf("%s\n", optarg);
+
+            // the old exehdr says not to use stack, but if
+            // you do it is the same as stackdos
+            if (strncmp(_strupr(optarg), "TACKDOS", 7)==0 ||
+            strncmp(_strupr(optarg), "TACK ", 5)==0)
+            {
+                printf("STACKDOS\n");
+                break;
+            }
+
+            if (strncmp(_strupr(optarg), "TACKOS2", 7)==0)
+            {
+                printf("STACKOS2\n");
+                break;
+            }
 
         default:
             printf("Bad args\n");
@@ -158,7 +172,7 @@ int main(int argc, char *argv[])
         displaylx(&exehdrinfo, lxinfo);
     }
 
-    printf("Done\n");
+    printf("\nDone\n");
 
     return (0);
 }
