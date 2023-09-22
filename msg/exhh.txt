@@ -1,0 +1,234 @@
+; ********** MKMSGD Message file decompiler **********
+;
+; Input filename           exhh.msg
+; MSG File Version:        2
+; Component Identifier:    EXH
+; Number of messages:      51
+; First message number:    1100
+;
+; ******************* Country Info *******************
+;
+; Bytes per character:       1
+; Country Code:              0
+; Language family ID:        0
+; Language version ID:       0
+; Number of codepages:       1
+; Codepage 1        0x352 (850)
+;
+; File name:                 exhh.msg
+;
+; ** No an extended header **
+;
+EXH
+EXH1100H: EXPLANATION: EXEHDR discovered an unknown signature in the
+header for the file.  The signature in the header of a file
+allows the operating system to identify the type of the
+executable module.  EXEHDR only recognizes signatures for DOS
+modules (5A4DH), 16-bit OS/2 and Windows modules (454EH), and
+32-bit OS/2 modules (584CH).
+
+ACTION: Make sure the file is not a DOS .com image, a 32-bit
+Windows image, or other unrecognized module format.
+EXH1101H: EXPLANATION: There was not enough space in the automatic data
+segment to accommodate the requested new heap size. The heap
+size has been adjusted to the maximum available space. This
+error only occurs for 16-bit OS/2 applications. If /HEAP or
+/STACKOS2 is used then the total size of DGROUP plus the heap
+plus the stack must be less than 64K. The heap will be
+assigned 64K-1-DGROUP-STACK.
+
+ACTION: EXEHDR issues this warning to indicate that it performed
+the .EXE file modification with a reduced HEAP value. Make sure
+the reduced value is acceptable.
+EXH1102H: EXPLANATION: There was not enough space in the automatic data
+segment to accommodate the requested new stack size. The stack
+size has been adjusted to the maximum available space. This
+error only occurs for 16-bit OS/2 applications. If /HEAP or
+/STACKOS2 is used then the total size of DGROUP plus the heap
+plus the stack must be less than 64K. This error occurs when
+the heap is zero. The stack will be assigned 64K-1-DGROUP.
+
+ACTION: EXEHDR issues this warning to indicate that it performed
+the .EXE file modification with a reduced STACK value. Make sure
+the reduced value is acceptable.
+EXH1103H: EXPLANATION: The second and third fields in the input DOS file
+header indicate a file size greater than the actual size of the
+file. This error occurs in DOS files only.
+
+ACTION: EXEHDR assumes the file has been corrupted and will not
+perform any modifications.
+EXH1104H: EXPLANATION: When the minimum allocation value and the maximum
+allocation value are both 0, the file cannot be modified. Both
+minimum and maximum allocation of 0 is not a legal value for a
+DOS header. This is a DOS header only error condition.
+
+ACTION: Change either /MIN or /MAX to a non-zero value.
+EXH1105H: EXPLANATION: If the minimum allocation is not enough to
+accommodate the stack (either the original stack request
+or the modified request), the minimum allocation value is
+adjusted.
+
+This error applies only to DOS programs.
+
+ACTION: This is a warning to indicate that EXEHDR has modified the
+/MIN value to create a legal DOS .EXE header. Make sure the new
+/MIN value is acceptable.
+EXH1106H: EXPLANATION: If the minimum allocation is greater than the
+maximum allocation, the maximum allocation value is adjusted.
+
+If a display of DOS header values is requested, the values shown
+will be the values after the packed file is expanded.
+
+This error applies only to DOS programs.
+
+ACTION: This is a to indicate warning that EXEHDR has modified the
+/MAX value to create a legal DOS .EXE header. Make sure the new
+/MAX value is acceptable.
+EXH1107H: EXPLANATION: While decoding run-time relocation records,
+EXEHDR found the end of the resident/nonresident name table.
+The .EXE file is probably corrupted.
+
+This error applies only to OS/2 and Windows programs.
+
+ACTION: The current version of EXEHDR will no longer issue this
+error. Therefore, report to IBM if you receive this error with
+the current version of EXEHDR.
+EXH1108H: EXPLANATION: EXEHDR cannot decode the information in the
+file header because the header is not in a standard format.
+The fixup relocation count is 0, which is not permitted.
+This error applies only to OS/2 and Windows programs.
+
+ACTION:
+EXH1109H: EXPLANATION: A command-line argument to EXEHDR contained
+an illegal value.
+
+ACTION: Retry the EXEHDR command with a correct option.
+EXH1110H: EXPLANATION: A command-line option for EXEHDR required a
+value, but the specified number was mistyped.
+
+ACTION: Retry the EXEHDR command with a correct option.
+EXH1111H: EXPLANATION: A command-line option for EXEHDR required a
+value, but no value was specified, or the specified value
+was in an illegal format for the given option.
+
+ACTION: Retry the EXEHDR command with a correct option.
+EXH1112H: EXPLANATION:
+A command-line option for EXEHDR required a value, but the
+specified number did not fall in the required decimal range.
+
+ACTION: The current version of EXEHDR will no longer issue this
+error. Therefore, report to IBM if you receive this error with
+the current version of EXEHDR.
+EXH1113H: EXPLANATION: A command-line option for EXEHDR required a
+value, but the specified number did not fall in the required
+hexadecimal range.
+
+ACTION: Retry the EXEHDR command with a correct option.
+EXH1114H: EXPLANATION: A command-line option for EXEHDR required a
+value, but nothing was specified. EXEHDR ignored the option.
+
+ACTION: Retry the EXEHDR command with a correct option.
+EXH1115H: EXPLANATION: A command-line option for EXEHDR was ignored.
+This error usually occurs with error U1116, unrecognized
+option.
+
+ACTION: Retry the EXEHDR command with a correct option.
+EXH1116H: EXPLANATION: A command-line option for EXEHDR was not
+recognized. This error usually occurs with either U1115,
+option ignored, or U1111, option requires value.
+
+ACTION: Retry the EXEHDR command with a correct option.
+EXH1117H: EXPLANATION: You are not permitted to enter the same option more
+than once.
+
+ACTION: Correct the command line by entering each option only once.
+EXH1118H: EXPLANATION: Certain options can not be used together. For instance,
+/STACK is deprecated and replace by /STACKDOS and /STACKOS2. You
+are not permitted to use /STACK in combination with the replacement
+options.
+
+ACTION: Remove the offending option.
+EXH1119H: EXPLANATION: The /STACK option should no longer be used.  Use the
+/STACKDOS and/or /STACKOS2 options instead. /STACK does not work on the
+LX 32-bit OS/2 binary files. Furthermore, on NE 16-bit OS/2 and Windows
+binary files it will attempt to change both the MZ DOS stub and the
+16-bit NE stack values. This is potentially dangerous because the 2
+stacks may have no relationship to each other. By changing one, you
+could accidently damage the other. To distinguish which stack you want
+to change use /STACKDOS or /STACKOS2. If you need to change both stacks,
+then use both the /STACKDOS and /STACKOS2 options.
+
+ACTION: Remove the /STACK option from your command line. Use the
+/STACKDOS and/or /STACKOS2 options instead.
+EXH1120H: EXPLANATION: No input file was specified on the EXEHDR command line.
+
+ACTION: Retry the EXEHDR command with a correct filename.
+EXH1121H: EXPLANATION:
+
+ACTION: The current version of EXEHDR will no longer issue this
+error. Therefore, report to IBM if you receive this error with
+the current version of EXEHDR.
+EXH1122H: EXPLANATION: The specified filename is longer than the
+allowable filename size. The current maximum size is 256
+characters.
+
+ACTION: Retry the EXEHDR command with a correct filename.
+EXH1123H: 
+EXH1124H: 
+EXH1125H: 
+EXH1126H: 
+EXH1127H: 
+EXH1128H: 
+EXH1129H: 
+EXH1130H: EXPLANATION: EXEHDR could not read the input file. Either
+the file is missing or the file attribute is set to prevent
+reading.
+
+ACTION: Make sure the file was correctly specified. If EXEHDR
+file modifying options are specified, make sure the file is
+read/write accessable. File modifying options require the
+ability to write to the file.
+EXH1131H: EXPLANATION: The input file specified on the EXEHDR command line was
+not a valid .EXE file.
+
+ACTION:
+EXH1132H: EXPLANATION: EXEHDR found an unexpected end-of-file condition while
+reading the .EXE file. The .EXE file is probably corrupt.
+
+ACTION:
+EXH1133H: EXPLANATION: An offset value in the executable header indicated the
+presence of an Import Procedure Names Table, but additional calculations
+determined that the length of the table was zero; the table is therefore
+non-existent.  The file is either corrupt, or was incorrectly generated
+by the linker.
+
+ACTION: Regenerate the module or contact the supplier of the module to obtain
+a repaired version.
+EXH1134H: EXPLANATION: The file is either corrupt, or was incorrectly generated by
+the linker.
+
+ACTION: Regenerate the module or contact the supplier of the module
+to obtain a repaired version.
+EXH1135H: 
+EXH1136H: 
+EXH1137H: 
+EXH1138H: 
+EXH1139H: 
+EXH1140H: EXPLANATION: There was not enough memory for EXEHDR to decode the header
+of the executable file.
+
+ACTION:
+EXH1141H: 
+EXH1142H: 
+EXH1143H: 
+EXH1144H: 
+EXH1145H: 
+EXH1146H: 
+EXH1147H: 
+EXH1148H: 
+EXH1149H: 
+EXH1150H: EXPLANATION: The "Module Version" field of the module header has not
+been established.
+
+ACTION: Use the MARKEXE tool with the SETVERSION option to establish
+an appropriate value for the Module Version field.

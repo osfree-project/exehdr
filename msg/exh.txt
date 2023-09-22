@@ -1,0 +1,77 @@
+; ********** MKMSGD Message file decompiler **********
+;
+; Input filename           exh.msg
+; MSG File Version:        2
+; Component Identifier:    EXH
+; Number of messages:      51
+; First message number:    1100
+;
+; ******************* Country Info *******************
+;
+; Bytes per character:       1
+; Country Code:              0
+; Language family ID:        0
+; Language version ID:       0
+; Number of codepages:       1
+; Codepage 1        0x352 (850)
+;
+; File name:                 exh.msg
+;
+; ** No an extended header **
+;
+EXH
+EXH1100E: invalid magic number %0
+EXH1101E: automatic data segment greater than 64K;
+correcting heap size
+EXH1102E: automatic data segment greater than 64K;
+correcting stack size
+EXH1103E: invalid .EXE file : actual length less than reported
+EXH1104E: cannot change load-high program
+EXH1105E: minimum allocation less than stack;
+correcting minimum
+EXH1106E: minimum allocation greater than maximum;
+correcting maximum
+EXH1107E: unexpected end of resident/nonresident name table
+EXH1108E: unknown format of relocation records
+EXH1109E: illegal value '%s'
+EXH1110E: malformed number %s
+EXH1111E: option requires value
+EXH1112E: value out of legal range %d - %d
+EXH1113E: value out of legal range %lxH - %lxH
+EXH1114E: missing option value; option %s ignored
+EXH1115E: option %s ignored
+EXH1116E: unrecognized option: %s
+EXH1117E: The same option has been used more than once
+EXH1118E: Invalid option combination %s
+EXH1119E: /STACK deprecated, use /STACKDOS and/or /STACKOS2
+EXH1120E: input file missing
+EXH1121E: command line too long: %s
+EXH1122E: input filename too long: %s
+EXH1123?: 
+EXH1124?: 
+EXH1125?: 
+EXH1126?: 
+EXH1127?: 
+EXH1128?: 
+EXH1129?: 
+EXH1130E: cannot read '%s'
+EXH1131E: not valid .EXE file
+EXH1132E: unexpected end-of-file
+EXH1133E: no Import Procedure Names Table
+EXH1134E: loop in internal fixup chain
+EXH1135?: 
+EXH1136?: 
+EXH1137?: 
+EXH1138?: 
+EXH1139?: 
+EXH1140E: out of memory
+EXH1141?: 
+EXH1142?: 
+EXH1143?: 
+EXH1144?: 
+EXH1145?: 
+EXH1146?: 
+EXH1147?: 
+EXH1148?: 
+EXH1149?: 
+EXH1150E: Not a valid module version value (%s)

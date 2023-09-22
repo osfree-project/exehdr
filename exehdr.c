@@ -1,10 +1,14 @@
 
+#define INCL_DOSMISC
+
 #include <os2.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdarg.h>
 #include <string.h>
 #include <unistd.h>
 #include <malloc.h>
+#include "version.h"
 
 // not correct in exe386.h and not defined in basedev.h
 // bug report submitted 16 Sep 23
@@ -17,8 +21,12 @@ typedef unsigned short DWORD;
 
 int findfiletype(EXEHDRINFO *exehdrinfo);
 int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+int exehdrmsg(unsigned long msgnum, int num_args, ...);
+
+void prgheading(void);
 
 extern void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+extern int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 
 int main(int argc, char *argv[])
 {
@@ -30,7 +38,7 @@ int main(int argc, char *argv[])
     // no args - print usage and exit
     if (argc == 1)
     {
-        // prgheading(); // display program heading
+        prgheading(); // display program heading
         // helpshort();
         exit(1);
     }
@@ -48,18 +56,18 @@ int main(int argc, char *argv[])
 
         case 's':
         case 'S':
-printf("%s\n", optarg);
+            printf("%s\n", optarg);
 
             // the old exehdr says not to use stack, but if
             // you do it is the same as stackdos
-            if (strncmp(_strupr(optarg), "TACKDOS", 7)==0 ||
-            strncmp(_strupr(optarg), "TACK ", 5)==0)
+            if (strncmp(_strupr(optarg), "TACKDOS", 7) == 0 ||
+                strncmp(_strupr(optarg), "TACK ", 5) == 0)
             {
                 printf("STACKDOS\n");
                 break;
             }
 
-            if (strncmp(_strupr(optarg), "TACKOS2", 7)==0)
+            if (strncmp(_strupr(optarg), "TACKOS2", 7) == 0)
             {
                 printf("STACKOS2\n");
                 break;
@@ -100,6 +108,7 @@ printf("%s\n", optarg);
     {
         // prgheading(); // display program heading
         // helpshort();
+        // exehdrmsg(1120, 0);
         exit(1);
     }
 
@@ -320,34 +329,43 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
     return (0);
 }
 
+void prgheading(void)
+{
+    printf("\nOperating System/2 Executable File Header Utility (EXEHDR) Clone\n");
+    printf("Version %s  Michael Greene <mikeos2@gmail.com>\n", SYSLVERSION);
+    printf("Compiled with Open Watcom %d.%d  %s\n", OWMAJOR, OWMINOR, __DATE__);
+}
+
 /*************************************************************************
- * Function:  getlxinfo( )
+ * Function:  exehdrmsg( )
  *
- * Do a quick check of the input file to make sure it can be processed
- *
- * 1. Read in the file header
- * 2. Seek to correct header position
- * 3. Read LX header into buffer
+ * So, I went to all that trouble fixing and updating mkmsgf and mkmsgd
+ * why not use them?
  *
  * Return:    returns error code or 0 for all good
  *************************************************************************/
 
-int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
+#define MSG_BUFFER 256
+
+int exehdrmsg(unsigned long msgnum, int num_args, ...)
 {
-    // open input file
-    FILE *fp = fopen(exehdrinfo->infile, "rb");
-    if (fp == NULL)
-        return (1);
+    char dataarea[MSG_BUFFER];
+    unsigned long msglen;
 
-    if (exehdrinfo->LXOnly)
-        // seek for LX only
-        fseek(fp, 0L, SEEK_SET);
-    else
-        // seek for LX with MZ stub
-        fseek(fp, exehdrinfo->exthdroffset, SEEK_SET);
+    int val = 0;
+    va_list ap;
 
-    // read in LX header
-    fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
+    va_start(ap, num_args);
+    for (int i = 0; i < num_args; i++)
+    {
+        val += va_arg(ap, int);
+    }
+    va_end(ap);
+
+    DosGetMessage(0, 0, dataarea, MSG_BUFFER,
+                  msgnum, "exh.msg", &msglen);
+
+    printf("%s\n", dataarea);
 
     return 0;
 }
