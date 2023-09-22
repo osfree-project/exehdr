@@ -24,6 +24,8 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 int exehdrmsg(unsigned long msgnum, int num_args, ...);
 
 void prgheading(void);
+void usagemsg(void);
+void helpmsg(void);
 
 extern void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 extern int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
@@ -39,12 +41,13 @@ int main(int argc, char *argv[])
     if (argc == 1)
     {
         prgheading(); // display program heading
+        usagemsg();
         // helpshort();
         exit(1);
     }
 
     // Get program arguments using getopt()
-    while ((ch = getopt(argc, argv, "s:S:vV")) != -1)
+    while ((ch = getopt(argc, argv, "?h:H:s:S:vV")) != -1)
     {
         switch (ch)
         {
@@ -72,6 +75,27 @@ int main(int argc, char *argv[])
                 printf("STACKOS2\n");
                 break;
             }
+
+            printf("Bad args\n");
+            exit(1);
+
+        case '?':
+        case 'h':
+        case 'H':
+            // handle heap option
+            if (strncmp(_strupr(optarg), "EA", 2) == 0 ||
+                strncmp(_strupr(optarg), "EAP ", 3) == 0)
+            {
+                printf("HEAP\n");
+                break;
+            }
+
+            // to make things easier - if not heap then help
+            prgheading(); // display program heading
+            usagemsg();   // short usage message
+            helpmsg();    // full option help
+
+            exit(0);
 
         default:
             printf("Bad args\n");
@@ -333,8 +357,47 @@ void prgheading(void)
 {
     printf("\nOperating System/2 Executable File Header Utility (EXEHDR) Clone\n");
     printf("Version %s  Michael Greene <mikeos2@gmail.com>\n", SYSLVERSION);
-    printf("Compiled with Open Watcom %d.%d  %s\n", OWMAJOR, OWMINOR, __DATE__);
+    printf("Compiled with Open Watcom %d.%d  %s\n\n", OWMAJOR, OWMINOR, __DATE__);
 }
+
+void usagemsg(void)
+{
+    printf("Usage: EXEHDR [options] filename...\n");
+}
+
+void helpmsg(void)
+{
+    printf("Valid options are:\n");
+    printf("        /?\n");
+    printf("        /HEAP:(0H - ffffH)\n");
+    printf("        /HELP\n");
+    printf("        /MAX:(0H - ffffH)\n");
+    printf("        /MIN:(0H - ffffH)\n");
+    printf("        /NEWFILES\n");
+    printf("        /NOLOGO\n");
+    printf("        /PMTYPE:(PM | VIO | NOVIO | WINDOWAPI | WINDOWCOMPAT | NOTWINDOWCOMPAT)\n");
+    printf("        /RESETERROR\n");
+    printf("        /STACKDOS:(0H - ffffH)\n");
+    printf("        /STACKOS2:(0H - ffffffffH)\n");
+    printf("        /VERBOSE\n");
+}
+
+/*
+Usage: EXEHDR [options] filename...
+Valid options are:
+        /?
+        /HEAP:(0H - ffffH)
+        /HELP
+        /MAX:(0H - ffffH)
+        /MIN:(0H - ffffH)
+        /NEWFILES
+        /NOLOGO
+        /PMTYPE:(PM | VIO | NOVIO | WINDOWAPI | WINDOWCOMPAT | NOTWINDOWCOMPAT)
+        /RESETERROR
+        /STACKDOS:(0H - ffffH)
+        /STACKOS2:(0H - ffffffffH)
+        /VERBOSE
+*/
 
 /*************************************************************************
  * Function:  exehdrmsg( )
