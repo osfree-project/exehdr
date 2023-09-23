@@ -47,15 +47,38 @@ int main(int argc, char *argv[])
     }
 
     // Get program arguments using getopt()
-    while ((ch = getopt(argc, argv, "?h:H:s:S:vV")) != -1)
+    while ((ch = getopt(argc, argv, "?h:H:n:N:p:P:s:S:vV")) != -1)
     {
         switch (ch)
         {
         case 'v':
-            break;
-
         case 'V':
             break;
+
+        case 'n':
+        case 'N':
+            // handle nologo option
+            if (strncmp(_strupr(optarg), "O", 2) == 0 ||
+                strncmp(_strupr(optarg), "OLOGO", 5) == 0)
+            {
+                printf("NOLOGO\n");
+                break;
+            }
+
+            printf("Bad args\n");
+            exit(1);
+
+        case 'p':
+        case 'P':
+            // handle pmtype option - p option alone not supported
+            if (strncmp(_strupr(optarg), "MTYPE", 5) == 0)
+            {
+                printf("PMTYPE\n");
+                break;
+            }  
+
+            printf("Bad args\n");
+            exit(1);        
 
         case 's':
         case 'S':
@@ -79,7 +102,6 @@ int main(int argc, char *argv[])
             printf("Bad args\n");
             exit(1);
 
-        case '?':
         case 'h':
         case 'H':
             // handle heap option
@@ -90,6 +112,7 @@ int main(int argc, char *argv[])
                 break;
             }
 
+        case '?':
             // to make things easier - if not heap then help
             prgheading(); // display program heading
             usagemsg();   // short usage message
