@@ -21,7 +21,7 @@ typedef unsigned short DWORD;
 
 int findfiletype(EXEHDRINFO *exehdrinfo);
 int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
-int exehdrmsg(unsigned long msgnum, int num_args, ...);
+int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
 
 void prgheading(void);
 void usagemsg(void);
@@ -37,6 +37,8 @@ int main(int argc, char *argv[])
 
     EXEHDRINFO exehdrinfo = {0};
 
+    exehdrinfo.verbose = 0;
+
     // no args - print usage and exit
     if (argc == 1)
     {
@@ -46,14 +48,52 @@ int main(int argc, char *argv[])
         exit(1);
     }
 
+    /*
+    Usage: EXEHDR [options] filename...
+    Valid options are:
+            /?
+            /HEAP:(0H - ffffH)
+            /HELP
+            /MAX:(0H - ffffH)
+            /MIN:(0H - ffffH)
+            /NEWFILES
+            /NOLOGO
+            /PMTYPE:(PM | VIO | NOVIO | WINDOWAPI | WINDOWCOMPAT | NOTWINDOWCOMPAT)
+            /RESETERROR
+            /STACKDOS:(0H - ffffH)
+            /STACKOS2:(0H - ffffffffH)
+            /VERBOSE
+    */
+
     // Get program arguments using getopt()
-    while ((ch = getopt(argc, argv, "?h:H:n:N:p:P:s:S:vV")) != -1)
+    while ((ch = getopt(argc, argv, "?h:H:n:m:M:N:p:P:r:R:s:S:vV")) != -1)
     {
         switch (ch)
         {
         case 'v':
         case 'V':
+            exehdrinfo.verbose += 1;
+            printf("VERBOSE\n");
             break;
+
+        case 'm':
+        case 'M':
+            // handle pmtype option - p option alone not supported
+            if (strncmp(_strupr(optarg), "AX", 2) == 0)
+            {
+                printf("MAX\n");
+                break;
+            }
+
+            // handle pmtype option - p option alone not supported
+            if (strncmp(_strupr(optarg), "IN", 2) == 0)
+            {
+                printf("MIN\n");
+                break;
+            }
+
+            exehdrmsg(1123, 1, 0);
+            exit(1);
 
         case 'n':
         case 'N':
@@ -65,25 +105,44 @@ int main(int argc, char *argv[])
                 break;
             }
 
-            printf("Bad args\n");
+            // handle newfiles option
+            if (strncmp(_strupr(optarg), "EWFILES", 7) == 0)
+            {
+                printf("NEWFILES\n");
+                break;
+            }
+
+            exehdrmsg(1123, 1, 0);
             exit(1);
 
         case 'p':
         case 'P':
-            // handle pmtype option - p option alone not supported
-            if (strncmp(_strupr(optarg), "MTYPE", 5) == 0)
+            // handle pmtype option
+            if (strncmp(_strupr(optarg), "MTYPE", 5) == 0 ||
+                strncmp(_strupr(optarg), ":", 1) == 0)
             {
                 printf("PMTYPE\n");
                 break;
-            }  
+            }
 
-            printf("Bad args\n");
-            exit(1);        
+            exehdrmsg(1123, 1, 0);
+            exit(1);
+
+        case 'r':
+        case 'R':
+            // handle RESETERROR option
+            if (strncmp(_strupr(optarg), "ESETERROR", 9) == 0 ||
+                strncmp(_strupr(optarg), "E", 1) == 0)
+            {
+                printf("RESETERROR\n");
+                break;
+            }
+
+            exehdrmsg(1123, 1, 0);
+            exit(1);
 
         case 's':
         case 'S':
-            printf("%s\n", optarg);
-
             // the old exehdr says not to use stack, but if
             // you do it is the same as stackdos
             if (strncmp(_strupr(optarg), "TACKDOS", 7) == 0 ||
@@ -99,7 +158,7 @@ int main(int argc, char *argv[])
                 break;
             }
 
-            printf("Bad args\n");
+            exehdrmsg(1123, 1, 0);
             exit(1);
 
         case 'h':
@@ -112,6 +171,12 @@ int main(int argc, char *argv[])
                 break;
             }
 
+            if (strncmp(_strupr(optarg), "ELP", 3) != 0)
+            {
+                exehdrmsg(1123, 1, 0);
+                exit(1);
+            }
+
         case '?':
             // to make things easier - if not heap then help
             prgheading(); // display program heading
@@ -121,10 +186,8 @@ int main(int argc, char *argv[])
             exit(0);
 
         default:
-            printf("Bad args\n");
+            exehdrmsg(1123, 1, 0);
             exit(1);
-            // ProgError(MKMSG_GETOPT_ERROR, "MKMSGD: Syntax error unknown option");
-            break;
         }
     }
 
@@ -134,7 +197,10 @@ int main(int argc, char *argv[])
         strncpy(exehdrinfo.infile, argv[optind], strlen(argv[optind]));
 
         if (access(exehdrinfo.infile, F_OK) != 0)
+        {
+            exehdrmsg(1130, 1, 0);
             exit(1);
+        }
 
         _splitpath(exehdrinfo.infile,
                    exehdrinfo.indrive, // will be 0 if not provided
@@ -153,10 +219,9 @@ int main(int argc, char *argv[])
     }
     else
     {
-        // prgheading(); // display program heading
-        // helpshort();
-        // exehdrmsg(1120, 0);
-        exit(1);
+        prgheading(); // display program heading
+        usagemsg();
+        exit(1); // better exh ?
     }
 
     // check input == output file
@@ -165,8 +230,8 @@ int main(int argc, char *argv[])
 
     // ************ done with args ************
 
-    printf("Input file       %s\n", exehdrinfo.infile);
-    printf("Output file      %s\n", exehdrinfo.outfile);
+    // printf("Input file       %s\n", exehdrinfo.infile);
+    // printf("Output file      %s\n", exehdrinfo.outfile);
 
     // determine file type processing
     findfiletype(&exehdrinfo); // need error catch
@@ -207,8 +272,8 @@ int main(int argc, char *argv[])
     }
     else
     {
-        printf("File not an executable or unknown file type\n");
-        return (1);
+        exehdrmsg(1124, 1, 0); // unknown file type
+        exit(1);
     }
 
     // Enough of the playing around - I want to work on LX files
@@ -405,23 +470,6 @@ void helpmsg(void)
     printf("        /VERBOSE\n");
 }
 
-/*
-Usage: EXEHDR [options] filename...
-Valid options are:
-        /?
-        /HEAP:(0H - ffffH)
-        /HELP
-        /MAX:(0H - ffffH)
-        /MIN:(0H - ffffH)
-        /NEWFILES
-        /NOLOGO
-        /PMTYPE:(PM | VIO | NOVIO | WINDOWAPI | WINDOWCOMPAT | NOTWINDOWCOMPAT)
-        /RESETERROR
-        /STACKDOS:(0H - ffffH)
-        /STACKOS2:(0H - ffffffffH)
-        /VERBOSE
-*/
-
 /*************************************************************************
  * Function:  exehdrmsg( )
  *
@@ -433,7 +481,7 @@ Valid options are:
 
 #define MSG_BUFFER 256
 
-int exehdrmsg(unsigned long msgnum, int num_args, ...)
+int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...)
 {
     char dataarea[MSG_BUFFER];
     unsigned long msglen;
@@ -450,6 +498,9 @@ int exehdrmsg(unsigned long msgnum, int num_args, ...)
 
     DosGetMessage(0, 0, dataarea, MSG_BUFFER,
                   msgnum, "exh.msg", &msglen);
+
+    if (hdrdisp)
+        prgheading();
 
     printf("%s\n", dataarea);
 

@@ -47,14 +47,16 @@ EXH1119E: /STACK deprecated, use /STACKDOS and/or /STACKOS2
 EXH1120E: input file missing
 EXH1121E: command line too long: %s
 EXH1122E: input filename too long: %s
-EXH1123?: 
-EXH1124?: 
+; my messages start here
+EXH1123E: invalid option (getopt)
+EXH1124E: File not an executable or unknown file type
 EXH1125?: 
 EXH1126?: 
 EXH1127?: 
 EXH1128?: 
 EXH1129?: 
-EXH1130E: cannot read '%s'
+; modified 1130 - remove %s
+EXH1130E: cannot read input file
 EXH1131E: not valid .EXE file
 EXH1132E: unexpected end-of-file
 EXH1133E: no Import Procedure Names Table

@@ -76,6 +76,8 @@ typedef struct _EXEHDRINFO
     char inext[_MAX_EXT];
     char outfile[CCHMAXPATH]; // output filename
 
+    uint8_t verbose; // verbose flag
+
     uint8_t MZHeader; // DOS file or DOS2 Stub
     uint8_t LXOnly;
     uint8_t NEOnly;
