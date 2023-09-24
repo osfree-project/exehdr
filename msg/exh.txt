@@ -50,11 +50,11 @@ EXH1122E: input filename too long: %s
 ; my messages start here
 EXH1123E: invalid option (getopt)
 EXH1124E: File not an executable or unknown file type
-EXH1125?: 
+EXH1125E: Memory allocation error %d 
 EXH1126?: 
 EXH1127?: 
-EXH1128?: 
-EXH1129?: 
+EXH1128E: input file read error %d 
+EXH1129E: cannot open input file 
 ; modified 1130 - remove %s
 EXH1130E: cannot read input file
 EXH1131E: not valid .EXE file

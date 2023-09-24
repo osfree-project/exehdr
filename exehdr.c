@@ -18,8 +18,9 @@ typedef unsigned short DWORD;
 #endif
 #include "exe386.h"
 #include "exemisc.h"
+#include "exeerr.h"
 
-int findfiletype(EXEHDRINFO *exehdrinfo);
+void findfiletype(EXEHDRINFO *exehdrinfo);
 int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
 
@@ -221,6 +222,7 @@ int main(int argc, char *argv[])
     {
         prgheading(); // display program heading
         usagemsg();
+        
         exit(1); // better exh ?
     }
 
@@ -230,14 +232,15 @@ int main(int argc, char *argv[])
 
     // ************ done with args ************
 
-    // printf("Input file       %s\n", exehdrinfo.infile);
-    // printf("Output file      %s\n", exehdrinfo.outfile);
-
-    // determine file type processing
+    // determine file type processing - any error exits from 
+    // function so return void
     findfiletype(&exehdrinfo); // need error catch
 
+    prgheading(); // display program heading
+    printf("Module:                         %s\n", exehdrinfo.infname);
+
     if (exehdrinfo.MZHeader)
-        printf("MZ Signature Found [e_lfarlc]: 0x%02x\n",
+        printf("\nMZ Signature Found [e_lfarlc]: 0x%02x\n",
                exehdrinfo.e_lfarlc);
     else
         printf("MZ Signature Not Found\n");
@@ -284,7 +287,10 @@ int main(int argc, char *argv[])
         // buffer to read in header
         char *lxheader = (char *)calloc(sizeof(struct e32_exe), sizeof(char));
         if (lxheader == NULL)
-            return (1);
+        {
+            exehdrmsg(MEMALLOCERR, 1, 1, __LINE__);
+            exit(1);
+        }
 
         lxinfo = (struct e32_exe *)lxheader;
 
@@ -311,22 +317,34 @@ int main(int argc, char *argv[])
  * Return:    returns error code or 0 for all good
  *************************************************************************/
 
-int findfiletype(EXEHDRINFO *exehdrinfo)
+void findfiletype(EXEHDRINFO *exehdrinfo)
 {
     struct exe_hdr *headermz = {0};
 
     // open input file
     FILE *fp = fopen(exehdrinfo->infile, "rb");
     if (fp == NULL)
-        return (1);
+    {
+        exehdrmsg(FILEOPENERR, 1, 1, __LINE__);
+        exit(1);
+    }
 
     // buffer to read in header
     char *header = (char *)calloc(sizeof(struct exe_hdr), sizeof(char));
     if (header == NULL)
-        return (1);
+    {
+        exehdrmsg(MEMALLOCERR, 1, 1, __LINE__);
+        exit(1);
+    }
 
     fread(header, sizeof(char), sizeof(struct exe_hdr), fp);
+    if (ferror(fp))
+    {
+        exehdrmsg(FILEREADERR, 1, 1, __LINE__);
+        exit(1);
+    }
 
+    // set the structure to the memory buffer
     headermz = (struct exe_hdr *)header;
 
     exehdrinfo->LXOnly = 0; // yeah, going to use this later, make sure 0
@@ -351,7 +369,7 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
             fclose(fp);
             free(header);
 
-            return (0);
+            return;
         }
 
         // Okay, this is a bit odd because I cannot find it in any
@@ -369,7 +387,7 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
             fclose(fp);
             free(header);
 
-            return (0);
+            return;
         }
 
         // Just for fun - is it ELF?
@@ -382,7 +400,7 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
             fclose(fp);
             free(header);
 
-            return (0);
+            return;
         }
     }
 
@@ -404,9 +422,18 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
     unsigned long typeid = 0; // holds the type for read
 
     fseek(fp, headermz->e_lfanew, SEEK_SET);
+    if (ferror(fp))
+    {
+        exehdrmsg(FILESEEKERR, 1, 1, __LINE__);
+        exit(1);
+    }
+
     fread(&typeid, sizeof(unsigned long), 1, fp);
     if (ferror(fp))
-        return (1);
+    {
+        exehdrmsg(FILEREADERR, 1, 1, __LINE__);
+        exit(1);
+    }
 
     switch (typeid)
     {
@@ -438,8 +465,12 @@ int findfiletype(EXEHDRINFO *exehdrinfo)
     fclose(fp);
     free(header);
 
-    return (0);
+    return;
 }
+
+/*
+ * Program header - version info in version.h
+ */
 
 void prgheading(void)
 {
@@ -448,10 +479,18 @@ void prgheading(void)
     printf("Compiled with Open Watcom %d.%d  %s\n\n", OWMAJOR, OWMINOR, __DATE__);
 }
 
+/*
+ * The simple usage message
+ */
+
 void usagemsg(void)
 {
     printf("Usage: EXEHDR [options] filename...\n");
 }
+
+/*
+ * Help message - matches original exehdr
+ */
 
 void helpmsg(void)
 {
@@ -483,26 +522,33 @@ void helpmsg(void)
 
 int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...)
 {
+    unsigned long rc;
+
     char dataarea[MSG_BUFFER];
+
+    int *ivtable[9]; // plan for max
     unsigned long msglen;
 
     int val = 0;
     va_list ap;
 
-    va_start(ap, num_args);
-    for (int i = 0; i < num_args; i++)
-    {
-        val += va_arg(ap, int);
-    }
-    va_end(ap);
-
-    DosGetMessage(0, 0, dataarea, MSG_BUFFER,
-                  msgnum, "exh.msg", &msglen);
+    // need check >9 num_args ?
+    /*
+        va_start(ap, num_args);
+        for (int i = 0; i < num_args; i++)
+        {
+            printf("%d\n", va_arg(ap, int));
+        }
+        va_end(ap);
+    */
+    rc = DosGetMessage(0, (unsigned long)num_args, dataarea, MSG_BUFFER,
+                       msgnum, "exh.msg", &msglen);
 
     if (hdrdisp)
         prgheading();
 
-    printf("%s\n", dataarea);
+    if (rc == 0)
+        printf("%s\n", dataarea);
 
     return 0;
 }
