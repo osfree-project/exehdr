@@ -20,13 +20,10 @@
 #define UKHEADER 0 // No extendend header
 #define MZHEADER 1 // MZ header or MZ stub (16 bit)
 #define LXHEADER 2 // LX header (16/32 bit)
-#define NEHEADER 3 // NE header (16 bit)
+#define NEHEADER 3 // NE header (16 bit) really, ADD files have NE in main magic num
 #define PEHEADER 4 // PE header (32/64 bit)
 #define LEHEADER 5 // LE header (16 bit)?
 #define ELHEADER 6 // ELF header (32/64 bit)
-
-
- 
 
 // from newexe.h
 // #define ERES1WDS 0x0004
@@ -59,11 +56,6 @@ struct exe_hdr // DOS 1, 2, 3 .EXE header
     long e_lfanew;                   // 3C File address of header (LX/PE ...)
 };
 
-#define OS_UNKNOWN 0x0000 // Unknown (any "new-format" OS)
-#define OS_IBMOS2 0x0001  // OS2
-#define OS_WINDOWS 0x0002 // Windows
-#define OS_DOS40X 0x0003  // DOS 4.x
-#define OS_WIN386 0x0004  // Windows 386
 
 // Header of message file
 typedef struct _EXEHDRINFO
@@ -78,11 +70,19 @@ typedef struct _EXEHDRINFO
 
     uint8_t verbose; // verbose flag
 
-    uint8_t MZHeader; // DOS file or DOS2 Stub
-    uint8_t LXOnly;
-    uint8_t NEOnly;
-    uint8_t hdrexttype;
+    uint8_t MZHeader; // DOS file or DOS2 Stub present
+    uint8_t MZOnly;   // DOS file, no extended
+    uint8_t LXOnly;   // LX without stub
+    uint8_t NEOnly;   // NE without stub
+
+    uint8_t hdrexttype; // type of extended header
     uint32_t exthdroffset;
+
+    // LX stuff
+    uint8_t ostype;
+    uint8_t cpureq;
+    uint8_t moduletype;
+    uint8_t pmcompat;
 
     unsigned short e_lfarlc;
 

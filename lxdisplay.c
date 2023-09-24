@@ -13,20 +13,61 @@ typedef unsigned short DWORD;
 #endif
 #include "exe386.h"
 #include "exemisc.h"
+#include "lxmisc.h"
 
 void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
     printf("\nLX Information:\n\n");
 
-    printf("Operating System:         ");
-    switch (lxinfo->e32_os)
+    // printf("Header type:                    ");
+    printf("Module type: (%d)                ", exehdrinfo->moduletype);
+
+    switch (exehdrinfo->moduletype)
+    {
+    // not sure about this one
+    case LXPROT1:
+        printf("Protected memory library module (1)\n");
+        break;
+
+    // not sure about this one
+    case LXPROT2:
+        printf("Protected memory library module (2)\n");
+        break;
+
+    case LXEXE:
+        printf("Program module (EXE)\n");
+        break;
+
+    case LXDLL:
+        printf("Library module (DLL)\n");
+        break;
+
+    case LXPDD:
+        printf("Physical Device Driver module\n");
+        break;
+
+    case LXVDD:
+        printf("Virtual Device Driver module\n");
+        break;
+
+    case LXDLD:
+        printf("DLD module\n");
+        break;
+
+    default:
+        printf("Module type: something went wrong\n");
+    }
+
+    // display OS type
+    printf("Operating System:               ");
+    switch (exehdrinfo->ostype)
     {
     case OS_UNKNOWN:
         printf("Unknown\n");
         break;
 
     case OS_IBMOS2:
-        printf("OS/2\n");
+        printf("Operating Sysytem/2\n");
         break;
 
     case OS_WINDOWS:
@@ -42,8 +83,33 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
         break;
     }
 
-    printf("CPU Type:                 ");
-    switch (lxinfo->e32_cpu)
+    // display PMTYPE - exe only? I am going to filter on
+    // not being a dll to verify a PDD/VDD/DLD if I find one
+    if (exehdrinfo->moduletype != LXDLL)
+    {
+        printf("PM Type:                        ");
+        switch (exehdrinfo->pmcompat)
+        {
+        case PMNONE:
+            printf("Incompatible with PM windowing\n");
+            break;
+
+        case PMCOMP:
+            printf("Compatible with PM windowing\n");
+            break;
+
+        case PMAPI:
+            printf("Uses PM windowing API\n");
+            break;
+
+        default:
+            printf("PM Error -- better check this Mike\n");
+        }
+    }
+
+    // CPU compatability
+    printf("CPU Type:                       ");
+    switch (exehdrinfo->cpureq)
     {
     case E32CPU286:
         printf("Intel 80286 or upwardly compatibile\n");
@@ -58,7 +124,10 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
         break;
     }
 
-    printf("Byte Order:               ");
+    printf("\n");
+
+    // byte order - pretty sure we know this one
+    printf("Byte Order:                     ");
     switch (lxinfo->e32_border)
     {
     case E32LEBO:
@@ -70,7 +139,8 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
         break;
     }
 
-    printf("Word Order:               ");
+    // word order - pretty sure we know this one
+    printf("Word Order:                     ");
     switch (lxinfo->e32_worder)
     {
     case E32LEWO:
@@ -85,50 +155,11 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     printf("The EXE format level      %lu\n", lxinfo->e32_level);
     printf("Module version            %lu\n", lxinfo->e32_ver);
 
-    /*
-     *  Format of E32_MFLAGS(x):
-     *
-     *  Low word has the following format:
-     *
-     *  15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  - bit no
-     *   |     |          | |     | | | |
-     *   |     |          | |     | | | +------- Per-Process Library Initialization
-     *   |     |          | |     | | +--------- SystemDLL (internal fixups discarded)
-     *   |     |          | |     | +----------- No Internal Fixups for Module in .EXE
-     *   |     |          | |     +------------- No External Fixups for Module in .EXE
-     *   |     |          | +------------------- Incompatible with PM Windowing
-     *   |     |          +--------------------- Compatible with PM Windowing
-     *   |     |                                 Uses PM Windowing API
-     *   |     +-------------------------------- Module not Loadable
-     *   +-------------------------------------- Library Module
-     */
-    /*
-     *  Format of E32_MFLAGS(x):
-     *
-     *  High word has the following format:
-     *
-     *  15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  - bit no
-     *                                    | |
-     *                                    | +--- Protected memory library module
-     *                                    +----- Device driver
-     */
-
-    printf("\nModule flags:  (0x%x)\n", lxinfo->e32_mflags);
-
     if (E32NOTP & lxinfo->e32_mflags)
         printf(" -Library Module - used as NENOTP\n");
 
     if (E32NOLOAD & lxinfo->e32_mflags)
         printf(" -Module not Loadable\n");
-
-    if (E32PMAPI & lxinfo->e32_mflags)
-        printf(" -Uses PM Windowing API\n");
-
-    if (E32PMW & lxinfo->e32_mflags)
-        printf(" -Compatible with PM Windowing\n");
-
-    if (E32NOPMW & lxinfo->e32_mflags)
-        printf(" -Incompatible with PM Windowing\n");
 
     if (E32NOEXTFIX & lxinfo->e32_mflags)
         printf(" -NO External Fixups in .EXE\n");
@@ -145,33 +176,14 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     if (E32LIBTERM & lxinfo->e32_mflags)
         printf(" -Per-Process Library Termination\n");
 
-    if (E32APPMASK & lxinfo->e32_mflags)
-        printf(" -Application Type Mask\n");
-
     if (E32PROTDLL & lxinfo->e32_mflags)
         printf(" -Protected memory library module (1)\n");
 
     if (E32DEVICE & lxinfo->e32_mflags)
         printf(" -Device driver\n");
 
-    if (E32MODEXE & lxinfo->e32_mflags)
-        printf(" -EXE type file\n");
-
-    if (E32MODDLL & lxinfo->e32_mflags)
-        printf(" -DLL type file\n");
-
     if (E32MODPROTDLL & lxinfo->e32_mflags)
         printf(" -Protected memory library module (2)\n");
-
-    if (E32MODPDEV & lxinfo->e32_mflags)
-        printf(" -Physical device driver\n");
-
-    if (E32MODVDEV & lxinfo->e32_mflags)
-        printf(" -Virtual device driver\n");
-
-    if (E32MODMASK & lxinfo->e32_mflags)
-        printf(" -Module type mask\n");
-
 
     return;
 }
