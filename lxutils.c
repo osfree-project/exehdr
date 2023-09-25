@@ -68,6 +68,13 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     exehdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
 
+    exehdrinfo->mpages = lxinfo->e32_mpages;
+    exehdrinfo->startobj = lxinfo->e32_startobj;
+    exehdrinfo->eip = lxinfo->e32_eip;
+    exehdrinfo->stackobj = lxinfo->e32_stackobj;
+    exehdrinfo->esp = lxinfo->e32_esp;
+
+
     fclose(fp);
 
     return 0;

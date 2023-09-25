@@ -141,64 +141,38 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 
     printf("\n");
 
-    // byte order - pretty sure we know this one
-    printf("Byte Order:                     ");
-    switch (lxinfo->e32_border)
+    // just extra display only if verbose
+    if (exehdrinfo->verbose)
     {
-    case E32LEBO:
-        printf("Little Endian\n");
-        break;
+        // byte order - pretty sure we know this one
+        printf("Byte Order:                     ");
+        switch (lxinfo->e32_border)
+        {
+        case E32LEBO:
+            printf("Little Endian\n");
+            break;
 
-    case E32BEBO:
-        printf("Big Endian\n");
-        break;
-    }
+        case E32BEBO:
+            printf("Big Endian\n");
+            break;
+        }
 
-    // word order - pretty sure we know this one
-    printf("Word Order:                     ");
-    switch (lxinfo->e32_worder)
-    {
-    case E32LEWO:
-        printf("Little Endian\n");
-        break;
+        // word order - pretty sure we know this one
+        printf("Word Order:                     ");
+        switch (lxinfo->e32_worder)
+        {
+        case E32LEWO:
+            printf("Little Endian\n");
+            break;
 
-    case E32BEWO:
-        printf("Big Endian\n");
-        break;
+        case E32BEWO:
+            printf("Big Endian\n");
+            break;
+        }
     }
 
     printf("The EXE format level      %lu\n", lxinfo->e32_level);
     printf("Module version            %lu\n", lxinfo->e32_ver);
-
-    if (E32NOTP & lxinfo->e32_mflags)
-        printf(" -Library Module - used as NENOTP\n");
-
-    if (E32NOLOAD & lxinfo->e32_mflags)
-        printf(" -Module not Loadable\n");
-
-    if (E32NOEXTFIX & lxinfo->e32_mflags)
-        printf(" -NO External Fixups in .EXE\n");
-
-    if (E32NOINTFIX & lxinfo->e32_mflags)
-        printf(" -NO Internal Fixups in .EXE\n");
-
-    if (E32SYSDLL & lxinfo->e32_mflags)
-        printf(" -System DLL, Internal Fixups discarded\n");
-
-    if (E32LIBINIT & lxinfo->e32_mflags)
-        printf(" -Per-Process Library Initialization\n");
-
-    if (E32LIBTERM & lxinfo->e32_mflags)
-        printf(" -Per-Process Library Termination\n");
-
-    if (E32PROTDLL & lxinfo->e32_mflags)
-        printf(" -Protected memory library module (1)\n");
-
-    if (E32DEVICE & lxinfo->e32_mflags)
-        printf(" -Device driver\n");
-
-    if (E32MODPROTDLL & lxinfo->e32_mflags)
-        printf(" -Protected memory library module (2)\n");
 
     return;
 }

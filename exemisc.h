@@ -56,7 +56,6 @@ struct exe_hdr // DOS 1, 2, 3 .EXE header
     long e_lfanew;                   // 3C File address of header (LX/PE ...)
 };
 
-
 // Header of message file
 typedef struct _EXEHDRINFO
 {
@@ -80,17 +79,22 @@ typedef struct _EXEHDRINFO
     unsigned short e_lfarlc;
 
     // LX stuff
-    uint8_t ostype;
-    uint8_t cpureq;
-    uint8_t moduletype;
-    uint8_t pmcompat;
-    uint8_t noextfix;
-    uint8_t nointfix;
-    uint8_t sysdll;
-    uint8_t procinit;
-    uint8_t procterm;
-    uint8_t noload;
-    uint8_t mpunsafe;
+    uint8_t ostype;     // OS type
+    uint8_t cpureq;     // CPU type
+    uint8_t moduletype; // Module version
+    uint8_t pmcompat;   // MFlags : PMtype
+    uint8_t noextfix;   // MFlags :
+    uint8_t nointfix;   // MFlags :
+    uint8_t sysdll;     // MFlags :
+    uint8_t procinit;   // MFlags :
+    uint8_t procterm;   // MFlags :
+    uint8_t noload;     // MFlags :
+    uint8_t mpunsafe;   // MFlags :
+    uint32_t mpages;    // Module # pages
+    uint32_t startobj;  // Object # for instruction pointer
+    uint32_t eip;       // Extended instruction pointer
+    uint32_t stackobj;  // Object # for stack pointer
+    uint32_t esp;       // Extended stack pointer
 
 } EXEHDRINFO;
 
