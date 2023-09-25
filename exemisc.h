@@ -77,14 +77,20 @@ typedef struct _EXEHDRINFO
 
     uint8_t hdrexttype; // type of extended header
     uint32_t exthdroffset;
+    unsigned short e_lfarlc;
 
     // LX stuff
     uint8_t ostype;
     uint8_t cpureq;
     uint8_t moduletype;
     uint8_t pmcompat;
-
-    unsigned short e_lfarlc;
+    uint8_t noextfix;
+    uint8_t nointfix;
+    uint8_t sysdll;
+    uint8_t procinit;
+    uint8_t procterm;
+    uint8_t noload;
+    uint8_t mpunsafe;
 
 } EXEHDRINFO;
 

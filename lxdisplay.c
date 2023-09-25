@@ -17,7 +17,7 @@ typedef unsigned short DWORD;
 
 void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
-    printf("\nLX Information:\n\n");
+    printf("\n---- LX Information:\n");
 
     // printf("Header type:                    ");
     printf("Module type: (%d)                ", exehdrinfo->moduletype);
@@ -57,6 +57,21 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     default:
         printf("Module type: something went wrong\n");
     }
+
+    if (exehdrinfo->noextfix)
+        printf("                                NO external fixups in executable image\n");
+    if (exehdrinfo->nointfix)
+        printf("                                NO internal fixups in executable image\n");
+    if (exehdrinfo->sysdll)
+        printf("                                System DLL, Internal Fixups discarded\n");
+    if (exehdrinfo->procinit)
+        printf("                                Per-process initialization\n");
+    if (exehdrinfo->procterm)
+        printf("                                Per-process termination\n");
+    if (exehdrinfo->noload)
+        printf("                                Module is not loadable\n");
+    if (exehdrinfo->mpunsafe)
+        printf("                                MP-unsafe\n");
 
     // display OS type
     printf("Operating System:               ");

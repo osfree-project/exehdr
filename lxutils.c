@@ -13,6 +13,7 @@ typedef unsigned short DWORD;
 #endif
 #include "exe386.h"
 #include "exemisc.h"
+#include "lxmisc.h"
 
 /*************************************************************************
  * Function:  getlxinfo( )
@@ -46,12 +47,26 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     exehdrinfo->ostype = (uint8_t)(lxinfo->e32_os);
     exehdrinfo->cpureq = (uint8_t)(lxinfo->e32_cpu);
 
+    exehdrinfo->noextfix =
+        (lxinfo->e32_mflags & E32NOEXTFIX) ? 1 : 0;
+    exehdrinfo->nointfix =
+        (lxinfo->e32_mflags & E32NOINTFIX) ? 1 : 0;
+    exehdrinfo->sysdll =
+        (lxinfo->e32_mflags & E32SYSDLL) ? 1 : 0;
+    exehdrinfo->procinit =
+        (lxinfo->e32_mflags & E32LIBINIT) ? 1 : 0;
+    exehdrinfo->procterm =
+        (lxinfo->e32_mflags & E32LIBTERM) ? 1 : 0;
+    exehdrinfo->noload =
+        (lxinfo->e32_mflags & E32NOLOAD) ? 1 : 0;
+    exehdrinfo->mpunsafe =
+        (lxinfo->e32_mflags & E32MPUNSAFE) ? 1 : 0;
+
     unsigned long modtype = lxinfo->e32_mflags & E32MODMASK;
     exehdrinfo->moduletype = (uint8_t)(modtype >> 15);
 
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     exehdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
-
 
     fclose(fp);
 
