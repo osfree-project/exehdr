@@ -73,7 +73,8 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     exehdrinfo->eip = lxinfo->e32_eip;
     exehdrinfo->stackobj = lxinfo->e32_stackobj;
     exehdrinfo->esp = lxinfo->e32_esp;
-
+    exehdrinfo->autodata = lxinfo->e32_objcnt;
+    exehdrinfo->stacksize = lxinfo->e32_stacksize;
 
     fclose(fp);
 

@@ -95,6 +95,8 @@ typedef struct _EXEHDRINFO
     uint32_t eip;       // Extended instruction pointer
     uint32_t stackobj;  // Object # for stack pointer
     uint32_t esp;       // Extended stack pointer
+    uint32_t stacksize; // 
+    uint32_t autodata;
 
 } EXEHDRINFO;
 

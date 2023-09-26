@@ -17,10 +17,10 @@ typedef unsigned short DWORD;
 
 void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
-    printf("\n---- LX Information:\n");
+    printf("Description:                    BLANK ToDo\n");
 
     // printf("Header type:                    ");
-    printf("Module type: (%d)                ", exehdrinfo->moduletype);
+    printf("\nModule type: (%d)                ", exehdrinfo->moduletype);
 
     switch (exehdrinfo->moduletype)
     {
@@ -73,73 +73,87 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     if (exehdrinfo->mpunsafe)
         printf("                                MP-unsafe\n");
 
-    // display OS type
-    printf("Operating System:               ");
-    switch (exehdrinfo->ostype)
+    // just extra display only if verbose
+    if (exehdrinfo->verbose)
     {
-    case OS_UNKNOWN:
-        printf("Unknown\n");
-        break;
-
-    case OS_IBMOS2:
-        printf("Operating Sysytem/2\n");
-        break;
-
-    case OS_WINDOWS:
-        printf("Windows\n");
-        break;
-
-    case OS_DOS40X:
-        printf("DOS 4.0x\n");
-        break;
-
-    case OS_WIN386:
-        printf("Windows 386\n");
-        break;
-    }
-
-    // display PMTYPE - exe only? I am going to filter on
-    // not being a dll to verify a PDD/VDD/DLD if I find one
-    if (exehdrinfo->moduletype != LXDLL)
-    {
-        printf("PM Type:                        ");
-        switch (exehdrinfo->pmcompat)
+        // display OS type
+        printf("Operating System:               ");
+        switch (exehdrinfo->ostype)
         {
-        case PMNONE:
-            printf("Incompatible with PM windowing\n");
+        case OS_UNKNOWN:
+            printf("Unknown\n");
             break;
 
-        case PMCOMP:
-            printf("Compatible with PM windowing\n");
+        case OS_IBMOS2:
+            printf("Operating Sysytem/2\n");
             break;
 
-        case PMAPI:
-            printf("Uses PM windowing API\n");
+        case OS_WINDOWS:
+            printf("Windows\n");
             break;
 
-        default:
-            printf("PM Error -- better check this Mike\n");
+        case OS_DOS40X:
+            printf("DOS 4.0x\n");
+            break;
+
+        case OS_WIN386:
+            printf("Windows 386\n");
+            break;
         }
-    }
 
-    // CPU compatability
-    printf("CPU Type:                       ");
-    switch (exehdrinfo->cpureq)
-    {
-    case E32CPU286:
-        printf("Intel 80286 or upwardly compatibile\n");
-        break;
+        // display PMTYPE - exe only? I am going to filter on
+        // not being a dll to verify a PDD/VDD/DLD if I find one
+        if (exehdrinfo->moduletype != LXDLL)
+        {
+            printf("PM Type:                        ");
+            switch (exehdrinfo->pmcompat)
+            {
+            case PMNONE:
+                printf("Incompatible with PM windowing\n");
+                break;
 
-    case E32CPU386:
-        printf("Intel 80386 or upwardly compatibile\n");
-        break;
+            case PMCOMP:
+                printf("Compatible with PM windowing\n");
+                break;
 
-    case E32CPU486:
-        printf("Intel 80486 or upwardly compatibile\n");
-        break;
-    }
+            case PMAPI:
+                printf("Uses PM windowing API\n");
+                break;
 
-    printf("\n");
+            default:
+                printf("PM Error -- better check this Mike\n");
+            }
+        }
+
+        // CPU compatability
+        printf("CPU Type:                       ");
+        switch (exehdrinfo->cpureq)
+        {
+        case E32CPU286:
+            printf("Intel 80286 or upwardly compatibile\n");
+            break;
+
+        case E32CPU386:
+            printf("Intel 80386 or upwardly compatibile\n");
+            break;
+
+        case E32CPU486:
+            printf("Intel 80486 or upwardly compatibile\n");
+            break;
+        }
+    } // end verbose
+
+    printf("Number of memory pages:         %#08lx (%lu)\n",
+           exehdrinfo->mpages, exehdrinfo->mpages);
+    printf("Initial CS:EIP:                 object %d  offset %#08lx\n",
+           exehdrinfo->startobj, exehdrinfo->eip);
+    printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
+           exehdrinfo->stackobj, exehdrinfo->esp);
+    printf("Automatic data object:          %lu\n",
+           exehdrinfo->autodata);
+    if (exehdrinfo->stacksize)
+        printf("Stack allocation:               %#08lx (%lu) bytes\n",
+               exehdrinfo->stacksize, exehdrinfo->stacksize);
 
     // just extra display only if verbose
     if (exehdrinfo->verbose)
@@ -169,10 +183,10 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
             printf("Big Endian\n");
             break;
         }
-    }
 
-    printf("The EXE format level      %lu\n", lxinfo->e32_level);
-    printf("Module version            %lu\n", lxinfo->e32_ver);
+        printf("The EXE format level      %lu\n", lxinfo->e32_level);
+        printf("Module version            %lu\n", lxinfo->e32_ver);
+    }
 
     return;
 }
