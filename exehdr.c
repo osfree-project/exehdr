@@ -1,3 +1,47 @@
+/****************************************************************************
+ *
+ *  exehdr.c -- Executable File Header Utility (EXEHDR) Clone
+ *
+ *  ========================================================================
+ *
+ *    Version 1.0       Michael K Greene <mikeos2@mail.com>
+ *                      September 2023
+ *
+ *  ========================================================================
+ *
+ *  Description: Displays and modifies the contents of an executable-file
+ *               header for OS/2 - ArcaOS files.
+ *
+ *  ========================================================================
+ *
+ *   This program is free software; you can redistribute it and/or modify
+ *   it under the terms of the GNU General Public License as published by
+ *   the Free Software Foundation; either version 2 of the License, or
+ *   (at your option) any later version.
+ *
+ *   This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU General Public License for more details.
+ *
+ *   You should have received a copy of the GNU General Public License
+ *   along with this program; if not, write to the Free Software
+ *   Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ *
+ ***************************************************************************
+ *
+ * exehdr flow:
+ * 1. Get program args with some checks
+ * 2. findfiletype( ) get header and file format
+ * 3. display type of file (i.e. LX, PE, NE, MZ, ...)
+ * 4. call header type routines
+ * 5. the end
+ * 
+ * exehdrmsg( ) gobal error routine
+
+
+
+*/
 
 #define INCL_DOSMISC
 
@@ -7,29 +51,19 @@
 #include <stdarg.h>
 #include <string.h>
 #include <unistd.h>
-#include <malloc.h>
 #include "version.h"
-
-// not correct in exe386.h and not defined in basedev.h
-// bug report submitted 16 Sep 23
-#ifndef DWORD
-typedef unsigned long WORD;
-typedef unsigned short DWORD;
-#endif
-#include "exe386.h"
 #include "exemisc.h"
 #include "exeerr.h"
 
 void findfiletype(EXEHDRINFO *exehdrinfo);
-int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+extern int processlx(EXEHDRINFO *exehdrinfo); // handles LX files
+
+// global error display routine
 int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
 
-void prgheading(void);
-void usagemsg(void);
-void helpmsg(void);
-
-extern void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
-extern int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+void prgheading(void); // program main banner
+void usagemsg(void);   // simple usage
+void helpmsg(void);    // full help
 
 int main(int argc, char *argv[])
 {
@@ -48,23 +82,6 @@ int main(int argc, char *argv[])
         // helpshort();
         exit(1);
     }
-
-    /*
-    Usage: EXEHDR [options] filename...
-    Valid options are:
-            /?
-            /HEAP:(0H - ffffH)
-            /HELP
-            /MAX:(0H - ffffH)
-            /MIN:(0H - ffffH)
-            /NEWFILES
-            /NOLOGO
-            /PMTYPE:(PM | VIO | NOVIO | WINDOWAPI | WINDOWCOMPAT | NOTWINDOWCOMPAT)
-            /RESETERROR
-            /STACKDOS:(0H - ffffH)
-            /STACKOS2:(0H - ffffffffH)
-            /VERBOSE
-    */
 
     // Get program arguments using getopt()
     while ((ch = getopt(argc, argv, "?h:H:n:m:M:N:p:P:r:R:s:S:vV")) != -1)
@@ -293,34 +310,15 @@ int main(int argc, char *argv[])
 
     // *** perform LX header stuff
     if (exehdrinfo.hdrexttype == LXHEADER)
-    {
-        struct e32_exe *lxinfo = {0};
-
-        // buffer to read in header
-        char *lxheader = (char *)calloc(sizeof(struct e32_exe), sizeof(char));
-        if (lxheader == NULL)
-        {
-            exehdrmsg(MEMALLOCERR, 1, 1, __LINE__);
-            exit(1);
-        }
-
-        lxinfo = (struct e32_exe *)lxheader;
-
-        getlxinfo(&exehdrinfo, lxinfo);
-        displaylx(&exehdrinfo, lxinfo);
-    }
+        processlx(&exehdrinfo);
 
     // *** perform NE header stuff
     if (exehdrinfo.hdrexttype == NEHEADER)
-    {
         printf("\nhere is where I will do NE stuff\n");
-    }
 
     // *** perform MZ header stuff
     if (exehdrinfo.hdrexttype == MZHEADER)
-    {
         printf("\nhere is where I may do MZ stuff\n");
-    }
 
     printf("\nDone\n");
 

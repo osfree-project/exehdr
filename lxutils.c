@@ -13,7 +13,40 @@ typedef unsigned short DWORD;
 #endif
 #include "exe386.h"
 #include "exemisc.h"
+#include "exeerr.h"
 #include "lxmisc.h"
+
+int processlx(EXEHDRINFO *exehdrinfo);
+int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+
+extern void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+extern int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
+
+
+/*************************************************************************
+ * Function:  processlx( )
+ *
+ */
+int processlx(EXEHDRINFO *exehdrinfo)
+{
+
+    struct e32_exe *lxinfo = {0};
+
+    // buffer to read in header
+    char *lxheader = (char *)calloc(sizeof(struct e32_exe), sizeof(char));
+    if (lxheader == NULL)
+    {
+        exehdrmsg(MEMALLOCERR, 1, 1, __LINE__);
+        exit(1);
+    }
+
+    lxinfo = (struct e32_exe *)lxheader;
+
+    getlxinfo(exehdrinfo, lxinfo);
+    displaylx(exehdrinfo, lxinfo);
+
+    return (0);
+}
 
 /*************************************************************************
  * Function:  getlxinfo( )
@@ -34,6 +67,7 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     if (fp == NULL)
         return (1);
 
+    // seek to LX header offset at start or extended
     if (exehdrinfo->LXOnly)
         // seek for LX only
         fseek(fp, 0L, SEEK_SET);

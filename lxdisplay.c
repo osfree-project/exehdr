@@ -15,6 +15,12 @@ typedef unsigned short DWORD;
 #include "exemisc.h"
 #include "lxmisc.h"
 
+void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+
+
+
+
+
 void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
     printf("Description:                    BLANK ToDo\n");
@@ -78,7 +84,7 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     {
         // display OS type
         printf("Operating System:               ");
-        switch (exehdrinfo->ostype)
+        switch (lxinfo->e32_os)
         {
         case OS_UNKNOWN:
             printf("Unknown\n");
@@ -187,6 +193,19 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
         printf("The EXE format level      %lu\n", lxinfo->e32_level);
         printf("Module version            %lu\n", lxinfo->e32_ver);
     }
+
+    printf("e32_pagesize         %#08lx (%lu)\n", lxinfo->e32_pagesize,lxinfo->e32_pagesize);
+    printf("e32_pageshift        %#08lx (%lu)\n", lxinfo->e32_pageshift,lxinfo->e32_pageshift);
+
+    printf("e32_fixupsize        %#08lx (%lu)\n", lxinfo->e32_fixupsize,lxinfo->e32_fixupsize);
+    printf("e32_fixupsum         %#08lx (%lu)\n", lxinfo->e32_fixupsum,lxinfo->e32_fixupsum);
+
+    printf("e32_ldrsize          %#08lx (%lu)\n", lxinfo->e32_ldrsize,lxinfo->e32_ldrsize);
+    printf("e32_ldrsum           %#08lx (%lu)\n", lxinfo->e32_ldrsum,lxinfo->e32_ldrsum);
+
+    printf("e32_objtab           %#08lx (%lu)\n", lxinfo->e32_objtab,lxinfo->e32_objtab);
+    printf("e32_objcnt           %#08lx (%lu)\n", lxinfo->e32_objcnt,lxinfo->e32_objcnt);
+    printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap,lxinfo->e32_objmap);
 
     return;
 }
