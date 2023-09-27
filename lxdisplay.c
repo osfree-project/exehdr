@@ -17,10 +17,6 @@ typedef unsigned short DWORD;
 
 void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 
-
-
-
-
 void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
     printf("Description:                    BLANK ToDo\n");
@@ -133,7 +129,7 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 
         // CPU compatability
         printf("CPU Type:                       ");
-        switch (exehdrinfo->cpureq)
+        switch (lxinfo->e32_cpu)
         {
         case E32CPU286:
             printf("Intel 80286 or upwardly compatibile\n");
@@ -150,16 +146,16 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     } // end verbose
 
     printf("Number of memory pages:         %#08lx (%lu)\n",
-           exehdrinfo->mpages, exehdrinfo->mpages);
+           lxinfo->e32_mpages, lxinfo->e32_mpages);
     printf("Initial CS:EIP:                 object %d  offset %#08lx\n",
-           exehdrinfo->startobj, exehdrinfo->eip);
+           lxinfo->e32_startobj, lxinfo->e32_eip);
     printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
-           exehdrinfo->stackobj, exehdrinfo->esp);
+           lxinfo->e32_stackobj, lxinfo->e32_esp);
     printf("Automatic data object:          %lu\n",
-           exehdrinfo->autodata);
-    if (exehdrinfo->stacksize)
+           0);
+    if (lxinfo->e32_stacksize)
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
-               exehdrinfo->stacksize, exehdrinfo->stacksize);
+               lxinfo->e32_stacksize, lxinfo->e32_stacksize);
 
     // just extra display only if verbose
     if (exehdrinfo->verbose)
@@ -194,18 +190,21 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
         printf("Module version            %lu\n", lxinfo->e32_ver);
     }
 
-    printf("e32_pagesize         %#08lx (%lu)\n", lxinfo->e32_pagesize,lxinfo->e32_pagesize);
-    printf("e32_pageshift        %#08lx (%lu)\n", lxinfo->e32_pageshift,lxinfo->e32_pageshift);
+    printf("e32_pagesize         %#08lx (%lu)\n", lxinfo->e32_pagesize, lxinfo->e32_pagesize);
+    printf("e32_pageshift        %#08lx (%lu)\n", lxinfo->e32_pageshift, lxinfo->e32_pageshift);
 
-    printf("e32_fixupsize        %#08lx (%lu)\n", lxinfo->e32_fixupsize,lxinfo->e32_fixupsize);
-    printf("e32_fixupsum         %#08lx (%lu)\n", lxinfo->e32_fixupsum,lxinfo->e32_fixupsum);
+    printf("e32_fixupsize        %#08lx (%lu)\n", lxinfo->e32_fixupsize, lxinfo->e32_fixupsize);
+    printf("e32_fixupsum         %#08lx (%lu)\n", lxinfo->e32_fixupsum, lxinfo->e32_fixupsum);
 
-    printf("e32_ldrsize          %#08lx (%lu)\n", lxinfo->e32_ldrsize,lxinfo->e32_ldrsize);
-    printf("e32_ldrsum           %#08lx (%lu)\n", lxinfo->e32_ldrsum,lxinfo->e32_ldrsum);
+    printf("e32_ldrsize          %#08lx (%lu)\n", lxinfo->e32_ldrsize, lxinfo->e32_ldrsize);
+    printf("e32_ldrsum           %#08lx (%lu)\n", lxinfo->e32_ldrsum, lxinfo->e32_ldrsum);
 
-    printf("e32_objtab           %#08lx (%lu)\n", lxinfo->e32_objtab,lxinfo->e32_objtab);
-    printf("e32_objcnt           %#08lx (%lu)\n", lxinfo->e32_objcnt,lxinfo->e32_objcnt);
-    printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap,lxinfo->e32_objmap);
+    printf("e32_objtab           %#08lx (%lu)\n", lxinfo->e32_objtab, lxinfo->e32_objtab);
+    printf("e32_objcnt           %#08lx (%lu)\n", lxinfo->e32_objcnt, lxinfo->e32_objcnt);
+    printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap, lxinfo->e32_objmap);
+
+    printf("e32_impmod           %#08lx (%lu)\n", lxinfo->e32_impmod, lxinfo->e32_impmod);
+    printf("e32_impmodcnt        %#08lx (%lu)\n", lxinfo->e32_impmodcnt, lxinfo->e32_impmodcnt);
 
     return;
 }

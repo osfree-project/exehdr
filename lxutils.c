@@ -78,8 +78,8 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     // read in LX header
     fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
 
-    exehdrinfo->ostype = (uint8_t)(lxinfo->e32_os);
-    exehdrinfo->cpureq = (uint8_t)(lxinfo->e32_cpu);
+    // exehdrinfo->ostype = (uint8_t)(lxinfo->e32_os);
+    // exehdrinfo->cpureq = (uint8_t)(lxinfo->e32_cpu);
 
     exehdrinfo->noextfix =
         (lxinfo->e32_mflags & E32NOEXTFIX) ? 1 : 0;
@@ -101,7 +101,7 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     exehdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
-
+/*
     exehdrinfo->mpages = lxinfo->e32_mpages;
     exehdrinfo->startobj = lxinfo->e32_startobj;
     exehdrinfo->eip = lxinfo->e32_eip;
@@ -109,6 +109,8 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     exehdrinfo->esp = lxinfo->e32_esp;
     exehdrinfo->autodata = lxinfo->e32_objcnt;
     exehdrinfo->stacksize = lxinfo->e32_stacksize;
+*/
+
 
     fclose(fp);
 

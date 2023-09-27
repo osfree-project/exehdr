@@ -79,8 +79,8 @@ typedef struct _EXEHDRINFO
     unsigned short e_lfarlc;
 
     // LX stuff
-    uint8_t ostype;     // OS type
-    uint8_t cpureq;     // CPU type
+    // uint8_t ostype;     // OS type
+    // uint8_t cpureq;     // CPU type
     uint8_t moduletype; // Module version
     uint8_t pmcompat;   // MFlags : PMtype
     uint8_t noextfix;   // MFlags :
@@ -90,13 +90,13 @@ typedef struct _EXEHDRINFO
     uint8_t procterm;   // MFlags :
     uint8_t noload;     // MFlags :
     uint8_t mpunsafe;   // MFlags :
-    uint32_t mpages;    // Module # pages
-    uint32_t startobj;  // Object # for instruction pointer
-    uint32_t eip;       // Extended instruction pointer
-    uint32_t stackobj;  // Object # for stack pointer
-    uint32_t esp;       // Extended stack pointer
-    uint32_t stacksize; // 
-    uint32_t autodata;
+    // uint32_t mpages;    // Module # pages
+    // uint32_t startobj;  // Object # for instruction pointer
+    // uint32_t eip;       // Extended instruction pointer
+    // uint32_t stackobj;  // Object # for stack pointer
+    // uint32_t esp;       // Extended stack pointer
+    // uint32_t stacksize; // 
+    // uint32_t autodata;
 
 } EXEHDRINFO;
 
