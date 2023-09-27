@@ -17,11 +17,10 @@ typedef unsigned short DWORD;
 #include "lxmisc.h"
 
 int processlx(EXEHDRINFO *exehdrinfo);
-int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 
-extern void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+extern void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 extern int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
-
 
 /*************************************************************************
  * Function:  processlx( )
@@ -31,6 +30,8 @@ int processlx(EXEHDRINFO *exehdrinfo)
 {
 
     struct e32_exe *lxinfo = {0};
+
+    LXHDRINFO lxhdrinfo = {0};
 
     // buffer to read in header
     char *lxheader = (char *)calloc(sizeof(struct e32_exe), sizeof(char));
@@ -42,8 +43,8 @@ int processlx(EXEHDRINFO *exehdrinfo)
 
     lxinfo = (struct e32_exe *)lxheader;
 
-    getlxinfo(exehdrinfo, lxinfo);
-    displaylx(exehdrinfo, lxinfo);
+    getlxinfo(&lxhdrinfo, exehdrinfo, lxinfo);
+    displaylx(&lxhdrinfo, exehdrinfo, lxinfo);
 
     return (0);
 }
@@ -60,7 +61,7 @@ int processlx(EXEHDRINFO *exehdrinfo)
  * Return:    returns error code or 0 for all good
  *************************************************************************/
 
-int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
+int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
     // open input file
     FILE *fp = fopen(exehdrinfo->infile, "rb");
@@ -101,16 +102,22 @@ int getlxinfo(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     exehdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
-/*
-    exehdrinfo->mpages = lxinfo->e32_mpages;
-    exehdrinfo->startobj = lxinfo->e32_startobj;
-    exehdrinfo->eip = lxinfo->e32_eip;
-    exehdrinfo->stackobj = lxinfo->e32_stackobj;
-    exehdrinfo->esp = lxinfo->e32_esp;
-    exehdrinfo->autodata = lxinfo->e32_objcnt;
-    exehdrinfo->stacksize = lxinfo->e32_stacksize;
-*/
+    /*
+        exehdrinfo->mpages = lxinfo->e32_mpages;
+        exehdrinfo->startobj = lxinfo->e32_startobj;
+        exehdrinfo->eip = lxinfo->e32_eip;
+        exehdrinfo->stackobj = lxinfo->e32_stackobj;
+        exehdrinfo->esp = lxinfo->e32_esp;
+        exehdrinfo->autodata = lxinfo->e32_objcnt;
+        exehdrinfo->stacksize = lxinfo->e32_stacksize;
+    */
 
+    // The import module name table defines the module name strings
+    // imported through dynamic link references. These strings are referenced
+    // through the imported relocation fixups.
+    lxhdrinfo->importpos = lxinfo->e32_impmod + exehdrinfo->exthdroffset;
+    lxhdrinfo->importcount = lxinfo->e32_impmodcnt;
+    lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
 
     fclose(fp);
 

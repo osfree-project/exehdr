@@ -81,7 +81,7 @@ typedef struct _EXEHDRINFO
     // LX stuff
     // uint8_t ostype;     // OS type
     // uint8_t cpureq;     // CPU type
-    uint8_t moduletype; // Module version
+    uint8_t moduletype; // MFlags-Module
     uint8_t pmcompat;   // MFlags : PMtype
     uint8_t noextfix;   // MFlags :
     uint8_t nointfix;   // MFlags :

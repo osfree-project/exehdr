@@ -15,9 +15,9 @@ typedef unsigned short DWORD;
 #include "exemisc.h"
 #include "lxmisc.h"
 
-void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 
-void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
+void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
     printf("Description:                    BLANK ToDo\n");
 
@@ -74,6 +74,18 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
         printf("                                Module is not loadable\n");
     if (exehdrinfo->mpunsafe)
         printf("                                MP-unsafe\n");
+
+    printf("Number of memory pages:         %#08lx (%lu)\n",
+           lxinfo->e32_mpages, lxinfo->e32_mpages);
+    printf("Initial CS:EIP:                 object %d  offset %#08lx\n",
+           lxinfo->e32_startobj, lxinfo->e32_eip);
+    printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
+           lxinfo->e32_stackobj, lxinfo->e32_esp);
+    printf("Automatic data object:          %lu\n",
+           0);
+    if (lxinfo->e32_stacksize)
+        printf("Stack allocation:               %#08lx (%lu) bytes\n",
+               lxinfo->e32_stacksize, lxinfo->e32_stacksize);
 
     // just extra display only if verbose
     if (exehdrinfo->verbose)
@@ -143,23 +155,7 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
             printf("Intel 80486 or upwardly compatibile\n");
             break;
         }
-    } // end verbose
 
-    printf("Number of memory pages:         %#08lx (%lu)\n",
-           lxinfo->e32_mpages, lxinfo->e32_mpages);
-    printf("Initial CS:EIP:                 object %d  offset %#08lx\n",
-           lxinfo->e32_startobj, lxinfo->e32_eip);
-    printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
-           lxinfo->e32_stackobj, lxinfo->e32_esp);
-    printf("Automatic data object:          %lu\n",
-           0);
-    if (lxinfo->e32_stacksize)
-        printf("Stack allocation:               %#08lx (%lu) bytes\n",
-               lxinfo->e32_stacksize, lxinfo->e32_stacksize);
-
-    // just extra display only if verbose
-    if (exehdrinfo->verbose)
-    {
         // byte order - pretty sure we know this one
         printf("Byte Order:                     ");
         switch (lxinfo->e32_border)
@@ -185,6 +181,10 @@ void displaylx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
             printf("Big Endian\n");
             break;
         }
+        printf("Import Module Name Table:\n");
+        printf("   File Position                %#08lx\n", lxhdrinfo->importpos);
+        printf("   Name Count                   %#04lx\n", lxhdrinfo->importcount);
+        printf("   Size (bytes)                 %#04lx\n", lxhdrinfo->importsize);
 
         printf("The EXE format level      %lu\n", lxinfo->e32_level);
         printf("Module version            %lu\n", lxinfo->e32_ver);
