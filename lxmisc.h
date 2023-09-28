@@ -72,6 +72,8 @@
 // Header of message file
 typedef struct _LXHDRINFO
 {
+    uint32_t pagesize;
+    uint32_t pageshift;
     uint32_t importpos;
     uint32_t importcount;
     uint32_t importsize;

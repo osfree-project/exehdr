@@ -112,6 +112,9 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         exehdrinfo->stacksize = lxinfo->e32_stacksize;
     */
 
+    lxhdrinfo->pagesize = lxinfo->e32_pagesize;
+    lxhdrinfo->pageshift = lxinfo->e32_pageshift;
+
     // The import module name table defines the module name strings
     // imported through dynamic link references. These strings are referenced
     // through the imported relocation fixups.

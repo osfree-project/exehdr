@@ -181,7 +181,14 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             printf("Big Endian\n");
             break;
         }
+        printf("Module version                  %lu\n", lxinfo->e32_ver);
+        printf("Page size:                      %#08lx (%lu) bytes\n",
+               lxhdrinfo->pagesize, lxhdrinfo->pagesize);
+        printf("e32_pageshift                   %#08lx (%lu)\n",
+               lxinfo->e32_pageshift, lxinfo->e32_pageshift);
+
         printf("Import Module Name Table:\n");
+
         printf("   File Position                %#08lx\n",
                lxhdrinfo->importpos);
         printf("   Name Count                   %#04lx\n",
@@ -198,11 +205,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
 
         printf("The EXE format level      %lu\n", lxinfo->e32_level);
-        printf("Module version            %lu\n", lxinfo->e32_ver);
     }
-
-    printf("e32_pagesize         %#08lx (%lu)\n", lxinfo->e32_pagesize, lxinfo->e32_pagesize);
-    printf("e32_pageshift        %#08lx (%lu)\n", lxinfo->e32_pageshift, lxinfo->e32_pageshift);
 
     printf("e32_fixupsize        %#08lx (%lu)\n", lxinfo->e32_fixupsize, lxinfo->e32_fixupsize);
     printf("e32_fixupsum         %#08lx (%lu)\n", lxinfo->e32_fixupsum, lxinfo->e32_fixupsum);
@@ -210,12 +213,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     printf("e32_ldrsize          %#08lx (%lu)\n", lxinfo->e32_ldrsize, lxinfo->e32_ldrsize);
     printf("e32_ldrsum           %#08lx (%lu)\n", lxinfo->e32_ldrsum, lxinfo->e32_ldrsum);
 
-    printf("e32_objtab           %#08lx (%lu)\n", lxinfo->e32_objtab, lxinfo->e32_objtab);
-    printf("e32_objcnt           %#08lx (%lu)\n", lxinfo->e32_objcnt, lxinfo->e32_objcnt);
     printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap, lxinfo->e32_objmap);
-
-    printf("e32_impmod           %#08lx (%lu)\n", lxinfo->e32_impmod, lxinfo->e32_impmod);
-    printf("e32_impmodcnt        %#08lx (%lu)\n", lxinfo->e32_impmodcnt, lxinfo->e32_impmodcnt);
 
     return;
 }
