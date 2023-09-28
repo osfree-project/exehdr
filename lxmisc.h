@@ -75,6 +75,9 @@ typedef struct _LXHDRINFO
     uint32_t importpos;
     uint32_t importcount;
     uint32_t importsize;
+    uint32_t objtabpos;
+    uint32_t objtabcount;
+    uint32_t objtabsize;
 } LXHDRINFO;
 
 #endif

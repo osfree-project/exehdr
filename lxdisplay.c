@@ -182,9 +182,20 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             break;
         }
         printf("Import Module Name Table:\n");
-        printf("   File Position                %#08lx\n", lxhdrinfo->importpos);
-        printf("   Name Count                   %#04lx\n", lxhdrinfo->importcount);
-        printf("   Size (bytes)                 %#04lx\n", lxhdrinfo->importsize);
+        printf("   File Position                %#08lx\n",
+               lxhdrinfo->importpos);
+        printf("   Name Count                   %#04lx\n",
+               lxhdrinfo->importcount);
+        printf("   Size (bytes)                 %#04lx (%lu)\n",
+               lxhdrinfo->importsize, lxhdrinfo->importsize);
+
+        printf("Object Table:\n");
+        printf("   File Position                %#08lx\n",
+               lxhdrinfo->objtabpos);
+        printf("   Object Count                 %#04lx\n",
+               lxhdrinfo->objtabcount);
+        printf("   Size (bytes)                 %#04lx (%lu)\n",
+               lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
 
         printf("The EXE format level      %lu\n", lxinfo->e32_level);
         printf("Module version            %lu\n", lxinfo->e32_ver);

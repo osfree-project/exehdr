@@ -115,9 +115,16 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // The import module name table defines the module name strings
     // imported through dynamic link references. These strings are referenced
     // through the imported relocation fixups.
-    lxhdrinfo->importpos = lxinfo->e32_impmod + exehdrinfo->exthdroffset;
-    lxhdrinfo->importcount = lxinfo->e32_impmodcnt;
+    lxhdrinfo->importpos = lxinfo->e32_objtab + exehdrinfo->exthdroffset;
+    lxhdrinfo->importcount = lxinfo->e32_objcnt;
     lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
+
+    // The number of entries in the Object Table is given by the # Objects
+    // in Module field in the linear EXE header. Entries in the Object Table
+    // are numbered starting from one.
+    lxhdrinfo->objtabpos = lxinfo->e32_impmod + exehdrinfo->exthdroffset;
+    lxhdrinfo->objtabcount = lxinfo->e32_impmodcnt;
+    lxhdrinfo->objtabsize = lxinfo->e32_impmodcnt * sizeof(struct o32_obj);
 
     fclose(fp);
 
