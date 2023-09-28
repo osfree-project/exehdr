@@ -185,7 +185,16 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Page size:                      %#08lx (%lu) bytes\n",
                lxhdrinfo->pagesize, lxhdrinfo->pagesize);
         printf("e32_pageshift                   %#08lx (%lu)\n",
-               lxinfo->e32_pageshift, lxinfo->e32_pageshift);
+               lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
+
+        printf("Fix up section size             %#08lx (%lu)\n",
+               lxhdrinfo->pageshift, lxhdrinfo->pageshift);
+
+        printf("Fix up section size             %#08lx (%lu)\n",
+               lxhdrinfo->fpagetab, lxhdrinfo->fpagetab);
+
+        printf("Fix up section size             %#08lx (%lu)\n",
+               lxhdrinfo->frectab, lxhdrinfo->frectab);
 
         printf("Import Module Name Table:\n");
 

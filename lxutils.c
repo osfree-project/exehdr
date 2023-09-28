@@ -102,18 +102,16 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     exehdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
-    /*
-        exehdrinfo->mpages = lxinfo->e32_mpages;
-        exehdrinfo->startobj = lxinfo->e32_startobj;
-        exehdrinfo->eip = lxinfo->e32_eip;
-        exehdrinfo->stackobj = lxinfo->e32_stackobj;
-        exehdrinfo->esp = lxinfo->e32_esp;
-        exehdrinfo->autodata = lxinfo->e32_objcnt;
-        exehdrinfo->stacksize = lxinfo->e32_stacksize;
-    */
+
 
     lxhdrinfo->pagesize = lxinfo->e32_pagesize;
     lxhdrinfo->pageshift = lxinfo->e32_pageshift;
+    lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
+    lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
+    lxhdrinfo->frectab = lxinfo->e32_frectab;
+    //lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
+
+
 
     // The import module name table defines the module name strings
     // imported through dynamic link references. These strings are referenced

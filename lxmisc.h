@@ -80,6 +80,9 @@ typedef struct _LXHDRINFO
     uint32_t objtabpos;
     uint32_t objtabcount;
     uint32_t objtabsize;
+    uint32_t fixupsize;
+    uint32_t fpagetab;
+    uint32_t frectab;
 } LXHDRINFO;
 
 #endif
