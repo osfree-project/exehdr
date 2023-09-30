@@ -1,0 +1,228 @@
+#include <os2.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <malloc.h>
+
+// not correct in exe386.h and not defined in basedev.h
+// bug report submitted 16 Sep 23
+#ifndef DWORD
+typedef unsigned long WORD;
+typedef unsigned short DWORD;
+#endif
+#include "exe386.h"
+#include "exemisc.h"
+#include "lxmisc.h"
+
+void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+
+void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
+{
+    printf("Description:                    BLANK ToDo\n");
+
+    // printf("Header type:                    ");
+    printf("\nModule type: (%d)                ", exehdrinfo->moduletype);
+
+    switch (exehdrinfo->moduletype)
+    {
+    // not sure about this one
+    case LXPROT1:
+        printf("Protected memory library module (1)\n");
+        break;
+
+    // not sure about this one
+    case LXPROT2:
+        printf("Protected memory library module (2)\n");
+        break;
+
+    case LXEXE:
+        printf("Program module (EXE)\n");
+        break;
+
+    case LXDLL:
+        printf("Library module (DLL)\n");
+        break;
+
+    case LXPDD:
+        printf("Physical Device Driver module\n");
+        break;
+
+    case LXVDD:
+        printf("Virtual Device Driver module\n");
+        break;
+
+    case LXDLD:
+        printf("DLD module\n");
+        break;
+
+    default:
+        printf("Module type: something went wrong\n");
+    }
+
+    if (exehdrinfo->noextfix)
+        printf("                                NO external fixups in executable image\n");
+    if (exehdrinfo->nointfix)
+        printf("                                NO internal fixups in executable image\n");
+    if (exehdrinfo->sysdll)
+        printf("                                System DLL, Internal Fixups discarded\n");
+    if (exehdrinfo->procinit)
+        printf("                                Per-process initialization\n");
+    if (exehdrinfo->procterm)
+        printf("                                Per-process termination\n");
+    if (exehdrinfo->noload)
+        printf("                                Module is not loadable\n");
+    if (exehdrinfo->mpunsafe)
+        printf("                                MP-unsafe\n");
+
+    printf("Number of memory pages:         %#08lx (%lu)\n",
+           lxinfo->e32_mpages, lxinfo->e32_mpages);
+    printf("Initial CS:EIP:                 object %d  offset %#08lx\n",
+           lxinfo->e32_startobj, lxinfo->e32_eip);
+    printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
+           lxinfo->e32_stackobj, lxinfo->e32_esp);
+    printf("Automatic data object:          %lu\n",
+           0);
+    if (lxinfo->e32_stacksize)
+        printf("Stack allocation:               %#08lx (%lu) bytes\n",
+               lxinfo->e32_stacksize, lxinfo->e32_stacksize);
+
+    // just extra display only if verbose
+    if (exehdrinfo->verbose)
+    {
+        // display OS type
+        printf("Operating System:               ");
+        switch (lxinfo->e32_os)
+        {
+        case OS_UNKNOWN:
+            printf("Unknown\n");
+            break;
+
+        case OS_IBMOS2:
+            printf("Operating Sysytem/2\n");
+            break;
+
+        case OS_WINDOWS:
+            printf("Windows\n");
+            break;
+
+        case OS_DOS40X:
+            printf("DOS 4.0x\n");
+            break;
+
+        case OS_WIN386:
+            printf("Windows 386\n");
+            break;
+        }
+
+        // display PMTYPE - exe only? I am going to filter on
+        // not being a dll to verify a PDD/VDD/DLD if I find one
+        if (exehdrinfo->moduletype != LXDLL)
+        {
+            printf("PM Type:                        ");
+            switch (exehdrinfo->pmcompat)
+            {
+            case PMNONE:
+                printf("Incompatible with PM windowing\n");
+                break;
+
+            case PMCOMP:
+                printf("Compatible with PM windowing\n");
+                break;
+
+            case PMAPI:
+                printf("Uses PM windowing API\n");
+                break;
+
+            default:
+                printf("PM Error -- better check this Mike\n");
+            }
+        }
+
+        // CPU compatability
+        printf("CPU Type:                       ");
+        switch (lxinfo->e32_cpu)
+        {
+        case E32CPU286:
+            printf("Intel 80286 or upwardly compatibile\n");
+            break;
+
+        case E32CPU386:
+            printf("Intel 80386 or upwardly compatibile\n");
+            break;
+
+        case E32CPU486:
+            printf("Intel 80486 or upwardly compatibile\n");
+            break;
+        }
+
+        // byte order - pretty sure we know this one
+        printf("Byte Order:                     ");
+        switch (lxinfo->e32_border)
+        {
+        case E32LEBO:
+            printf("Little Endian\n");
+            break;
+
+        case E32BEBO:
+            printf("Big Endian\n");
+            break;
+        }
+
+        // word order - pretty sure we know this one
+        printf("Word Order:                     ");
+        switch (lxinfo->e32_worder)
+        {
+        case E32LEWO:
+            printf("Little Endian\n");
+            break;
+
+        case E32BEWO:
+            printf("Big Endian\n");
+            break;
+        }
+        printf("Module version                  %lu\n", lxinfo->e32_ver);
+        printf("Page size:                      %#08lx (%lu) bytes\n",
+               lxhdrinfo->pagesize, lxhdrinfo->pagesize);
+        printf("e32_pageshift                   %#08lx (%lu)\n",
+               lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
+
+        printf("Fix up section size             %#08lx (%lu)\n",
+               lxhdrinfo->pageshift, lxhdrinfo->pageshift);
+
+        printf("Fix up section size             %#08lx (%lu)\n",
+               lxhdrinfo->fpagetab, lxhdrinfo->fpagetab);
+
+        printf("Fix up section size             %#08lx (%lu)\n",
+               lxhdrinfo->frectab, lxhdrinfo->frectab);
+
+        printf("Import Module Name Table:\n");
+
+        printf("   File Position                %#08lx\n",
+               lxhdrinfo->importpos);
+        printf("   Name Count                   %#04lx\n",
+               lxhdrinfo->importcount);
+        printf("   Size (bytes)                 %#04lx (%lu)\n",
+               lxhdrinfo->importsize, lxhdrinfo->importsize);
+
+        printf("Object Table:\n");
+        printf("   File Position                %#08lx\n",
+               lxhdrinfo->objtabpos);
+        printf("   Object Count                 %#04lx\n",
+               lxhdrinfo->objtabcount);
+        printf("   Size (bytes)                 %#04lx (%lu)\n",
+               lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
+
+        printf("The EXE format level      %lu\n", lxinfo->e32_level);
+    }
+
+    printf("e32_fixupsize        %#08lx (%lu)\n", lxinfo->e32_fixupsize, lxinfo->e32_fixupsize);
+    printf("e32_fixupsum         %#08lx (%lu)\n", lxinfo->e32_fixupsum, lxinfo->e32_fixupsum);
+
+    printf("e32_ldrsize          %#08lx (%lu)\n", lxinfo->e32_ldrsize, lxinfo->e32_ldrsize);
+    printf("e32_ldrsum           %#08lx (%lu)\n", lxinfo->e32_ldrsum, lxinfo->e32_ldrsum);
+
+    printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap, lxinfo->e32_objmap);
+
+    return;
+}
