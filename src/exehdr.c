@@ -38,10 +38,8 @@
  * 5. the end
  * 
  * exehdrmsg( ) gobal error routine
-
-
-
-*/
+ * 
+ */
 
 #define INCL_DOSMISC
 
