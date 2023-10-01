@@ -1,6 +1,8 @@
 #ifndef LXMISC_H
 #define LXMISC_H
 
+#include <stdlib.h>
+
 /*
  *  Format of E32_MFLAGS(x):
  *
@@ -59,15 +61,24 @@
  */
 #define PMNONE 1
 #define PMCOMP 2
-#define PMAPI 3
+#define PMAPI  3
 
 #define OS_UNKNOWN 0x0000 // Unknown (any "new-format" OS)
-#define OS_IBMOS2 0x0001  // OS2
+#define OS_IBMOS2  0x0001 // OS2
 #define OS_WINDOWS 0x0002 // Windows
-#define OS_DOS40X 0x0003  // DOS 4.x
-#define OS_WIN386 0x0004  // Windows 386
+#define OS_DOS40X  0x0003 // DOS 4.x
+#define OS_WIN386  0x0004 // Windows 386
 
 #define E32MPUNSAFE 0x80000L // MP Unsafe
+
+struct IMPORTMODS
+{
+    struct IMPORTMODS *importnext;
+    uint8_t recnum;
+    char importname[_MAX_FNAME];
+};
+
+// https://www.hackerearth.com/practice/data-structures/linked-list/singly-linked-list/tutorial/
 
 // Header of message file
 typedef struct _LXHDRINFO
@@ -83,13 +94,8 @@ typedef struct _LXHDRINFO
     uint32_t fixupsize;
     uint32_t fpagetab;
     uint32_t frectab;
+    struct IMPORTMODS *importlist;
+    struct o32_obj *objrec;
 } LXHDRINFO;
-
-typedef struct _IMPORTMODS
-{
-    char *nextrecord;
-    uint8_t recnum;
-    char *importname;
-} IMPORTMODS;
 
 #endif

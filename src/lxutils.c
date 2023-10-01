@@ -103,15 +103,12 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     exehdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
 
-
     lxhdrinfo->pagesize = lxinfo->e32_pagesize;
     lxhdrinfo->pageshift = lxinfo->e32_pageshift;
     lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
     lxhdrinfo->frectab = lxinfo->e32_frectab;
-    //lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
-
-
+    // lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
 
     // The import module name table defines the module name strings
     // imported through dynamic link references. These strings are referenced
@@ -119,6 +116,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     lxhdrinfo->importpos = lxinfo->e32_objtab + exehdrinfo->exthdroffset;
     lxhdrinfo->importcount = lxinfo->e32_objcnt;
     lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
+    lxhdrinfo->importlist = NULL;
 
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table
@@ -126,6 +124,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     lxhdrinfo->objtabpos = lxinfo->e32_impmod + exehdrinfo->exthdroffset;
     lxhdrinfo->objtabcount = lxinfo->e32_impmodcnt;
     lxhdrinfo->objtabsize = lxinfo->e32_impmodcnt * sizeof(struct o32_obj);
+    lxhdrinfo->objrec = NULL;
 
     fclose(fp);
 
