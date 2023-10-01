@@ -118,6 +118,10 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
     lxhdrinfo->importlist = NULL;
 
+    fseek(fp, lxhdrinfo->importpos, SEEK_SET);
+
+    
+
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table
     // are numbered starting from one.
