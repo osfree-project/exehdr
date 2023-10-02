@@ -63,6 +63,10 @@ int processlx(EXEHDRINFO *exehdrinfo)
 
 int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
+    uint8_t tmpbyte;
+    
+    char *tmpp1 = NULL;
+
     // open input file
     FILE *fp = fopen(exehdrinfo->infile, "rb");
     if (fp == NULL)
@@ -120,7 +124,19 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     fseek(fp, lxhdrinfo->importpos, SEEK_SET);
 
-    
+    // read in import header
+    // tmpp1 = calloc(lxhdrinfo->importsize, sizeof(uint8_t));
+    // fread(tmpp1, sizeof(char), lxhdrinfo->importsize, fp);
+
+    for (int i = 0; i < lxhdrinfo->importcount; i++){
+        printf("%d\n", i + 1);
+        fread(&tmpbyte, sizeof(uint8_t), 1, fp);
+        printf("%d\n", tmpbyte);
+
+    }
+
+
+
 
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table

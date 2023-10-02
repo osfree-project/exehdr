@@ -74,8 +74,8 @@
 struct IMPORTMODS
 {
     struct IMPORTMODS *importnext;
-    uint8_t recnum;
-    char importname[_MAX_FNAME];
+    uint8_t recnum;       // This defines the length of the string in bytes. 
+    char importname[255]; // The length of each ascii name string is limited to 255 characters
 };
 
 // https://www.hackerearth.com/practice/data-structures/linked-list/singly-linked-list/tutorial/
