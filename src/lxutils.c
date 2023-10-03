@@ -122,14 +122,14 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     uint8_t tmpbyte = 0;
     uint32_t tmpulong;
-    char *tmpp1 = NULL;
+    // char *tmpp1 = NULL;
     char tmpstring[_MAX_FNAME]; // docs 255 max and len
     printf("\n");
     for (int i = 0; i < lxhdrinfo->importcount; i++)
     {
         printf("%d  ", i + 1);
         fread(&tmpbyte, sizeof(uint8_t), 1, fp);
-        fread(&tmpstring, sizeof(uint8_t), tmpbyte, fp);
+        fread(tmpstring, sizeof(uint8_t), tmpbyte, fp);
         tmpstring[tmpbyte] = 0;
         printf("%d   %s\n", tmpbyte, tmpstring);
     }
