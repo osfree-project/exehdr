@@ -1,1 +1,2 @@
-.\src\lxutils.c(68): Warning! W202: Symbol 'tmpp1' has been defined, but not referenced
+.\src\lxutils.c(132): Warning! W115: &array may not produce intended result
+.\src\lxutils.c(125): Warning! W202: Symbol 'tmpp1' has been defined, but not referenced

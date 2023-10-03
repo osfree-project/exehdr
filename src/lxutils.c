@@ -63,10 +63,6 @@ int processlx(EXEHDRINFO *exehdrinfo)
 
 int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
-    uint8_t tmpbyte;
-    
-    char *tmpp1 = NULL;
-
     // open input file
     FILE *fp = fopen(exehdrinfo->infile, "rb");
     if (fp == NULL)
@@ -117,35 +113,58 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // The import module name table defines the module name strings
     // imported through dynamic link references. These strings are referenced
     // through the imported relocation fixups.
-    lxhdrinfo->importpos = lxinfo->e32_objtab + exehdrinfo->exthdroffset;
-    lxhdrinfo->importcount = lxinfo->e32_objcnt;
+    lxhdrinfo->importpos = lxinfo->e32_impmod + exehdrinfo->exthdroffset;
+    lxhdrinfo->importcount = lxinfo->e32_impmodcnt;
     lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
     lxhdrinfo->importlist = NULL;
 
     fseek(fp, lxhdrinfo->importpos, SEEK_SET);
 
-    // read in import header
-    // tmpp1 = calloc(lxhdrinfo->importsize, sizeof(uint8_t));
-    // fread(tmpp1, sizeof(char), lxhdrinfo->importsize, fp);
-    printf("%lx\n", lxhdrinfo->importpos);
-
-    for (int i = 0; i < lxhdrinfo->importcount; i++){
-        printf("%d\n", i + 1);
+    uint8_t tmpbyte = 0;
+    uint32_t tmpulong;
+    char *tmpp1 = NULL;
+    char tmpstring[_MAX_FNAME]; // docs 255 max and len
+    printf("\n");
+    for (int i = 0; i < lxhdrinfo->importcount; i++)
+    {
+        printf("%d  ", i + 1);
         fread(&tmpbyte, sizeof(uint8_t), 1, fp);
-        printf("%d\n", tmpbyte);
-
+        fread(&tmpstring, sizeof(uint8_t), tmpbyte, fp);
+        tmpstring[tmpbyte] = 0;
+        printf("%d   %s\n", tmpbyte, tmpstring);
     }
-
-
-
-
+    printf("\n");
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table
     // are numbered starting from one.
-    lxhdrinfo->objtabpos = lxinfo->e32_impmod + exehdrinfo->exthdroffset;
-    lxhdrinfo->objtabcount = lxinfo->e32_impmodcnt;
-    lxhdrinfo->objtabsize = lxinfo->e32_impmodcnt * sizeof(struct o32_obj);
+    lxhdrinfo->objtabpos = lxinfo->e32_objtab + exehdrinfo->exthdroffset;
+    lxhdrinfo->objtabcount = lxinfo->e32_objcnt;
+    lxhdrinfo->objtabsize = lxhdrinfo->objtabcount * sizeof(struct o32_obj);
     lxhdrinfo->objrec = NULL;
+
+    fseek(fp, lxhdrinfo->objtabpos, SEEK_SET);
+
+    for (int i = 0; i < lxinfo->e32_objcnt; i++)
+    {
+        printf("%d  ", i + 1);
+        for (int ii = 0; ii < 6; ii++)
+        {
+            fread(&tmpulong, sizeof(uint32_t), 1, fp);
+            printf("%#08lx  ", tmpulong);
+        }
+        printf("\n");
+    }
+    printf("\n");
+    /*
+    struct o32_obj {
+        unsigned long   o32_size;
+        unsigned long   o32_base;
+        unsigned long   o32_flags;
+        unsigned long   o32_pagemap;
+        unsigned long   o32_mapsize;
+        unsigned long   o32_reserved;
+    };
+    */
 
     fclose(fp);
 
