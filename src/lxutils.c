@@ -127,6 +127,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // read in import header
     // tmpp1 = calloc(lxhdrinfo->importsize, sizeof(uint8_t));
     // fread(tmpp1, sizeof(char), lxhdrinfo->importsize, fp);
+    printf("%lx\n", lxhdrinfo->importpos);
 
     for (int i = 0; i < lxhdrinfo->importcount; i++){
         printf("%d\n", i + 1);
