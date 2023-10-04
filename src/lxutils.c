@@ -116,23 +116,37 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     lxhdrinfo->importpos = lxinfo->e32_impmod + exehdrinfo->exthdroffset;
     lxhdrinfo->importcount = lxinfo->e32_impmodcnt;
     lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
-    lxhdrinfo->importlist = NULL;
 
+    // head to linked list of imports
+    lxhdrinfo->importlist = calloc(sizeof(struct IMPORTMODS), sizeof(uint8_t));
+
+    // seek to start of imports
     fseek(fp, lxhdrinfo->importpos, SEEK_SET);
 
-    uint8_t tmpbyte = 0;
-    uint32_t tmpulong;
-    // char *tmpp1 = NULL;
-    char tmpstring[_MAX_FNAME]; // docs 255 max and len
     printf("\n");
+
+    struct IMPORTMODS *tmpimport = lxhdrinfo->importlist;
+
     for (int i = 0; i < lxhdrinfo->importcount; i++)
     {
         printf("%d  ", i + 1);
-        fread(&tmpbyte, sizeof(uint8_t), 1, fp);
-        fread(tmpstring, sizeof(uint8_t), tmpbyte, fp);
-        tmpstring[tmpbyte] = 0;
-        printf("%d   %s\n", tmpbyte, tmpstring);
+        fread(&tmpimport->recnum, sizeof(uint8_t), 1, fp);
+        fread(&tmpimport->importname, sizeof(uint8_t), tmpimport->recnum, fp);
+        tmpimport->importname[tmpimport->recnum] = 0;
+        tmpimport->importnext = calloc(sizeof(struct IMPORTMODS), sizeof(uint8_t));
+        tmpimport = tmpimport->importnext;
     }
+
+    tmpimport = lxhdrinfo->importlist;
+
+    for (int i = 0; i < lxhdrinfo->importcount; i++)
+    {
+        printf("%d   %s\n", tmpimport->recnum, tmpimport->importname);
+        tmpimport = tmpimport->importnext;
+    }
+
+    uint32_t tmpulong;
+    
     printf("\n");
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table
