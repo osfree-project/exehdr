@@ -135,20 +135,22 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     }
     tmpimport->importnext = NULL;
 
-    uint32_t tmpulong;
-    
-    printf("\n");
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table
     // are numbered starting from one.
     lxhdrinfo->objtabpos = lxinfo->e32_objtab + exehdrinfo->exthdroffset;
     lxhdrinfo->objtabcount = lxinfo->e32_objcnt;
     lxhdrinfo->objtabsize = lxhdrinfo->objtabcount * sizeof(struct o32_obj);
-    lxhdrinfo->objrec = NULL;
+    lxhdrinfo->objrec =
+        calloc(lxhdrinfo->objtabsize, sizeof(uint8_t));
 
     fseek(fp, lxhdrinfo->objtabpos, SEEK_SET);
+    fread(&lxhdrinfo->objrec, sizeof(uint8_t), lxhdrinfo->objtabsize, fp);
 
-    for (int i = 0; i < lxinfo->e32_objcnt; i++)
+    uint32_t tmpulong;
+    
+    fseek(fp, lxhdrinfo->objtabpos, SEEK_SET);
+    for (int i = 0; i < lxhdrinfo->objtabcount; i++)
     {
         printf("%d  ", i + 1);
         for (int ii = 0; ii < 6; ii++)

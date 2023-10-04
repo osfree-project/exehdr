@@ -87,6 +87,21 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
                lxinfo->e32_stacksize, lxinfo->e32_stacksize);
 
+    if(!exehdrinfo->verbose){
+
+        struct o32_obj *objptr = lxhdrinfo->objrec;
+        // printf("QQ %#08lx\n", objptr->o32_size);
+
+        printf("\n no. virtual  virtual  map      map      flags\n");
+        printf("     address   size    index    size\n");
+
+        for(int x=0; x<lxhdrinfo->objtabcount; x++){
+            printf("%04x \n", x+1);
+
+        }
+
+    }
+
     // just extra display only if verbose
     if (exehdrinfo->verbose)
     {
