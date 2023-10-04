@@ -184,6 +184,20 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Module version                  %lu\n", lxinfo->e32_ver);
         printf("Page size:                      %#08lx (%lu) bytes\n",
                lxhdrinfo->pagesize, lxhdrinfo->pagesize);
+
+        
+        // Import modules -->
+        printf("Import modules:\n");
+        
+        struct IMPORTMODS *tmpimport = lxhdrinfo->importlist;
+
+        for (int i = 0; i < lxhdrinfo->importcount; i++)
+        {
+            printf("   %s\n", tmpimport->importname);
+            tmpimport = tmpimport->importnext;
+        }
+        // <-- end Import modules
+
         printf("e32_pageshift                   %#08lx (%lu)\n",
                lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
 

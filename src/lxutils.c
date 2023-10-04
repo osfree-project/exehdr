@@ -123,27 +123,17 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // seek to start of imports
     fseek(fp, lxhdrinfo->importpos, SEEK_SET);
 
-    printf("\n");
-
     struct IMPORTMODS *tmpimport = lxhdrinfo->importlist;
 
     for (int i = 0; i < lxhdrinfo->importcount; i++)
     {
-        printf("%d  ", i + 1);
         fread(&tmpimport->recnum, sizeof(uint8_t), 1, fp);
         fread(&tmpimport->importname, sizeof(uint8_t), tmpimport->recnum, fp);
         tmpimport->importname[tmpimport->recnum] = 0;
         tmpimport->importnext = calloc(sizeof(struct IMPORTMODS), sizeof(uint8_t));
         tmpimport = tmpimport->importnext;
     }
-
-    tmpimport = lxhdrinfo->importlist;
-
-    for (int i = 0; i < lxhdrinfo->importcount; i++)
-    {
-        printf("%d   %s\n", tmpimport->recnum, tmpimport->importname);
-        tmpimport = tmpimport->importnext;
-    }
+    tmpimport->importnext = NULL;
 
     uint32_t tmpulong;
     
