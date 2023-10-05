@@ -141,25 +141,38 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     lxhdrinfo->objtabpos = lxinfo->e32_objtab + exehdrinfo->exthdroffset;
     lxhdrinfo->objtabcount = lxinfo->e32_objcnt;
     lxhdrinfo->objtabsize = lxhdrinfo->objtabcount * sizeof(struct o32_obj);
-    lxhdrinfo->objrec =
-        calloc(lxhdrinfo->objtabsize, sizeof(uint8_t));
+    lxhdrinfo->objrec = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
 
+    // seek to start of objects
     fseek(fp, lxhdrinfo->objtabpos, SEEK_SET);
-    fread(&lxhdrinfo->objrec, sizeof(uint8_t), lxhdrinfo->objtabsize, fp);
 
-    uint32_t tmpulong;
-    
-    fseek(fp, lxhdrinfo->objtabpos, SEEK_SET);
+    struct LXOBJECTS *tmpobject = lxhdrinfo->objrec;
+
+    struct o32_obj tmpobj = {0};
+
     for (int i = 0; i < lxhdrinfo->objtabcount; i++)
     {
-        printf("%d  ", i + 1);
-        for (int ii = 0; ii < 6; ii++)
-        {
-            fread(&tmpulong, sizeof(uint32_t), 1, fp);
-            printf("%#08lx  ", tmpulong);
-        }
-        printf("\n");
+        fread(&tmpobj, sizeof(struct o32_obj), 1, fp);
+
+        tmpobject->o32_size = tmpobj.o32_size;
+        tmpobject->o32_base = tmpobj.o32_base;
+        tmpobject->o32_flags = tmpobj.o32_flags;
+        tmpobject->o32_pagemap = tmpobj.o32_pagemap;
+        tmpobject->o32_mapsize = tmpobj.o32_mapsize;
+        tmpobject->o32_reserved = tmpobj.o32_reserved;
+
+        printf("%08lx  %08lx  %08lx  %08lx  %08lx  %08lx\n",
+               tmpobject->o32_size,
+               tmpobject->o32_base,
+               tmpobject->o32_flags,
+               tmpobject->o32_pagemap,
+               tmpobject->o32_mapsize,
+               tmpobject->o32_reserved);
+
+        lxhdrinfo->objrec->nextobject = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
+        tmpobject = lxhdrinfo->objrec->nextobject;
     }
+    tmpobject = NULL;
     printf("\n");
     /*
     struct o32_obj {

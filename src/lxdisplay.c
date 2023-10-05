@@ -87,19 +87,22 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
                lxinfo->e32_stacksize, lxinfo->e32_stacksize);
 
-    if(!exehdrinfo->verbose){
-
-        struct o32_obj *objptr = lxhdrinfo->objrec;
-        // printf("QQ %#08lx\n", objptr->o32_size);
+    if (!exehdrinfo->verbose)
+    {
+        struct LXOBJECTS *tmpobject = lxhdrinfo->objrec;
 
         printf("\n no. virtual  virtual  map      map      flags\n");
         printf("     address   size    index    size\n");
 
-        for(int x=0; x<lxhdrinfo->objtabcount; x++){
-            printf("%04x \n", x+1);
-
+        for (int x = 0; x < lxhdrinfo->objtabcount; x++)
+        {
+            printf("%04x %08lx %08lx %08lx %08lx\n", x + 1,
+                   tmpobject->o32_base,
+                   tmpobject->o32_size,
+                   tmpobject->o32_mapsize,
+                   tmpobject->o32_mapsize);
+            tmpobject = tmpobject->nextobject;
         }
-
     }
 
     // just extra display only if verbose
@@ -200,10 +203,9 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Page size:                      %#08lx (%lu) bytes\n",
                lxhdrinfo->pagesize, lxhdrinfo->pagesize);
 
-        
         // Import modules -->
         printf("Import modules:\n");
-        
+
         struct IMPORTMODS *tmpimport = lxhdrinfo->importlist;
 
         for (int i = 0; i < lxhdrinfo->importcount; i++)
@@ -243,15 +245,15 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
 
         printf("The EXE format level      %lu\n", lxinfo->e32_level);
+
+        printf("e32_fixupsize        %#08lx (%lu)\n", lxinfo->e32_fixupsize, lxinfo->e32_fixupsize);
+        printf("e32_fixupsum         %#08lx (%lu)\n", lxinfo->e32_fixupsum, lxinfo->e32_fixupsum);
+
+        printf("e32_ldrsize          %#08lx (%lu)\n", lxinfo->e32_ldrsize, lxinfo->e32_ldrsize);
+        printf("e32_ldrsum           %#08lx (%lu)\n", lxinfo->e32_ldrsum, lxinfo->e32_ldrsum);
+
+        printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap, lxinfo->e32_objmap);
     }
-
-    printf("e32_fixupsize        %#08lx (%lu)\n", lxinfo->e32_fixupsize, lxinfo->e32_fixupsize);
-    printf("e32_fixupsum         %#08lx (%lu)\n", lxinfo->e32_fixupsum, lxinfo->e32_fixupsum);
-
-    printf("e32_ldrsize          %#08lx (%lu)\n", lxinfo->e32_ldrsize, lxinfo->e32_ldrsize);
-    printf("e32_ldrsum           %#08lx (%lu)\n", lxinfo->e32_ldrsum, lxinfo->e32_ldrsum);
-
-    printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap, lxinfo->e32_objmap);
 
     return;
 }
