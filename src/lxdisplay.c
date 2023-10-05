@@ -82,7 +82,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
            lxinfo->e32_stackobj, lxinfo->e32_esp);
     printf("Automatic data object:          %lu\n",
-           0);
+           lxhdrinfo->objtabcount); // I do not know if this is correct
     if (lxinfo->e32_stacksize)
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
                lxinfo->e32_stacksize, lxinfo->e32_stacksize);
@@ -96,11 +96,12 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         for (int x = 0; x < lxhdrinfo->objtabcount; x++)
         {
-            printf("%04x %08lx %08lx %08lx %08lx\n", x + 1,
+            printf("%04x %08lx %08lx %08lx %08lx %08lx\n", x + 1,
                    tmpobject->o32_base,
                    tmpobject->o32_size,
+                   tmpobject->o32_pagemap,
                    tmpobject->o32_mapsize,
-                   tmpobject->o32_mapsize);
+                   tmpobject->o32_flags);
             tmpobject = tmpobject->nextobject;
         }
     }

@@ -127,12 +127,16 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     for (int i = 0; i < lxhdrinfo->importcount; i++)
     {
+        // read in an import record and setup local import block variables
         fread(&tmpimport->recnum, sizeof(uint8_t), 1, fp);
         fread(&tmpimport->importname, sizeof(uint8_t), tmpimport->recnum, fp);
         tmpimport->importname[tmpimport->recnum] = 0;
+
+        // get next import mem block and set tmp ptr to block
         tmpimport->importnext = calloc(sizeof(struct IMPORTMODS), sizeof(uint8_t));
         tmpimport = tmpimport->importnext;
     }
+    // set last pointer to NULL (end)
     tmpimport->importnext = NULL;
 
     // The number of entries in the Object Table is given by the # Objects
@@ -152,8 +156,10 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     for (int i = 0; i < lxhdrinfo->objtabcount; i++)
     {
+        // read in an object record
         fread(&tmpobj, sizeof(struct o32_obj), 1, fp);
-
+        
+        // setup local object block variables
         tmpobject->o32_size = tmpobj.o32_size;
         tmpobject->o32_base = tmpobj.o32_base;
         tmpobject->o32_flags = tmpobj.o32_flags;
@@ -161,29 +167,12 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         tmpobject->o32_mapsize = tmpobj.o32_mapsize;
         tmpobject->o32_reserved = tmpobj.o32_reserved;
 
-        printf("%08lx  %08lx  %08lx  %08lx  %08lx  %08lx\n",
-               tmpobject->o32_size,
-               tmpobject->o32_base,
-               tmpobject->o32_flags,
-               tmpobject->o32_pagemap,
-               tmpobject->o32_mapsize,
-               tmpobject->o32_reserved);
-
-        lxhdrinfo->objrec->nextobject = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
-        tmpobject = lxhdrinfo->objrec->nextobject;
+        // get next object mem block and set tmp ptr to block
+        tmpobject->nextobject = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
+        tmpobject = tmpobject->nextobject;
     }
-    tmpobject = NULL;
-    printf("\n");
-    /*
-    struct o32_obj {
-        unsigned long   o32_size;
-        unsigned long   o32_base;
-        unsigned long   o32_flags;
-        unsigned long   o32_pagemap;
-        unsigned long   o32_mapsize;
-        unsigned long   o32_reserved;
-    };
-    */
+    // set last pointer to NULL (end)
+    tmpobject->nextobject = NULL;
 
     fclose(fp);
 
