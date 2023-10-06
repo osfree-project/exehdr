@@ -96,12 +96,24 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         for (int x = 0; x < lxhdrinfo->objtabcount; x++)
         {
-            printf("%04x %08lx %08lx %08lx %08lx %08lx\n", x + 1,
+            printf("%04x %08lx %08lx %08lx %08lx ",
+                   x + 1,
                    tmpobject->o32_base,
                    tmpobject->o32_size,
                    tmpobject->o32_pagemap,
-                   tmpobject->o32_mapsize,
-                   tmpobject->o32_flags);
+                   tmpobject->o32_mapsize);
+
+            if (tmpobject->o32_flags & OBJREAD)
+                printf("Readable, ");
+
+            if (tmpobject->o32_flags & OBJWRITE)
+                printf("Writable, ");
+
+            if (tmpobject->o32_flags & OBJEXE)
+                printf("Executable, ");
+
+            printf("\n");
+
             tmpobject = tmpobject->nextobject;
         }
     }

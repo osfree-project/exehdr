@@ -78,6 +78,10 @@ struct IMPORTMODS
     char importname[255]; // The length of each ascii name string is limited to 255 characters
 };
 
+// #define OBJREAD 0x0001  // Readable Object
+// #define OBJWRITE 0x0002 // Writable Object
+#define OBJEXE 0x0004   // Executable Object.
+
 struct LXOBJECTS
 {
     struct LXOBJECTS *nextobject; // pointer to next struct
