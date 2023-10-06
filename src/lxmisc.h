@@ -80,12 +80,12 @@ struct IMPORTMODS
 
 struct LXOBJECTS
 {
-    struct LXOBJECTS *nextobject;
-    unsigned long o32_size;
-    unsigned long o32_base;
-    unsigned long o32_flags;
-    unsigned long o32_pagemap;
-    unsigned long o32_mapsize;
+    struct LXOBJECTS *nextobject; // pointer to next struct
+    unsigned long o32_size;       // virtual size
+    unsigned long o32_base;       // virtual address
+    unsigned long o32_flags;      // flags
+    unsigned long o32_pagemap;    // map index
+    unsigned long o32_mapsize;    // map size
     unsigned long o32_reserved;
 };
 
