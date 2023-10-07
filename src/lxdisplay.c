@@ -177,7 +177,10 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             switch (objtypeflg)
             {
             case OBJNONPERM:
-                tmpobjflag[indexobjflag++] = "NONPERMANENT";
+                if (exehdrinfo->verbose)
+                {
+                    tmpobjflag[indexobjflag++] = "NONPERMANENT";
+                }
                 break;
             case OBJPERM:
                 tmpobjflag[indexobjflag++] = "PERMANENT";
@@ -192,7 +195,10 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                 tmpobjflag[indexobjflag++] = "DYNAMIC";
                 break;
             case LNKNONPERM:
-                tmpobjflag[indexobjflag++] = "NONPERMANENT";
+                if (exehdrinfo->verbose)
+                {
+                    tmpobjflag[indexobjflag++] = "NONPERMANENT";
+                }
                 break;
             } // end object type
 
@@ -211,6 +217,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             if (tmpobject->o32_flags & OBJIOPL)
                 tmpobjflag[indexobjflag++] = "IOPL";
 
+            // use 40 length
             for (int x = 0; x < indexobjflag; x++)
                 printf("%s ", tmpobjflag[x]);
 

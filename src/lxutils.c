@@ -154,8 +154,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     struct o32_obj tmpobj = {0};
 
-    printf("***********************obj: %08lx\n", lxhdrinfo->objtabpos);
-
     for (int i = 0; i < lxhdrinfo->objtabcount; i++)
     {
         // read in an object record
