@@ -46,6 +46,8 @@ int processlx(EXEHDRINFO *exehdrinfo)
     getlxinfo(&lxhdrinfo, exehdrinfo, lxinfo);
     displaylx(&lxhdrinfo, exehdrinfo, lxinfo);
 
+    // need to do mem cleanup
+
     return (0);
 }
 
@@ -139,6 +141,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // set last pointer to NULL (end)
     tmpimport->importnext = NULL;
 
+    // ************** Object Table **************
+    //
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table
     // are numbered starting from one.
@@ -158,7 +162,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     {
         // read in an object record
         fread(&tmpobj, sizeof(struct o32_obj), 1, fp);
-        
+
         // setup local object block variables
         tmpobject->o32_size = tmpobj.o32_size;
         tmpobject->o32_base = tmpobj.o32_base;
@@ -173,6 +177,46 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     }
     // set last pointer to NULL (end)
     tmpobject->nextobject = NULL;
+
+    // Non-resident Names Table
+    if (lxinfo->e32_cbnrestab == 0)
+    {
+        lxhdrinfo->nrestabpos = 0;
+        lxhdrinfo->nrestabcount = 0;
+    }
+    else
+    {
+
+        lxhdrinfo->nrestabpos = (lxinfo->e32_nrestab + exehdrinfo->exthdroffset);
+        lxhdrinfo->nrestabcount = lxinfo->e32_cbnrestab;
+
+        fseek(fp, lxhdrinfo->nrestabpos, SEEK_SET);
+
+        printf("POS %08lx\n", exehdrinfo->exthdroffset);
+        printf("POS %08lx\n", lxinfo->e32_nrestab);
+        printf("POS %08lx\n", lxhdrinfo->nrestabpos);
+
+        uint8_t temp;
+        uint8_t resname[255];
+        uint16_t ord;
+
+        for (int x = 0; x < lxhdrinfo->nrestabcount; x++)
+        {
+            fread(&temp, sizeof(uint8_t), 1, fp);
+            fread(resname, sizeof(uint8_t), temp, fp);
+            resname[temp] = 0;
+            fread(&ord, sizeof(uint16_t), 1, fp);
+
+            printf("%d   %s   %d\n", temp, resname, ord);
+        }
+    }
+
+    printf("DIR:  %lu\n", lxinfo->e32_dirtab);
+    printf("DIR:  %lu\n", lxinfo->e32_dircnt);
+
+    printf("ENT:  %lu\n", lxinfo->e32_enttab);
+
+    printf("PRO:  %lu\n", lxinfo->e32_impproc);
 
     fclose(fp);
 

@@ -87,7 +87,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
                lxinfo->e32_stacksize, lxinfo->e32_stacksize);
 
-    if (!exehdrinfo->verbose)
+    if (!exehdrinfo->verbose & lxhdrinfo->objtabcount != 0)
     {
         struct LXOBJECTS *tmpobject = lxhdrinfo->objrec;
 
@@ -218,9 +218,16 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                 tmpobjflag[indexobjflag++] = "IOPL";
 
             // use 40 length
-            for (int x = 0; x < indexobjflag; x++)
-                printf("%s ", tmpobjflag[x]);
+            uint8_t dispsecline = 0;
+            char dispbuffer[] = {0};
 
+            for (int x = 0; x < indexobjflag; x++)
+            {
+                sprintf(dispbuffer, "%s", tmpobjflag[x]);
+                if (x != indexobjflag - 1)
+                    strcat(dispbuffer, ",");
+                printf("%s ", dispbuffer);
+            }
             printf("\n");
 
             tmpobject = tmpobject->nextobject;
