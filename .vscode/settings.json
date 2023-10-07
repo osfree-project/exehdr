@@ -1,0 +1,13 @@
+{
+    "files.associations": {
+        "exe386.h": "c",
+        "cstdint": "c",
+        "stdlib.h": "c",
+        "types.h": "c",
+        "stdint.h": "c",
+        "newexe.h": "c",
+        "cstdio": "c",
+        "exemisc.h": "c",
+        "os2.h": "c"
+    }
+}

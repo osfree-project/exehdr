@@ -103,14 +103,116 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                    tmpobject->o32_pagemap,
                    tmpobject->o32_mapsize);
 
+            /*
+             *  Format of O32_FLAGS(x)
+             *
+             *  High word of dword flag field is not used for now.
+             *  Low word has the following format:
+             *
+             *               OBJTYPEMASK
+             *                 0x0700
+             *                 ------
+             *  15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  - bit no
+             *   |  |  |  |     | | | | | | | | | | |
+             *   |  |  |  |     | | | | | | | | | | +--- Readable Object
+             *   |  |  |  |     | | | | | | | | | +----- Writeable Object
+             *   |  |  |  |     | | | | | | | | +------- Executable Object
+             *   |  |  |  |     | | | | | | | +--------- Resource Object
+             *   |  |  |  |     | | | | | | +----------- Object is Discardable
+             *   |  |  |  |     | | | | | +------------- Object is Shared
+             *   |  |  |  |     | | | | +--------------- Object has preload pages
+             *   |  |  |  |     | | | +----------------- Object has invalid pages
+             *   |  |  |  |     | | +------------------- Object is permanent and swappable      X  8
+             *   |  |  |  |     | +--------------------- Object is permanent and resident       X  9
+             *   |  |  |  |     +----------------------- Object is permanent and long lockable  X 10
+             *   |  |  |  +----------------------------- 16:16 alias required (80x86 specific)
+             *   |  |  +-------------------------------- Big/Default bit setting (80x86 specific)
+             *   |  +----------------------------------- Object is conforming for code (80x86 specific)
+             *   +-------------------------------------- Object I/O privilege level (80x86 specific)
+             */
+
+            uint8_t indexobjflag = 0;
+
+            char *tmpobjflag[15];
+
             if (tmpobject->o32_flags & OBJREAD)
-                printf("Readable, ");
+                tmpobjflag[indexobjflag++] = "READABLE";
 
             if (tmpobject->o32_flags & OBJWRITE)
-                printf("Writable, ");
+                tmpobjflag[indexobjflag++] = "WRITEABLE";
 
-            if (tmpobject->o32_flags & OBJEXE)
-                printf("Executable, ");
+            if (tmpobject->o32_flags & NSEXRD)
+                tmpobjflag[indexobjflag++] = "EXECUTABLE";
+
+            if (tmpobject->o32_flags & OBJRSRC)
+                tmpobjflag[indexobjflag++] = "RESOURCE";
+
+            if (tmpobject->o32_flags & NSDISCARD)
+                tmpobjflag[indexobjflag++] = "DISCARDABLE";
+
+            if (tmpobject->o32_flags & NSSHARED)
+                tmpobjflag[indexobjflag++] = "SHARED"; // X
+
+            if (tmpobject->o32_flags & NSPRELOAD)
+                tmpobjflag[indexobjflag++] = "PRELOAD";
+
+            if (tmpobject->o32_flags & OBJINVALID)
+                tmpobjflag[indexobjflag++] = "INVALID-PAGES";
+
+            /** Took me a bit to figure below, know why? Because the OS/2 exehdr.exe is F'd up
+             *
+             * OBJTYPE
+             *
+             * 10  9  8
+             *             OBJNONPERM     0x0000 NONPERMANENT zero in the .EXE but LINK386 uses 6
+             *        X    OBJPERM        0x0100 PERMANENT
+             *     X       OBJRESIDENT    0x0200 RESIDENT
+             *     X  X    OBJCONTIG      0x0300 CONTIGUOUS
+             *  X          OBJDYNAMIC     0x0400 DYNAMIC
+             *  X  X       LNKNONPERM     0x0600 NONPERMANENT
+             */
+
+            uint32_t objtypeflg = (tmpobject->o32_flags & OBJTYPEMASK);
+
+            switch (objtypeflg)
+            {
+            case OBJNONPERM:
+                tmpobjflag[indexobjflag++] = "NONPERMANENT";
+                break;
+            case OBJPERM:
+                tmpobjflag[indexobjflag++] = "PERMANENT";
+                break;
+            case OBJRESIDENT:
+                tmpobjflag[indexobjflag++] = "RESIDENT";
+                break;
+            case OBJCONTIG:
+                tmpobjflag[indexobjflag++] = "CONTIGUOUS";
+                break;
+            case OBJDYNAMIC:
+                tmpobjflag[indexobjflag++] = "DYNAMIC";
+                break;
+            case LNKNONPERM:
+                tmpobjflag[indexobjflag++] = "NONPERMANENT";
+                break;
+            } // end object type
+
+            if (tmpobject->o32_flags & OBJMICRO)
+                tmpobjflag[indexobjflag++] = "MICROKERNEL";
+
+            if (tmpobject->o32_flags & OBJALIAS16)
+                tmpobjflag[indexobjflag++] = "16:16 ALIAS";
+
+            if (tmpobject->o32_flags & OBJBIGDEF)
+                tmpobjflag[indexobjflag++] = "32-bit";
+
+            if (tmpobject->o32_flags & OBJIOPL)
+                tmpobjflag[indexobjflag++] = "CONFORMING";
+
+            if (tmpobject->o32_flags & OBJIOPL)
+                tmpobjflag[indexobjflag++] = "IOPL";
+
+            for (int x = 0; x < indexobjflag; x++)
+                printf("%s ", tmpobjflag[x]);
 
             printf("\n");
 

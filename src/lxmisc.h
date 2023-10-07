@@ -70,6 +70,7 @@
 #define OS_WIN386 0x0004  // Windows 386
 
 #define E32MPUNSAFE 0x80000L // MP Unsafe
+#define OBJMICRO 0x0800      // IBM Microkernel extension
 
 struct IMPORTMODS
 {
@@ -77,10 +78,6 @@ struct IMPORTMODS
     uint8_t recnum;       // This defines the length of the string in bytes.
     char importname[255]; // The length of each ascii name string is limited to 255 characters
 };
-
-// #define OBJREAD 0x0001  // Readable Object
-// #define OBJWRITE 0x0002 // Writable Object
-#define OBJEXE 0x0004   // Executable Object.
 
 struct LXOBJECTS
 {
