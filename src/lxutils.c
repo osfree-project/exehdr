@@ -178,6 +178,10 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // set last pointer to NULL (end)
     tmpobject->nextobject = NULL;
 
+    printf("NON-RES    %08lx\n", lxinfo->e32_nrestab);
+    printf("NON-RES#   %08lx\n", lxinfo->e32_cbnrestab);
+    printf("NON-RESCK  %08lx\n", lxinfo->e32_nressum);
+
     // Non-resident Names Table
     if (lxinfo->e32_cbnrestab == 0)
     {
@@ -192,9 +196,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
         fseek(fp, lxhdrinfo->nrestabpos, SEEK_SET);
 
-        printf("POS %08lx\n", exehdrinfo->exthdroffset);
-        printf("POS %08lx\n", lxinfo->e32_nrestab);
-        printf("POS %08lx\n", lxhdrinfo->nrestabpos);
+        printf("POS1 %08lx\n", exehdrinfo->exthdroffset);
+        printf("NON-RES    %08lx\n", lxinfo->e32_nrestab);
+        printf("NON-RES#   %08lx\n", lxinfo->e32_cbnrestab);
+        printf("NON-RESCK  %08lx\n", lxinfo->e32_nressum);
+        printf("POS3 %08lx\n", lxhdrinfo->nrestabpos);
 
         uint8_t temp;
         uint8_t resname[255];
@@ -207,7 +213,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             resname[temp] = 0;
             fread(&ord, sizeof(uint16_t), 1, fp);
 
-            printf("%d   %s   %d\n", temp, resname, ord);
+            // printf("%d   %s   %d\n", temp, resname, ord);
         }
     }
 
