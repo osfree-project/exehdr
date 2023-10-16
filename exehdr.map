@@ -1,7 +1,7 @@
-Open Watcom Linker Version 2.0 beta Sep 15 2023 22:59:22 (32-bit)
+Open Watcom Linker Version 2.0 beta Oct 12 2023 01:48:50 (32-bit)
 Copyright (c) 2002-2023 The Open Watcom Contributors. All Rights Reserved.
 Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
-Created on:       23/10/07 13:50:18
+Created on:       23/10/15 20:12:01
 Executable Image: exehdr.exe
 creating an OS/2 32-bit executable
 
@@ -465,4 +465,4 @@ D:\WATCOM\lib386\os2\os2386.lib
 Stack size:  00012000 (73728.)
 Memory size:  00019cd4 (105684.)
 Entry point address: 0002:00002f1a
-Link time: 00:00.43
+Link time: 00:00.41

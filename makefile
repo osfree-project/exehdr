@@ -18,12 +18,14 @@ SRCDIR = .\src
 
 INCLUDE = $(SRCDIR);$(%watcom)\h;$(%watcom)\h\os2
 
+DESC='Operating System/2 EXE File Header Utility Clone'
+
 !ifdef DEBUG
 CFLAGS  = -i=$(INCLUDE) -za99 -d3 -wx -od -DDEBUG $(MACHINE) -bm -bt=OS2
 LDFLAGS = d all op map,symf
 !else
 CFLAGS  = -i=$(INCLUDE) -za99 -d0 -wx -zq $(OPT) $(MACHINE) -bm -bt=OS2
-LDFLAGS = op map,symf
+LDFLAGS = op map,symf,de $(DESC)
 !endif
 
 .c:$(SRCDIR)

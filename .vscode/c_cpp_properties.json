@@ -16,12 +16,12 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "/opt/owv2/h/os2/",
-                "/opt/owv2/h/**",
+                "/opt/owv2/h/",
                 "/opt/owv2/h/sys/"
             ],
             "defines": [
                 "__WATCOMC__",
-                "_M_IX86",
+                "_M_I86",
                 "__OS2__"
             ],
             "compilerPath": "//opt//owv2//binp//wcc386.exe",
