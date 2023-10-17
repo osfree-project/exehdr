@@ -202,7 +202,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
      *  WPCOMET.DLL is oddball - mod name but no offset
      */
 
-    // size 0 - assume no entries
+    // if res table not zero then something is there - duh
+    // no matter exe or dll check first position for description
     if (lxinfo->e32_cbnrestab != 0)
     {
         uint8_t recsize;
@@ -217,10 +218,33 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         lxhdrinfo->desc[recsize] = 0;
         fread(&ordinal, sizeof(uint16_t), 1, fp);
 
-        // printf("%d  %s  %d\n", recsize, lxhdrinfo->desc, ordinal);
+        // here is how checking for being done - recsize + len byte + ordinal DW
+        // should = table size (e32_cbnrestab) if there are no exports
+        if ((recsize + 4) == lxinfo->e32_cbnrestab)
+            lxhdrinfo->restable = NULL; // initialize the info struct pointer to null
+        else
+        {
+            char temp[256];
+
+            // we are going to loop based on that final len being zero
+            // for end of res table
+            for (fread(&recsize, sizeof(uint8_t), 1, fp); recsize != 0;
+                 fread(&recsize, sizeof(uint8_t), 1, fp))
+            {
+                fread(temp, sizeof(uint8_t), recsize, fp);
+                temp[recsize] = 0;
+                fread(&ordinal, sizeof(uint16_t), 1, fp);
+
+                printf("EX: %s  %d\n", temp, ordinal);
+            }
+        }
+
+        // head to linked list of restable
+        // lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
     }
     else
     {
+        // res table is empty (no desc or exports) null the description string
         lxhdrinfo->desc[0] = 0;
     }
     /*

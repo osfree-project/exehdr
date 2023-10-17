@@ -90,6 +90,12 @@ struct LXOBJECTS
     unsigned long o32_reserved;
 };
 
+struct RESTABLE {
+    struct RESTABLE *nextrestab;
+    char resname[256];
+    uint16_t ordinal;
+};
+
 // https://www.hackerearth.com/practice/data-structures/linked-list/singly-linked-list/tutorial/
 
 // Header of message file
@@ -105,10 +111,12 @@ typedef struct _LXHDRINFO
     uint32_t objtabsize;
     uint32_t nrestabpos;
     uint32_t nrestabcount;
+
     // restable
     char desc[256];
     uint32_t restabsize;  // might delete
     uint32_t restabcksum; // seems always 0 - might save for check
+    struct RESTABLE *restable;
 
     uint32_t  autodata;
 
