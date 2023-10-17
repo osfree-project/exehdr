@@ -19,7 +19,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
 void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
-    printf("Description:                    BLANK ToDo\n");
+    printf("Description:                    %s\n", lxhdrinfo->desc);
 
     // printf("Header type:                    ");
     printf("\nModule type: (%d)                ", exehdrinfo->moduletype);
@@ -82,7 +82,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
            lxinfo->e32_stackobj, lxinfo->e32_esp);
     printf("Automatic data object:          %lu\n",
-           lxhdrinfo->objtabcount); // I do not know if this is correct
+           lxhdrinfo->autodata); 
     if (lxinfo->e32_stacksize)
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
                lxinfo->e32_stacksize, lxinfo->e32_stacksize);

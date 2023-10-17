@@ -105,6 +105,12 @@ typedef struct _LXHDRINFO
     uint32_t objtabsize;
     uint32_t nrestabpos;
     uint32_t nrestabcount;
+    // restable
+    char desc[256];
+    uint32_t restabsize;  // might delete
+    uint32_t restabcksum; // seems always 0 - might save for check
+
+    uint32_t  autodata;
 
     uint32_t fixupsize;
     uint32_t fpagetab;
