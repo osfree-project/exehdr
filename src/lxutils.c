@@ -204,13 +204,13 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     // if res table not zero then something is there - duh
     // no matter exe or dll check first position for description
-    if (lxinfo->e32_cbnrestab != 0)
+    if (lxinfo->e32_cbnrestab != 0 | lxinfo->e32_rsrctab != 0)
     {
         uint8_t recsize;
         uint16_t ordinal;
-
-        lxhdrinfo->restabsize = lxinfo->e32_cbnrestab;
-        lxhdrinfo->restabcksum = lxinfo->e32_nressum; // save curious about this one
+        
+        lxhdrinfo->nrestabsize = lxinfo->e32_cbnrestab; // store no use yet
+        lxhdrinfo->nrestabcksum = lxinfo->e32_nressum;  // save curious about this one
 
         fseek(fp, lxinfo->e32_nrestab, SEEK_SET);
         fread(&recsize, sizeof(uint8_t), 1, fp);
@@ -224,7 +224,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             lxhdrinfo->restable = NULL; // initialize the info struct pointer to null
         else
         {
-            lxhdrinfo->restabrecs = 0;
+            lxhdrinfo->nrestabcount = 0;
 
             lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
             struct RESTABLE *tmprestable = lxhdrinfo->restable;
@@ -234,7 +234,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             for (fread(&recsize, sizeof(uint8_t), 1, fp); recsize != 0;
                  fread(&recsize, sizeof(uint8_t), 1, fp))
             {
-                lxhdrinfo->restabrecs += 1;
+                lxhdrinfo->nrestabcount += 1;
 
                 // read in an import record and setup local restab block variables
                 fread(&tmprestable->resname, sizeof(uint8_t), recsize, fp);

@@ -218,7 +218,6 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                 tmpobjflag[indexobjflag++] = "IOPL";
 
             // use 40 length
-            uint8_t dispsecline = 0;
             char dispbuffer[] = {0};
 
             for (int x = 0; x < indexobjflag; x++)
@@ -236,14 +235,20 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
     if (!exehdrinfo->verbose & lxhdrinfo->restable != NULL)
     {
+        struct RESTABLE *tmpobject = lxhdrinfo->restable;
+
         printf("\nExports:\n ord  obj   offset    name\n");
 
+        for (int x = 0; x < lxhdrinfo->nrestabcount; x++)
+        {
 
+            printf(" %03d  %03d  %08lx   %s\n",
+                   tmpobject->ordinal,
+                   0, 0,
+                   tmpobject->resname);
 
-
-        printf(" %03d  %03d  %08lx   %s\n",
-        1,10,1,"Name");
-        printf("x: %d\n",lxhdrinfo->restabrecs);
+            tmpobject = tmpobject->nextrestab;
+        }
     }
 
     // just extra display only if verbose

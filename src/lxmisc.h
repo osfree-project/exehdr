@@ -90,10 +90,17 @@ struct LXOBJECTS
     unsigned long o32_reserved;
 };
 
-struct RESTABLE {
+// Resident and Non-Resident Name Tables structure
+// and defines
+#define RESENTRY 0x00  // Entry from resident table
+#define NRESENTRY 0x01 // Entry from non-resident table
+
+struct RESTABLE
+{
     struct RESTABLE *nextrestab;
     char resname[256];
     uint16_t ordinal;
+    uint16_t type;
 };
 
 // https://www.hackerearth.com/practice/data-structures/linked-list/singly-linked-list/tutorial/
@@ -103,30 +110,36 @@ typedef struct _LXHDRINFO
 {
     uint32_t pagesize;
     uint32_t pageshift;
-    uint32_t importpos;
-    uint32_t importcount;
-    uint32_t importsize;
-    uint32_t objtabpos;
-    uint32_t objtabcount;
-    uint32_t objtabsize;
-    uint32_t nrestabpos;
-    uint32_t nrestabcount;
 
-    // restable
-    char desc[256];
-    uint32_t restabsize;  // might delete
-    uint32_t restabcksum; // seems always 0 - might save for check
-    uint32_t restabrecs;  // keep track of num res tab records - easier for me
-    struct RESTABLE *restable;
-
-
-    uint32_t  autodata;
+    uint32_t autodata;
 
     uint32_t fixupsize;
     uint32_t fpagetab;
     uint32_t frectab;
+
+    // imports
+    uint32_t importpos;
+    uint32_t importcount;
+    uint32_t importsize;
     struct IMPORTMODS *importlist;
+
+    // Object Table
+    uint32_t objtabpos;   // actual fseek position
+    uint32_t objtabcount; // number of objects
+    uint32_t objtabsize;
     struct LXOBJECTS *objrec;
+
+    // Resident and Non-Resident Name Tables
+    char desc[256];        // you know
+    uint32_t restabcount;  // number of resident entries
+    uint32_t nrestabcount; // number of non-resident entries
+
+    uint32_t restabrecs; // keep track of num res tab records - easier for me
+    struct RESTABLE *restable;
+
+    uint32_t nrestabsize;  // non res tab size
+    uint32_t nrestabcksum; // seems always 0 - might save for check
+
 } LXHDRINFO;
 
 #endif
