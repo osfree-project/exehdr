@@ -224,59 +224,37 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             lxhdrinfo->restable = NULL; // initialize the info struct pointer to null
         else
         {
-            char temp[256];
+            lxhdrinfo->restabrecs = 0;
+
+            lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
+            struct RESTABLE *tmprestable = lxhdrinfo->restable;
 
             // we are going to loop based on that final len being zero
             // for end of res table
             for (fread(&recsize, sizeof(uint8_t), 1, fp); recsize != 0;
                  fread(&recsize, sizeof(uint8_t), 1, fp))
             {
-                fread(temp, sizeof(uint8_t), recsize, fp);
-                temp[recsize] = 0;
-                fread(&ordinal, sizeof(uint16_t), 1, fp);
+                lxhdrinfo->restabrecs += 1;
 
-                printf("EX: %s  %d\n", temp, ordinal);
+                // read in an import record and setup local restab block variables
+                fread(&tmprestable->resname, sizeof(uint8_t), recsize, fp);
+                tmprestable->resname[recsize] = 0;
+                fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);
+
+                // get next restab mem block and set tmp ptr to block
+                tmprestable->nextrestab = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
+                tmprestable = tmprestable->nextrestab;
             }
+            // set last pointer to NULL (end)
+            tmprestable->nextrestab = NULL;
         }
-
-        // head to linked list of restable
-        // lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
     }
     else
     {
         // res table is empty (no desc or exports) null the description string
         lxhdrinfo->desc[0] = 0;
     }
-    /*
-        else
-        {
 
-            lxhdrinfo->nrestabpos = (lxinfo->e32_nrestab + exehdrinfo->exthdroffset);
-            lxhdrinfo->nrestabcount = lxinfo->e32_cbnrestab;
-
-            fseek(fp, lxhdrinfo->nrestabpos, SEEK_SET);
-
-            printf("POS1 %08lx\n", exehdrinfo->exthdroffset);
-            printf("NON-RES    %08lx\n", lxinfo->e32_nrestab);
-            printf("NON-RES#   %08lx\n", lxinfo->e32_cbnrestab);
-            printf("NON-RESCK  %08lx\n", lxinfo->e32_nressum);
-            printf("POS3 %08lx\n", lxhdrinfo->nrestabpos);
-
-            uint8_t temp;
-            uint8_t resname[255];
-            uint16_t ord;
-
-            for (int x = 0; x < lxhdrinfo->nrestabcount; x++)
-            {
-                fread(&temp, sizeof(uint8_t), 1, fp);
-                fread(resname, sizeof(uint8_t), temp, fp);
-                resname[temp] = 0;
-                fread(&ord, sizeof(uint16_t), 1, fp);
-
-                // printf("%d   %s   %d\n", temp, resname, ord);
-            }
-        }
-    */
     /*
         printf("DIR:  %lu\n", lxinfo->e32_dirtab);
         printf("DIR:  %lu\n", lxinfo->e32_dircnt);

@@ -116,7 +116,9 @@ typedef struct _LXHDRINFO
     char desc[256];
     uint32_t restabsize;  // might delete
     uint32_t restabcksum; // seems always 0 - might save for check
+    uint32_t restabrecs;  // keep track of num res tab records - easier for me
     struct RESTABLE *restable;
+
 
     uint32_t  autodata;
 

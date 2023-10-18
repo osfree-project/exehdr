@@ -82,7 +82,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
            lxinfo->e32_stackobj, lxinfo->e32_esp);
     printf("Automatic data object:          %lu\n",
-           lxhdrinfo->autodata); 
+           lxhdrinfo->autodata);
     if (lxinfo->e32_stacksize)
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
                lxinfo->e32_stacksize, lxinfo->e32_stacksize);
@@ -232,6 +232,18 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
             tmpobject = tmpobject->nextobject;
         }
+    }
+
+    if (!exehdrinfo->verbose & lxhdrinfo->restable != NULL)
+    {
+        printf("\nExports:\n ord  obj   offset    name\n");
+
+
+
+
+        printf(" %03d  %03d  %08lx   %s\n",
+        1,10,1,"Name");
+        printf("x: %d\n",lxhdrinfo->restabrecs);
     }
 
     // just extra display only if verbose
