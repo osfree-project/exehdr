@@ -19,7 +19,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
 void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
-    printf("Description:                    %s\n", lxhdrinfo->desc);
+    printf("Description:                    %s\n", lxhdrinfo->desc2);
 
     // printf("Header type:                    ");
     printf("\nModule type: (%d)                ", exehdrinfo->moduletype);
@@ -250,6 +250,8 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             tmpobject = tmpobject->nextrestab;
         }
     }
+
+    printf("Res:  %s", lxhdrinfo->desc1);
 
     // just extra display only if verbose
     if (exehdrinfo->verbose)

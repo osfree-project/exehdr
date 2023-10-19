@@ -130,7 +130,8 @@ typedef struct _LXHDRINFO
     struct LXOBJECTS *objrec;
 
     // Resident and Non-Resident Name Tables
-    char desc[256];        // you know
+    char desc1[256];       // you know
+    char desc2[256];       // you know
     uint32_t restabcount;  // number of resident entries
     uint32_t nrestabcount; // number of non-resident entries
 
