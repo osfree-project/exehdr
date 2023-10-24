@@ -54,7 +54,7 @@
 #include "exeerr.h"
 
 void findfiletype(EXEHDRINFO *exehdrinfo);
-extern int processlx(EXEHDRINFO *exehdrinfo); // handles LX files
+extern void processlx(EXEHDRINFO *exehdrinfo); // handles LX files
 
 // global error display routine
 int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);

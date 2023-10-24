@@ -87,12 +87,14 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
                lxinfo->e32_stacksize, lxinfo->e32_stacksize);
 
+    // problem seems to be here
+
     if (!exehdrinfo->verbose & lxhdrinfo->objtabcount != 0)
     {
         struct LXOBJECTS *tmpobject = lxhdrinfo->objrec;
 
-        printf("\n no. virtual  virtual  map      map      flags\n");
-        printf("     address   size    index    size\n");
+        printf("\nno.  virtual  virtual  map      map      flags\n");
+        printf("     address  size     index    size\n");
 
         for (int x = 0; x < lxhdrinfo->objtabcount; x++)
         {
@@ -217,15 +219,11 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             if (tmpobject->o32_flags & OBJIOPL)
                 tmpobjflag[indexobjflag++] = "IOPL";
 
-            // use 40 length
-            char dispbuffer[] = {0};
-
             for (int x = 0; x < indexobjflag; x++)
             {
-                sprintf(dispbuffer, "%s", tmpobjflag[x]);
-                if (x != indexobjflag - 1)
-                    strcat(dispbuffer, ",");
-                printf("%s ", dispbuffer);
+                printf("%s", tmpobjflag[x]);
+                if (x != (indexobjflag - 1))
+                    printf(", ");
             }
             printf("\n");
 
@@ -233,17 +231,21 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         }
     }
 
-    if (!exehdrinfo->verbose & lxhdrinfo->restable != NULL)
+    // just sum res and non-res entries
+    int restotal = lxhdrinfo->restabcount + lxhdrinfo->nrestabcount;
+
+    if (!exehdrinfo->verbose & restotal > 0)
     {
         struct RESTABLE *tmpobject = lxhdrinfo->restable;
 
-        printf("\nExports:\n ord  obj   offset    name\n");
+        printf("\nExports:\n ord  res  obj   offset   name\n");
 
-        for (int x = 0; x < lxhdrinfo->nrestabcount; x++)
+        for (int x = 0; x < restotal; x++)
         {
 
-            printf(" %03d  %03d  %08lx   %s\n",
+            printf(" %03d  %s  %03d  %08lx  %s\n",
                    tmpobject->ordinal,
+                   (tmpobject->type ? " N " : " R "),
                    0, 0,
                    tmpobject->resname);
 
@@ -251,9 +253,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         }
     }
 
-    printf("Res:  %s", lxhdrinfo->desc1);
-
-    // just extra display only if verbose
+    // *** just extra display only if verbose
     if (exehdrinfo->verbose)
     {
         // display OS type

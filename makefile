@@ -20,9 +20,10 @@ INCLUDE = $(SRCDIR);$(%watcom)\h;$(%watcom)\h\os2
 
 DESC='Operating System/2 EXE File Header Utility Clone'
 
+#DEBUG = 1
 !ifdef DEBUG
 CFLAGS  = -i=$(INCLUDE) -za99 -d3 -wx -od -DDEBUG $(MACHINE) -bm -bt=OS2
-LDFLAGS = d all op map,symf
+LDFLAGS = d all op map,symf,de $(DESC)
 !else
 CFLAGS  = -i=$(INCLUDE) -za99 -d0 -wx -zq $(OPT) $(MACHINE) -bm -bt=OS2
 LDFLAGS = op map,symf,de $(DESC)
@@ -44,7 +45,7 @@ exehdr.exe: $(OBJS) exh.msg
 #!endif
 
 exh.msg:
-  mkmsgf -P 850 -L 9,1 msg/exh.txt 
+  mkmsgf -q -P 850 -L 9,1 msg/exh.txt 
 
 debug:  .SYMBOLIC
   @set DEBUG=1

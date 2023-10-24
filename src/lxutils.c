@@ -16,7 +16,7 @@ typedef unsigned short DWORD;
 #include "exeerr.h"
 #include "lxmisc.h"
 
-int processlx(EXEHDRINFO *exehdrinfo);
+void processlx(EXEHDRINFO *exehdrinfo);
 int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 
 extern void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
@@ -26,7 +26,7 @@ extern int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
  * Function:  processlx( )
  *
  */
-int processlx(EXEHDRINFO *exehdrinfo)
+void processlx(EXEHDRINFO *exehdrinfo)
 {
 
     struct e32_exe *lxinfo = {0};
@@ -47,8 +47,9 @@ int processlx(EXEHDRINFO *exehdrinfo)
     displaylx(&lxhdrinfo, exehdrinfo, lxinfo);
 
     // need to do mem cleanup
+    free(lxheader);
 
-    return (0);
+    // return (0);
 }
 
 /*************************************************************************
@@ -203,40 +204,77 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
      * !!! Remember table ends with a 00 byte:
      * "A zero length indicates there are no more entries in table."
      *
-     *  WPCOMET.DLL is oddball - mod name but no offset
      */
 
     // if nres or res table not zero then something is there - duh
     // no matter exe or dll check first position for description
-    if (lxinfo->e32_nrestab != 0 | lxinfo->e32_restab != 0)
+    if (lxinfo->e32_restab != 0 | lxinfo->e32_nrestab != 0)
     {
-        uint8_t recsize;
-        uint16_t ordinal;
+        uint8_t recsize = 0;
+        uint16_t ordinal = 0;
 
         lxhdrinfo->nrestabsize = lxinfo->e32_cbnrestab; // store no use yet
         lxhdrinfo->nrestabcksum = lxinfo->e32_nressum;  // save curious about this one
         lxhdrinfo->restable = NULL;                     // intialize RESTABLE pointer
+        struct RESTABLE *tmprestable = NULL;
 
         // res table is empty (no desc or exports) null the description string
-        lxhdrinfo->desc1[0] = 0; // res table
-        lxhdrinfo->desc2[0] = 0; // non-res table
+        lxhdrinfo->desc1[0] = 0; // res table 0 slot
+        lxhdrinfo->desc2[0] = 0; // non-res table 0 slot
 
-        /*
-         * I did the non resident table first because I wanted the description and
-         * then worked into export entries which also should explain why the resident
-         * table was processed second. It is just the nature of slowly recreating
-         * exehdr and learning the format at the same time. I should have rewrote this
-         * in a more logical flow, but I opted for this comment to save time.
+        /* So let's talk the resindent and non-resident table first slot
+         * The first slot in the resident table is the module name for every file
+         * I have looked at (DLL, EXE, ...). The first slot in the non-resident
+         * table is where the linker stuffs the description provided. Given
+         * this I assume there will always be a resident table.
          */
 
-        if (lxinfo->e32_restab != 0)
+        if (lxinfo->e32_restab != 0) // should always be true for first record, see above
         {
+            // okay here is another funny thing - resident table is ref to the
+            // LX header, but the non-resident table is ref'd to beginning of exe
+            // probably because it is off in another position of the file
+            uint32_t residentpos = lxinfo->e32_restab + exehdrinfo->exthdroffset;
+
             // get the description from the res table
-            fseek(fp, lxinfo->e32_restab, SEEK_SET);
+            fseek(fp, residentpos, SEEK_SET);
             fread(&recsize, sizeof(uint8_t), 1, fp);
             fread(&lxhdrinfo->desc1, sizeof(uint8_t), recsize, fp);
             lxhdrinfo->desc1[recsize] = 0;
             fread(&ordinal, sizeof(uint16_t), 1, fp); // read to move pos - will be 0
+
+            // set res module count to zero
+            lxhdrinfo->restabcount = 0;
+
+            // both res and non-res tables end with a zero byte so fread of recsize
+            // will be zero when all records read
+            for (fread(&recsize, sizeof(uint8_t), 1, fp); recsize != 0;
+                 fread(&recsize, sizeof(uint8_t), 1, fp))
+            {
+                // if this is the first pass calloc the first mem block
+                if (lxhdrinfo->restabcount == 0)
+                {
+                    lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
+                    tmprestable = lxhdrinfo->restable;
+                }
+
+                lxhdrinfo->restabcount += 1; // increment record count
+
+                // read in an import record and setup local restab block variables
+                fread(&tmprestable->resname, sizeof(uint8_t), recsize, fp); // res name
+                tmprestable->resname[recsize] = 0;                          // null term name
+                fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);      // ordinal num
+                tmprestable->type = RESENTRY;                               // type of mod entry
+
+                // get next restab mem block and set tmp ptr to block
+                tmprestable->nextrestab = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
+                tmprestable = tmprestable->nextrestab;
+            }
+
+            // set last struct next pointer to NULL if no non-res entries
+            // skip if we are just processing an EXE
+            if (lxinfo->e32_nrestab == 0 & lxhdrinfo->restabcount != 0)
+                tmprestable->nextrestab = NULL;
         }
 
         if (lxinfo->e32_nrestab != 0)
@@ -254,20 +292,23 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             {
                 lxhdrinfo->nrestabcount = 0;
 
-                lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
-                struct RESTABLE *tmprestable = lxhdrinfo->restable;
+                // if we have already added resident modules then continue by adding
+                // non-res modules else setup for non-res save mem block
+                if (lxhdrinfo->restabcount == 0)
+                    lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
 
                 // we are going to loop based on that final len being zero
                 // for end of res table
                 for (fread(&recsize, sizeof(uint8_t), 1, fp); recsize != 0;
                      fread(&recsize, sizeof(uint8_t), 1, fp))
                 {
-                    lxhdrinfo->nrestabcount += 1;
+                    lxhdrinfo->nrestabcount += 1; // increment record count
 
                     // read in an import record and setup local restab block variables
-                    fread(&tmprestable->resname, sizeof(uint8_t), recsize, fp);
-                    tmprestable->resname[recsize] = 0;
-                    fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);
+                    fread(&tmprestable->resname, sizeof(uint8_t), recsize, fp); // res name
+                    tmprestable->resname[recsize] = 0;                          // null term name
+                    fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);      // ordinal num
+                    tmprestable->type = NRESENTRY;                              // type of mod entry
 
                     // get next restab mem block and set tmp ptr to block
                     tmprestable->nextrestab = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
