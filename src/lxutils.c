@@ -20,6 +20,7 @@ void processlx(EXEHDRINFO *exehdrinfo);
 int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 
 extern void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+extern void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 extern int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
 
 /*************************************************************************
@@ -44,7 +45,10 @@ void processlx(EXEHDRINFO *exehdrinfo)
     lxinfo = (struct e32_exe *)lxheader;
 
     getlxinfo(&lxhdrinfo, exehdrinfo, lxinfo);
-    displaylx(&lxhdrinfo, exehdrinfo, lxinfo);
+    if (!exehdrinfo->dumpraw)
+        displaylx(&lxhdrinfo, exehdrinfo, lxinfo);
+    else
+        dumprawlx(exehdrinfo, lxinfo);
 
     // need to do mem cleanup
     free(lxheader);

@@ -71,6 +71,7 @@ int main(int argc, char *argv[])
     EXEHDRINFO exehdrinfo = {0};
 
     exehdrinfo.verbose = 0;
+    exehdrinfo.dumpraw = 0;
 
     // no args - print usage and exit
     if (argc == 1)
@@ -82,14 +83,13 @@ int main(int argc, char *argv[])
     }
 
     // Get program arguments using getopt()
-    while ((ch = getopt(argc, argv, "?h:H:n:m:M:N:p:P:r:R:s:S:vV")) != -1)
+    while ((ch = getopt(argc, argv, "?h:H:dDn:m:M:N:p:P:r:R:s:S:vV")) != -1)
     {
         switch (ch)
         {
         case 'v':
         case 'V':
             exehdrinfo.verbose += 1;
-            printf("VERBOSE\n");
             break;
 
         case 'm':
@@ -110,6 +110,11 @@ int main(int argc, char *argv[])
 
             exehdrmsg(1123, 1, 0);
             exit(1);
+
+        case 'd':
+        case 'D':
+            exehdrinfo.dumpraw += 1;
+            break;
 
         case 'n':
         case 'N':

@@ -34,7 +34,7 @@ LDFLAGS = op map,symf,de $(DESC)
 .c.obj:
   $(CC) $(CFLAGS) $(MACHINE) $<
 
-OBJS = exehdr.obj lxdisplay.obj lxutils.obj
+OBJS = exehdr.obj lxdisplay.obj lxutils.obj dumprawlx.obj
 
 all: exehdr.exe
 

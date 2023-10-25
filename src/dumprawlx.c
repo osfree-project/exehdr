@@ -1,0 +1,87 @@
+#include <os2.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <malloc.h>
+
+// not correct in exe386.h and not defined in basedev.h
+// bug report submitted 16 Sep 23
+#ifndef DWORD
+typedef unsigned long WORD;
+typedef unsigned short DWORD;
+#endif
+#include "exe386.h"
+#include "exemisc.h"
+#include "exeerr.h"
+#include "lxmisc.h"
+
+void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
+{
+    // open input file
+    FILE *fp = fopen(exehdrinfo->infile, "rb");
+    // if (fp == NULL)
+    //     return (1);
+
+    // seek to LX header offset at start or extended
+    if (exehdrinfo->LXOnly)
+        // seek for LX only
+        fseek(fp, 0L, SEEK_SET);
+    else
+        // seek for LX with MZ stub
+        fseek(fp, exehdrinfo->exthdroffset, SEEK_SET);
+
+    // read in LX header
+    fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
+
+    fclose(fp);
+
+    printf("\nRaw LX Header Dump:\n");
+    printf("Signature word (e32_magic)                       %c %c\n", lxinfo->e32_magic[0], lxinfo->e32_magic[1]);
+    printf("Byte Ordering (e32_border)                       %#02dx\n", lxinfo->e32_border);
+    printf("Word Ordering (e32_worder)                       %#02dx\n", lxinfo->e32_worder);
+    printf("EXE format level (e32_level)                     %#08lx\n", lxinfo->e32_level);
+    printf("Module CPU Type (e32_cpu)                        %#04dx\n", lxinfo->e32_cpu);
+    printf("Module OS Type (e32_os)                          %#04dx\n", lxinfo->e32_os);
+    printf("Module version (e32_ver)                         %#08lx\n", lxinfo->e32_ver);
+    printf("Module flags (e32_mflags)                        %#08lx\n", lxinfo->e32_mflags);
+    printf("Module number of pages (e32_mpages)              %#08lx\n", lxinfo->e32_mpages);
+    printf("Object # for instruction pointer(e32_startobj)   %#08lx\n", lxinfo->e32_startobj);
+    printf("Extended instruction pointer (e32_eip            %#08lx\n", lxinfo->e32_eip);
+    printf("Object # for stack pointer (e32_stackobj         %#08lx\n", lxinfo->e32_stackobj);
+    printf("Extended stack pointer (e32_esp)                 %#08lx\n", lxinfo->e32_esp);
+    printf(".EXE page size (e32_pagesize)                    %#08lx\n", lxinfo->e32_pagesize);
+    printf("Page alignment shift in .EXE (e32_pageshift)     %#08lx\n", lxinfo->e32_pageshift);
+    printf("Fixup section size (e32_fixupsize)               %#08lx\n", lxinfo->e32_fixupsize);
+    printf("Fixup section checksum (e32_fixupsum)            %#08lx\n", lxinfo->e32_fixupsum);
+    printf("Loader section size (e32_ldrsize)                %#08lx\n", lxinfo->e32_ldrsize);
+    printf("Loader section checksum (e32_ldrsum)             %#08lx\n", lxinfo->e32_ldrsum);
+    printf("Object table offset (e32_objtab)                 %#08lx\n", lxinfo->e32_objtab);
+    printf("Number of objects in module (e32_objcnt)         %#08lx\n", lxinfo->e32_objcnt);
+    printf("Object page map offset (e32_objmap)              %#08lx\n", lxinfo->e32_objmap);
+    printf("Object iterated data map offset (e32_itermap)    %#08lx\n", lxinfo->e32_itermap);
+    printf("Offset of Resource Table (e32_rsrctab)           %#08lx\n", lxinfo->e32_rsrctab);
+    printf("Number of resource entries (e32_rsrccnt)         %#08lx\n", lxinfo->e32_rsrccnt);
+    printf("Offset of resident name table (e32_restab)       %#08lx\n", lxinfo->e32_restab);
+    printf("Offset of Entry Table (e32_enttab)               %#08lx\n", lxinfo->e32_enttab);
+    printf("Offset of Module Directive Table (e32_dirtab)    %#08lx\n", lxinfo->e32_dirtab);
+    printf("Number of module directives (e32_dircnt)         %#08lx\n", lxinfo->e32_dircnt);
+    printf("Offset of Fixup Page Table (e32_fpagetab)        %#08lx\n", lxinfo->e32_fpagetab);
+    printf("Offset of Fixup Record Table (e32_frectab)       %#08lx\n", lxinfo->e32_frectab);
+    printf("Offset of Import Module Name Table (e32_impmod)  %#08lx\n", lxinfo->e32_impmod);
+    printf("Import Module Name Table Count (e32_impmodcnt)   %#08lx\n", lxinfo->e32_impmodcnt);
+    printf("Offset Import Procedure Name Table (e32_impproc) %#08lx\n", lxinfo->e32_impproc);
+    printf("Offset of Per-Page Checksum Table (e32_pagesum)  %#08lx\n", lxinfo->e32_pagesum);
+    printf("Offset of Enumerated Data Pages (e32_datapage)   %#08lx\n", lxinfo->e32_datapage);
+    printf("Number of preload pages (e32_preload)            %#08lx\n", lxinfo->e32_preload);
+    printf("Offset of Non-resident Names Table (e32_nrestab) %#08lx\n", lxinfo->e32_nrestab);
+    printf("Size of Non-resident Name Table (e32_cbnrestab)  %#08lx\n", lxinfo->e32_cbnrestab);
+    printf("Non-resident Name Table Checksum (e32_nressum)   %#08lx\n", lxinfo->e32_nressum);
+    printf("Object # automatic data object (e32_autodata)    %#08lx\n", lxinfo->e32_autodata);
+    printf("Offset of debugging information (e32_debuginfo)  %#08lx\n", lxinfo->e32_debuginfo);
+    printf("The length debugging info (bytes) (e32_debuglen) %#08lx\n", lxinfo->e32_debuglen);
+    printf("Size Non-resident Name Table (e32_instpreload)   %#08lx\n", lxinfo->e32_instpreload);
+    printf("Non-res Name Table Checksum (e32_instdemand)     %#08lx\n", lxinfo->e32_instdemand);
+    printf("Size of heap - for 16-bit apps (e32_heapsize)    %#08lx\n", lxinfo->e32_heapsize);
+    printf("Size of stack (e32_stacksize)                    %#08lx\n", lxinfo->e32_stacksize);
+}

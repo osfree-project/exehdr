@@ -68,6 +68,7 @@ typedef struct _EXEHDRINFO
     char outfile[CCHMAXPATH]; // output filename
 
     uint8_t verbose; // verbose flag
+    uint8_t dumpraw;
 
     uint8_t MZHeader; // DOS file or DOS2 Stub present
     uint8_t MZOnly;   // DOS file, no extended
