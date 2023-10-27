@@ -136,12 +136,13 @@ typedef struct _LXHDRINFO
     // uint32_t residentpos;  // start position of res table ref to LX
     uint32_t restabcount;  // number of resident entries
     uint32_t nrestabcount; // number of non-resident entries
-
     uint32_t restabrecs; // keep track of num res tab records - easier for me
     struct RESTABLE *restable;
-
     uint32_t nrestabsize;  // non res tab size
     uint32_t nrestabcksum; // seems always 0 - might save for check
+
+    // Entry Table
+    uint32_t entrytabpos; 
 
 } LXHDRINFO;
 

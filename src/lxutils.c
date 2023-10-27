@@ -23,6 +23,12 @@ extern void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_e
 extern void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
 extern int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
 
+/*
+ * Notes: Sone LX offsets are referenced to start of LX. The exehdrinfo->exthdroffset
+ * is processed in exehdr and either equals the MZ size + LX start or LX start with no
+ * MZ (0).
+ */
+
 /*************************************************************************
  * Function:  processlx( )
  *
@@ -324,10 +330,29 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         }
     }
 
+    // *************************************************************
+    // ***********************  Entry Table  ***********************
+    // *************************************************************
+    uint8_t bundlecnt;
+    uint8_t bundletype;
+
+    lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
+
+    // seek to start of objects
+    fseek(fp, lxhdrinfo->entrytabpos, SEEK_SET);
+    fread(&bundlecnt, sizeof(uint8_t), 1, fp);
+
+    if (bundlecnt)
+    {
+        fread(&bundletype, sizeof(uint8_t), 1, fp);
+        printf("Bundle Type:  %d   Count:  %d\n", bundletype, bundlecnt);
+    }
+    else
+        printf("no entry\n");
+
     /*
         printf("DIR:  %lu\n", lxinfo->e32_dirtab);
         printf("DIR:  %lu\n", lxinfo->e32_dircnt);
-        printf("ENT:  %lu\n", lxinfo->e32_enttab);
         printf("PRO:  %lu\n", lxinfo->e32_impproc);
     */
     fclose(fp);
