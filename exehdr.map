@@ -1,7 +1,7 @@
 Open Watcom Linker Version 2.0 beta Oct 20 2023 01:52:59 (32-bit)
 Copyright (c) 2002-2023 The Open Watcom Contributors. All Rights Reserved.
 Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
-Created on:       23/10/25 21:07:17
+Created on:       23/10/26 06:25:37
 Executable Image: exehdr.exe
 creating an OS/2 32-bit executable
 
@@ -13,7 +13,7 @@ creating an OS/2 32-bit executable
 Group                           Address              Size
 =====                           =======              ====
 
-DGROUP                          0003:00000000        00014130
+DGROUP                          0003:00000000        00014100
 
 
 
@@ -26,25 +26,25 @@ Segment                Class          Group          Address         Size
 
 _TEXT16                CODE           AUTO           0001:00000000   00000068
 BEGTEXT                CODE           AUTO           0002:00000000   00000007
-_TEXT                  CODE           AUTO           0002:00000010   00006e4b
-_MSGSEG32              CODE           AUTO           0002:00006e5c   00000030
+_TEXT                  CODE           AUTO           0002:00000010   00006e2b
+_MSGSEG32              CODE           AUTO           0002:00006e3c   00000030
 _NULL                  BEGDATA        DGROUP         0003:00000000   00000004
 _AFTERNULL             BEGDATA        DGROUP         0003:00000004   00000000
-CONST                  DATA           DGROUP         0003:00000004   00001a2a
-CONST2                 DATA           DGROUP         0003:00001a30   00000000
-_DATA                  DATA           DGROUP         0003:00001a30   00000468
-XIB                    DATA           DGROUP         0003:00001e98   00000000
-XI                     DATA           DGROUP         0003:00001e98   00000030
-XIE                    DATA           DGROUP         0003:00001ec8   00000000
-YIB                    DATA           DGROUP         0003:00001ec8   00000000
-YI                     DATA           DGROUP         0003:00001ec8   00000012
-YIE                    DATA           DGROUP         0003:00001eda   00000000
-TIB                    DATA           DGROUP         0003:00001eda   00000000
-TI                     DATA           DGROUP         0003:00001eda   00000000
-TIE                    DATA           DGROUP         0003:00001eda   00000000
-DATA                   DATA           DGROUP         0003:00001eda   00000000
-_BSS                   BSS            DGROUP         0003:00001edc   00000250
-STACK                  STACK          DGROUP         0003:00002130   00012000
+CONST                  DATA           DGROUP         0003:00000004   000019fc
+CONST2                 DATA           DGROUP         0003:00001a00   00000000
+_DATA                  DATA           DGROUP         0003:00001a00   00000468
+XIB                    DATA           DGROUP         0003:00001e68   00000000
+XI                     DATA           DGROUP         0003:00001e68   00000030
+XIE                    DATA           DGROUP         0003:00001e98   00000000
+YIB                    DATA           DGROUP         0003:00001e98   00000000
+YI                     DATA           DGROUP         0003:00001e98   00000012
+YIE                    DATA           DGROUP         0003:00001eaa   00000000
+TIB                    DATA           DGROUP         0003:00001eaa   00000000
+TI                     DATA           DGROUP         0003:00001eaa   00000000
+TIE                    DATA           DGROUP         0003:00001eaa   00000000
+DATA                   DATA           DGROUP         0003:00001eaa   00000000
+_BSS                   BSS            DGROUP         0003:00001eac   00000250
+STACK                  STACK          DGROUP         0003:00002100   00012000
 
 
                         +----------------+
@@ -72,353 +72,353 @@ Module: lxutils.obj(Z:\arcaos\exehdr\src\lxutils.c)
 Module: dumprawlx.obj(Z:\arcaos\exehdr\src\dumprawlx.c)
 0002:000022f0  dumprawlx_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(getopt.c)
-0003:00001a30  _optind
-0003:00001a34+ _opterr
-0003:00001a38+ ___altoptchar
-0002:00002780  getopt_
-0003:00001edc+ _optopt
-0003:00001ee0  _optarg
-0003:00001ee4+ ___optchar
+0003:00001a00  _optind
+0003:00001a04+ _opterr
+0003:00001a08+ ___altoptchar
+0002:00002760  getopt_
+0003:00001eac+ _optopt
+0003:00001eb0  _optarg
+0003:00001eb4+ ___optchar
 Module: D:\WATCOM\lib386\os2\clib3r.lib(strupr.c)
-0002:000029b0  _strupr_
+0002:00002990  _strupr_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(strncmp.c)
-0002:000029d0  strncmp_
+0002:000029b0  strncmp_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(printf.c)
-0002:00002a00  printf_
+0002:000029e0  printf_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(exit.c)
-0002:00002a17+ __null_int23_exit_
-0002:00002a18  exit_
-0002:00002a66* _exit_
-0003:00001a40+ ___int23_exit
-0003:00001a44+ ___FPE_handler_exit
+0002:000029f7+ __null_int23_exit_
+0002:000029f8  exit_
+0002:00002a46* _exit_
+0003:00001a10+ ___int23_exit
+0003:00001a14+ ___FPE_handler_exit
 Module: D:\WATCOM\lib386\os2\clib3r.lib(strncpy.c)
-0002:00002a80  strncpy_
+0002:00002a60  strncpy_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(accssos2.c)
-0002:00002ac0  access_
+0002:00002aa0  access_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(splitpat.c)
-0002:00002b50  _splitpath_
+0002:00002b30  _splitpath_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(cmp386.asm)
-0002:00002c20  strcmp_
+0002:00002c00  strcmp_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(sprintf.c)
-0002:00002d60  sprintf_
+0002:00002d40  sprintf_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(fopen.c)
-0002:00002d80+ __open_flags_
-0002:00002f90+ _fsopen_
-0002:00002fe0  fopen_
-0002:00003070* freopen_
+0002:00002d60+ __open_flags_
+0002:00002f70+ _fsopen_
+0002:00002fc0  fopen_
+0002:00003050* freopen_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(calloc.c)
-0002:000030d0  calloc_
+0002:000030b0  calloc_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(fread.c)
-0002:000030f0  fread_
+0002:000030d0  fread_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(fseek.c)
-0002:00003320  fseek_
+0002:00003300  fseek_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(fclose.c)
-0002:00003450  __doclose_
-0002:00003500  __shutdown_stream_
-0002:00003520  fclose_
-0003:00001ee8+ ___RmTmpFileFn
+0002:00003430  __doclose_
+0002:000034e0  __shutdown_stream_
+0002:00003500  fclose_
+0003:00001eb8+ ___RmTmpFileFn
 Module: D:\WATCOM\lib386\os2\clib3r.lib(nfree.c)
-0002:00003570  _nfree_
-0002:00003570  free_
-0003:00001eec  ___MiniHeapFreeRover
+0002:00003550  _nfree_
+0002:00003550  free_
+0003:00001ebc  ___MiniHeapFreeRover
 Module: D:\WATCOM\lib386\os2\clib3r.lib(cstart)
-0002:0000366a  _cstart_
+0002:0000364a  _cstart_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(argcv.c)
-0003:00001ef0  __argc
-0003:00001ef4  __argv
-0003:00001ef8  ___argc
-0003:00001efc  ___argv
+0003:00001ec0  __argc
+0003:00001ec4  __argv
+0003:00001ec8  ___argc
+0003:00001ecc  ___argv
 Module: D:\WATCOM\lib386\os2\clib3r.lib(istable.c)
-0002:00003700  __IsTable
+0002:000036e0  __IsTable
 Module: D:\WATCOM\lib386\os2\clib3r.lib(iob.c)
-0003:00001a48  ___iob
-0003:00001f00  ___OpenStreams
-0003:00001f04  ___ClosedStreams
+0003:00001a18  ___iob
+0003:00001ed0  ___OpenStreams
+0003:00001ed4  ___ClosedStreams
 Module: D:\WATCOM\lib386\os2\clib3r.lib(fprintf.c)
-0002:00003810  fprintf_
+0002:000037f0  fprintf_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(fprtf.c)
-0002:00003850  __fprtf_
+0002:00003830  __fprtf_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(maino32.c)
-0003:00001c50  __AccessFileH
-0003:00001c54  __ReleaseFileH
-0003:00001c58  __AccessIOB
-0003:00001c5c  __ReleaseIOB
-0003:00001c60  __AccessNHeap
-0003:00001c64* __AccessFHeap
-0003:00001c68  __ReleaseNHeap
-0003:00001c6c* __ReleaseFHeap
-0003:00001c70* __AccessTDList
-0003:00001c74* __ReleaseTDList
-0002:00003904  __threadstack_
-0002:0000390b* __threadid_
-0002:00003912  __OS2MainInit_
-0002:00003981+ __OS2Init_
-0002:000039bf* __OS2Fini_
-0002:000039c7  __exit_
-0003:00001c78+ ___sig_init_rtn
-0003:00001c7c* ___sig_fini_rtn
-0003:00001c80  __threadstksize
-0003:00001c84  ___process_fini
-0003:00001f08  ___Is_DLL
-0003:00001f0c+ ___saved_CS
+0003:00001c20  __AccessFileH
+0003:00001c24  __ReleaseFileH
+0003:00001c28  __AccessIOB
+0003:00001c2c  __ReleaseIOB
+0003:00001c30  __AccessNHeap
+0003:00001c34* __AccessFHeap
+0003:00001c38  __ReleaseNHeap
+0003:00001c3c* __ReleaseFHeap
+0003:00001c40* __AccessTDList
+0003:00001c44* __ReleaseTDList
+0002:000038e4  __threadstack_
+0002:000038eb* __threadid_
+0002:000038f2  __OS2MainInit_
+0002:00003961+ __OS2Init_
+0002:0000399f* __OS2Fini_
+0002:000039a7  __exit_
+0003:00001c48+ ___sig_init_rtn
+0003:00001c4c* ___sig_fini_rtn
+0003:00001c50  __threadstksize
+0003:00001c54  ___process_fini
+0003:00001ed8  ___Is_DLL
+0003:00001edc+ ___saved_CS
 Module: D:\WATCOM\lib386\os2\clib3r.lib(initrtns.c)
-0002:00003a20  __InitRtns
-0002:00003a70  __FiniRtns
+0002:00003a00  __InitRtns
+0002:00003a50  __FiniRtns
 Module: D:\WATCOM\lib386\os2\clib3r.lib(dosret.c)
-0002:00003ad0  __set_errno_dos_
-0002:00003b10* __set_errno_dos_reterr_
+0002:00003ab0  __set_errno_dos_
+0002:00003af0* __set_errno_dos_reterr_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbsnccnt.c)
-0002:00003b20  _mbsnccnt_
+0002:00003b00  _mbsnccnt_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbsncpy.c)
-0002:00003b50  _mbsncpy_
+0002:00003b30  _mbsncpy_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbsnbcnt.c)
-0002:00003b70  _mbsnbcnt_
+0002:00003b50  _mbsnbcnt_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbsnextc.c)
-0002:00003be0  _mbsnextc_
+0002:00003bc0  _mbsnextc_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbsinc.c)
-0002:00003c20  _mbsinc_
+0002:00003c00  _mbsinc_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(vsprintf.c)
-0002:00003c70  vsprintf_
+0002:00003c50  vsprintf_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(comtflag.c)
-0002:00003c90* __set_commode_
-0003:00001d8c  __commode
+0002:00003c70* __set_commode_
+0003:00001d5c  __commode
 Module: D:\WATCOM\lib386\os2\clib3r.lib(textmode.c)
-0003:00001d90  __fmode
+0003:00001d60  __fmode
 Module: D:\WATCOM\lib386\os2\clib3r.lib(snglthrd.c)
-0002:00003cb0  __shutdown_stack_checking_
-0003:00001d94  ___FirstThreadData
-0003:00001d98  ___GetThreadPtr
+0002:00003c90  __shutdown_stack_checking_
+0003:00001d64  ___FirstThreadData
+0003:00001d68  ___GetThreadPtr
 Module: D:\WATCOM\lib386\os2\clib3r.lib(tolower.c)
-0002:00003cc5  tolower_
+0002:00003ca5  tolower_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(openos2.c)
-0002:00003e80* open_
-0002:00003eb0  _sopen_
+0002:00003e60* open_
+0002:00003e90  _sopen_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(chktty.c)
-0002:00003ed0  __chktty_
+0002:00003eb0  __chktty_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(freefp.c)
-0002:00003f10  __freefp_
-0002:00003f50  __purgefp_
+0002:00003ef0  __freefp_
+0002:00003f30  __purgefp_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(allocfp.c)
-0002:00003f80  __allocfp_
+0002:00003f60  __allocfp_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(nmalloc.c)
-0002:00004040+ _use_os2_high_mem_
-0002:00004070* _os2lmalloc_
-0002:000040a0* _os2hmalloc_
-0002:000040e0  _nmalloc_
-0002:000040e0  malloc_
-0003:00001d9c  ___nheapbeg
-0003:00001da0  ___MiniHeapRover
-0003:00001da4  ___LargestSizeB4MiniHeapRover
-0003:00001da8  __os2_use_obj_any
+0002:00004020+ _use_os2_high_mem_
+0002:00004050* _os2lmalloc_
+0002:00004080* _os2hmalloc_
+0002:000040c0  _nmalloc_
+0002:000040c0  malloc_
+0003:00001d6c  ___nheapbeg
+0003:00001d70  ___MiniHeapRover
+0003:00001d74  ___LargestSizeB4MiniHeapRover
+0003:00001d78  __os2_use_obj_any
 Module: D:\WATCOM\lib386\os2\clib3r.lib(memset.c)
-0002:00004220  memset_
+0002:00004200  memset_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(qread.c)
-0002:00004240  __qread_
+0002:00004220  __qread_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(ioalloc.c)
-0002:00004270  __ioalloc_
+0002:00004250  __ioalloc_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(fgetc.c)
-0002:00004310  __fill_buffer_
-0002:00004410* fgetc_
+0002:000042f0  __fill_buffer_
+0002:000043f0* fgetc_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(lseek.c)
-0002:000044d0  lseek_
+0002:000044b0  lseek_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(flush.c)
-0002:00004500  __flush_
+0002:000044e0  __flush_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(tell.c)
-0002:00004600  _tell_
+0002:000045e0  _tell_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(__lseek.c)
-0002:00004620  __lseek_
+0002:00004600  __lseek_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(_clseos2.c)
-0002:00004650  __close_
+0002:00004630  __close_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mem.c)
-0002:00004690  __MemAllocator
-0002:00004740  __MemFree
+0002:00004670  __MemAllocator
+0002:00004720  __MemFree
 Module: D:\WATCOM\lib386\os2\clib3r.lib(main2o32.c)
-0002:00004880  __OS2Main
+0002:00004860  __OS2Main
 Module: D:\WATCOM\lib386\os2\clib3r.lib(segdefns)
 0002:00000003  ___begtext
 0003:00000000* __nullarea
-0003:00001e98  __Start_XI
-0003:00001ec8  __End_XI
-0003:00001ec8  __Start_YI
-0003:00001eda  __End_YI
+0003:00001e68  __Start_XI
+0003:00001e98  __End_XI
+0003:00001e98  __Start_YI
+0003:00001eaa  __End_YI
 Module: D:\WATCOM\lib386\os2\clib3r.lib(initargv.c)
-0002:00004a90  __Init_Argv_
-0002:00004ae0  __Fini_Argv_
+0002:00004a70  __Init_Argv_
+0002:00004ac0  __Fini_Argv_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(initfile.c)
-0002:00004b20  __InitFiles_
+0002:00004b00  __InitFiles_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(ioexit.c)
-0002:00004c20* fcloseall_
-0002:00004c30  __full_io_exit_
+0002:00004c00* fcloseall_
+0002:00004c10  __full_io_exit_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(fputc.c)
-0002:00004c40  fputc_
+0002:00004c20  fputc_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(prtf.c)
-0002:000057a0  __prtf_
+0002:00005780  __prtf_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(crwdata)
-0003:00001ded  __osmajor
-0003:00001dee  __osminor
-0003:00001db4  __LpCmdLine
-0003:00001db8  __LpPgmName
-0003:00001dac* __dynend
-0003:00001db0  __curbrk
-0003:00001ddc  __cbyte
-0003:00001de0  __cbyte2
-0003:00001de4* __child
-0003:00001de9  __Envptr
-0003:00001dbc* __LpDllName
-0003:00001dc0* __LpwCmdLine
-0003:00001dc4* __LpwPgmName
-0003:00001dc8* __LpwDllName
-0003:00001dcc* __STACKLOW
-0003:00001dd0* __STACKTOP
-0003:00001dd4  __ASTACKSIZ
-0003:00001dd8  __ASTACKPTR
-0003:00001de8* __no87
-0003:00001def* ___FPE_handler
+0003:00001dbd  __osmajor
+0003:00001dbe  __osminor
+0003:00001d84  __LpCmdLine
+0003:00001d88  __LpPgmName
+0003:00001d7c* __dynend
+0003:00001d80  __curbrk
+0003:00001dac  __cbyte
+0003:00001db0  __cbyte2
+0003:00001db4* __child
+0003:00001db9  __Envptr
+0003:00001d8c* __LpDllName
+0003:00001d90* __LpwCmdLine
+0003:00001d94* __LpwPgmName
+0003:00001d98* __LpwDllName
+0003:00001d9c* __STACKLOW
+0003:00001da0* __STACKTOP
+0003:00001da4  __ASTACKSIZ
+0003:00001da8  __ASTACKPTR
+0003:00001db8* __no87
+0003:00001dbf* ___FPE_handler
 Module: D:\WATCOM\lib386\os2\clib3r.lib(cinit.c)
-0002:000059c0  __CommonInit_
-0003:00002014  ___hmodule
+0002:000059a0  __CommonInit_
+0003:00001fe4  ___hmodule
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbterm.c)
-0002:000059d0  _mbterm_
+0002:000059b0  _mbterm_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbclen.c)
-0002:00005a10  _mbclen_
+0002:000059f0  _mbclen_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbsnbcpy.c)
-0002:00005a40  _mbsnbcpy_
+0002:00005a20  _mbsnbcpy_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbisdbcs.c)
-0003:00001df4  ___IsDBCS
+0003:00001dc4  ___IsDBCS
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbislead.c)
-0002:00005aa0* _ismbblead_
-0003:00002018  ___MBCSIsTable
+0002:00005a80* _ismbblead_
+0003:00001fe8  ___MBCSIsTable
 Module: D:\WATCOM\lib386\os2\clib3r.lib(umaskval.c)
-0003:00001df8  ___umaskval
+0003:00001dc8  ___umaskval
 Module: D:\WATCOM\lib386\os2\clib3r.lib(os2fil64.c)
-0003:00001dfc  ___os2_DosOpenL
-0003:00001e00+ ___os2_DosSetFilePtrL
-0003:00001e04+ ___os2_DosSetFileSizeL
-0003:00001e08+ ___os2_DosSetFileLocksL
+0003:00001dcc  ___os2_DosOpenL
+0003:00001dd0+ ___os2_DosSetFilePtrL
+0003:00001dd4+ ___os2_DosSetFileSizeL
+0003:00001dd8+ ___os2_DosSetFileLocksL
 Module: D:\WATCOM\lib386\os2\clib3r.lib(iomode.c)
-0002:00005bb0  __GetIOMode_
-0002:00005bd0  __SetIOMode_nogrow_
-0003:00001e0c  ___NFiles
-0003:00001e10  ___init_mode
-0003:00001e60  ___io_mode
+0002:00005b90  __GetIOMode_
+0002:00005bb0  __SetIOMode_nogrow_
+0003:00001ddc  ___NFiles
+0003:00001de0  ___init_mode
+0003:00001e30  ___io_mode
 Module: D:\WATCOM\lib386\os2\clib3r.lib(isattos2.c)
-0002:00005bf0  isatty_
+0002:00005bd0  isatty_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(stiomode.c)
-0002:00005c20  __grow_iomode_
-0002:00005cf0+ __shrink_iomode_
-0002:00005d70  __SetIOMode_
+0002:00005c00  __grow_iomode_
+0002:00005cd0+ __shrink_iomode_
+0002:00005d50  __SetIOMode_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(grownear.c)
-0002:00005f80  __ExpandDGROUP_
-0003:00001e64  __os2_obj_any_supported
+0002:00005f60  __ExpandDGROUP_
+0003:00001e34  __os2_obj_any_supported
 Module: D:\WATCOM\lib386\os2\clib3r.lib(nmemneed.c)
-0002:00006010  __nmemneed_
+0002:00005ff0  __nmemneed_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(__stos.asm)
-0002:00006020  __STOSB
-0002:0000605a* __STOSD
+0002:00006000  __STOSB
+0002:0000603a* __STOSD
 Module: D:\WATCOM\lib386\os2\clib3r.lib(flushall.c)
-0002:000060d0  __flushall_
-0002:00006110* flushall_
+0002:000060b0  __flushall_
+0002:000060f0* flushall_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(gtcheos2.c)
-0002:00006120  getche_
+0002:00006100  getche_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(fsync.c)
-0002:00006150  fsync_
+0002:00006130  fsync_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(qwrit.c)
-0002:00006180  __qwrite_
+0002:00006160  __qwrite_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mthrdini.c)
-0002:00006220  __InitThreadData_
-0003:00001e68  ___ThreadDataSize
+0002:00006200  __InitThreadData_
+0003:00001e38  ___ThreadDataSize
 Module: D:\WATCOM\lib386\os2\clib3r.lib(cmain386.c)
-0002:00006240  __CMain
+0002:00006220  __CMain
 Module: D:\WATCOM\lib386\os2\clib3r.lib(dosseg)
 0000:00001234  __DOSseg__
 Module: D:\WATCOM\lib386\os2\clib3r.lib(histsplt.c)
-0003:00002120  ___historical_splitparms
+0003:000020f0  ___historical_splitparms
 Module: D:\WATCOM\lib386\os2\clib3r.lib(___argc.c)
-0003:00002124  ____Argc
-0003:00002128  ____Argv
+0003:000020f4  ____Argc
+0003:000020f8  ____Argv
 Module: D:\WATCOM\lib386\os2\clib3r.lib(xmsg.c)
-0002:00006280* __exit_with_msg_
-0002:000062d0  __fatal_runtime_error_
+0002:00006260* __exit_with_msg_
+0002:000062b0  __fatal_runtime_error_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(wctomb.c)
-0002:000062f0  wctomb_
+0002:000062d0  wctomb_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(itoa.c)
-0002:00006320+ utoa_
-0002:00006370  itoa_
+0002:00006300+ utoa_
+0002:00006350  itoa_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(noefgfmt.c)
-0003:00001e6c  ___EFG_printf
-0003:00001e70* ___EFG_scanf
+0003:00001e3c  ___EFG_printf
+0003:00001e40* ___EFG_scanf
 Module: D:\WATCOM\lib386\os2\clib3r.lib(lltoa.c)
-0002:000063e0  ulltoa_
-0002:00006440* lltoa_
+0002:000063c0  ulltoa_
+0002:00006420* lltoa_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(ltoa.c)
-0002:00006470  ultoa_
-0002:000064c0* ltoa_
+0002:00006450  ultoa_
+0002:000064a0* ltoa_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(mbinit.c)
-0002:0000654a  __mbinit_
-0003:00001e74+ ___MBCodePage
+0002:0000652a  __mbinit_
+0003:00001e44+ ___MBCodePage
 Module: D:\WATCOM\lib386\os2\clib3r.lib(nrealloc.c)
-0002:00006620* _nrealloc_
-0002:00006620  realloc_
+0002:00006600* _nrealloc_
+0002:00006600  realloc_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(hdlman.c)
-0002:000066d0* __set_handles_
-0002:000066e0* _grow_handles_
-0003:00001e78  ___NHandles
+0002:000066b0* __set_handles_
+0002:000066c0* _grow_handles_
+0003:00001e48  ___NHandles
 Module: D:\WATCOM\lib386\os2\clib3r.lib(iomodtty.c)
-0002:00006740  __ChkTTYIOMode_
-0002:00006780* __IOMode_
+0002:00006720  __ChkTTYIOMode_
+0002:00006760* __IOMode_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(amblksiz.c)
-0003:00001e7c  __amblksiz
+0003:00001e4c  __amblksiz
 Module: D:\WATCOM\lib386\os2\clib3r.lib(nheapmin.c)
-0002:000067a0* _nheapshrink_
-0002:000067a0* _nheapmin_
-0002:000067a0* _heapmin_
-0002:000067a0* _heapshrink_
-0002:000067e0  __nheapshrink_
+0002:00006780* _nheapshrink_
+0002:00006780* _nheapmin_
+0002:00006780* _heapmin_
+0002:00006780* _heapshrink_
+0002:000067c0  __nheapshrink_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(heapen.c)
-0002:00006830* _heapenable_
-0003:00001e80  ___heap_enabled
+0002:00006810* _heapenable_
+0003:00001e50  ___heap_enabled
 Module: D:\WATCOM\lib386\os2\clib3r.lib(getchos2.c)
-0002:00006860  getch_
+0002:00006840  getch_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(putchos2.c)
-0002:00006920  putch_
+0002:00006900  putch_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(enterdb.c)
-0002:00006970  __EnterWVIDEO_
-0003:00001e84+ __WD_Present
+0002:00006950  __EnterWVIDEO_
+0003:00001e54+ __WD_Present
 Module: D:\WATCOM\lib386\os2\clib3r.lib(alphabet.c)
-0002:000069a0  ___Alphabet
+0002:00006980  ___Alphabet
 Module: D:\WATCOM\lib386\os2\clib3r.lib(nmsize.c)
-0002:000069d0  _nmsize_
-0002:000069d0* _msize_
+0002:000069b0  _nmsize_
+0002:000069b0* _msize_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(nexpand.c)
-0002:000069e0  _nexpand_
-0002:000069e0* _expand_
+0002:000069c0  _nexpand_
+0002:000069c0* _expand_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(nheapunl.c)
-0002:00006a10  __UnlinkNHeap_
+0002:000069f0  __UnlinkNHeap_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(thunk)
-0002:00006a81  __TNK
-0002:00006a6c* __TNC
+0002:00006a61  __TNK
+0002:00006a4c* __TNC
 Module: D:\WATCOM\lib386\os2\clib3r.lib(far16fun)
-0002:00006ad0  __Far16Func2
-0002:00006b19* __Far16Func
-0002:00006b67* __Far16Pascal2
-0002:00006bae* __Far16Pascal
-0002:00006bfa* __Far16Cdecl2
-0002:00006c48* __Far16Cdecl
-0002:00006c9b  __FlatToFar16
-0002:00006ca4* __Far16ToFlat
+0002:00006ab0  __Far16Func2
+0002:00006af9* __Far16Func
+0002:00006b47* __Far16Pascal2
+0002:00006b8e* __Far16Pascal
+0002:00006bda* __Far16Cdecl2
+0002:00006c28* __Far16Cdecl
+0002:00006c7b  __FlatToFar16
+0002:00006c84* __Far16ToFlat
 Module: D:\WATCOM\lib386\os2\clib3r.lib(_expand.c)
-0002:00006cb0  __HeapManager_expand_
+0002:00006c90  __HeapManager_expand_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(stko32.asm)
-0002:00006df1* __STK
-0002:00006df5  __CHK
-0002:00006e2d* __GRO
-0002:00006e1e* __STKOVERFLOW_
+0002:00006dd1* __STK
+0002:00006dd5  __CHK
+0002:00006e0d* __GRO
+0002:00006dfe* __STKOVERFLOW_
 Module: D:\WATCOM\lib386\os2\clib3r.lib(itsto32.c)
-0002:00006e50  __init_threadstksize_
+0002:00006e30  __init_threadstksize_
 Module: D:\WATCOM\lib386\os2\os2386.lib(msgseg32.asm)
-0002:00006e5c* sig32
-0002:00006e6e  DosGetMessage
-0002:00006e6e* Dos32GetMessage
+0002:00006e3c* sig32
+0002:00006e4e  DosGetMessage
+0002:00006e4e* Dos32GetMessage
 
 
                         +----------------------+
@@ -465,6 +465,6 @@ D:\WATCOM\lib386\os2\os2386.lib
                         +-----------------------+
 
 Stack size:  00012000 (73728.)
-Memory size:  0001b024 (110628.)
-Entry point address: 0002:0000366a
-Link time: 00:00.48
+Memory size:  0001afd4 (110548.)
+Entry point address: 0002:0000364a
+Link time: 00:00.51

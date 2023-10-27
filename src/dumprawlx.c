@@ -1,9 +1,9 @@
+
+// This displays a raw dump of a LX header
 #include <os2.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <unistd.h>
-#include <malloc.h>
 
 // not correct in exe386.h and not defined in basedev.h
 // bug report submitted 16 Sep 23
@@ -18,6 +18,8 @@ typedef unsigned short DWORD;
 
 void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
+    /* Read in the LX header */
+    
     // open input file
     FILE *fp = fopen(exehdrinfo->infile, "rb");
     // if (fp == NULL)
@@ -36,6 +38,8 @@ void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 
     fclose(fp);
 
+    /* Display header values */
+
     printf("\nRaw LX Header Dump:\n");
     printf("Signature word (e32_magic)                       %c %c\n", lxinfo->e32_magic[0], lxinfo->e32_magic[1]);
     printf("Byte Ordering (e32_border)                       %#02lx\n", lxinfo->e32_border);
@@ -50,22 +54,18 @@ void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     printf("Extended instruction pointer (e32_eip            %#010lx\n", lxinfo->e32_eip);
     printf("Object # for stack pointer (e32_stackobj         %#010lx\n", lxinfo->e32_stackobj);
     printf("Extended stack pointer (e32_esp)                 %#010lx\n", lxinfo->e32_esp);
-    printf(".EXE page size (e32_pagesize)                    %#010lx\n", lxinfo->e32_pagesize);
+    printf("EXE page size (e32_pagesize)                     %#010lx\n", lxinfo->e32_pagesize);
     printf("Page alignment shift in .EXE (e32_pageshift)     %#010lx\n", lxinfo->e32_pageshift);
     printf("Fixup section size (e32_fixupsize)               %#010lx\n", lxinfo->e32_fixupsize);
-
     if (lxinfo->e32_fixupsum)
         printf("Fixup section checksum (e32_fixupsum)            %#010lx\n", lxinfo->e32_fixupsum);
     else
-        printf("Fixup section checksum (e32_fixupsum)            Not Implemented\n");
-
+        printf("Fixup section checksum (e32_fixupsum)            No checksum\n");
     printf("Loader section size (e32_ldrsize)                %#010lx\n", lxinfo->e32_ldrsize);
-
     if (lxinfo->e32_ldrsum)
         printf("Loader section checksum (e32_ldrsum)             %#010lx\n", lxinfo->e32_ldrsum);
     else
-        printf("Loader section checksum (e32_ldrsum)             Not Implemented\n");
-
+        printf("Loader section checksum (e32_ldrsum)             No checksum\n");
     printf("Object table offset (e32_objtab)                 %#010lx\n", lxinfo->e32_objtab);
     printf("Number of objects in module (e32_objcnt)         %#010lx\n", lxinfo->e32_objcnt);
     printf("Object page map offset (e32_objmap)              %#010lx\n", lxinfo->e32_objmap);
@@ -81,32 +81,23 @@ void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     printf("Offset of Import Module Name Table (e32_impmod)  %#010lx\n", lxinfo->e32_impmod);
     printf("Import Module Name Table Count (e32_impmodcnt)   %#010lx\n", lxinfo->e32_impmodcnt);
     printf("Offset Import Procedure Name Table (e32_impproc) %#010lx\n", lxinfo->e32_impproc);
-
     if (lxinfo->e32_pagesum)
         printf("Offset of Per-Page Checksum Table (e32_pagesum)  %#010lx\n", lxinfo->e32_pagesum);
     else
-        printf("Offset of Per-Page Checksum Table (e32_pagesum)  Not Implemented\n");
-
+        printf("Offset of Per-Page Checksum Table (e32_pagesum)  No checksum\n");
     printf("Offset of Enumerated Data Pages (e32_datapage)   %#010lx\n", lxinfo->e32_datapage);
     printf("Number of preload pages (e32_preload)            %#010lx\n", lxinfo->e32_preload);
     printf("Offset of Non-resident Names Table (e32_nrestab) %#010lx\n", lxinfo->e32_nrestab);
     printf("Size of Non-resident Name Table (e32_cbnrestab)  %#010lx\n", lxinfo->e32_cbnrestab);
-
     if (lxinfo->e32_nressum)
         printf("Non-resident Name Table Checksum (e32_nressum)   %#010lx\n", lxinfo->e32_nressum);
     else
-        printf("Non-resident Name Table Checksum (e32_nressum)   Not Implemented\n");
-
-    printf("Object # automatic data object (e32_autodata)    %#010lx\n", lxinfo->e32_autodata);
+        printf("Non-resident Name Table Checksum (e32_nressum)   No checksum\n");
+    printf("Object # automatic data object (e32_autodata)    %#010lx (16-bit use only)\n", lxinfo->e32_autodata);
     printf("Offset of debugging information (e32_debuginfo)  %#010lx\n", lxinfo->e32_debuginfo);
     printf("The length debugging info (bytes) (e32_debuglen) %#010lx\n", lxinfo->e32_debuglen);
-    printf("Size Non-resident Name Table (e32_instpreload)   %#010lx\n", lxinfo->e32_instpreload);
-
-    if (lxinfo->e32_instdemand)
-        printf("Non-res Name Table Checksum (e32_instdemand)     %#010lx\n", lxinfo->e32_instdemand);
-    else
-        printf("Non-res Name Table Checksum (e32_instdemand)     Not Implemented\n");
-
-    printf("Size of heap - for 16-bit apps (e32_heapsize)    %#010lx\n", lxinfo->e32_heapsize);
+    printf("EXE instance pages in preload (e32_instpreload)  %#010lx\n", lxinfo->e32_instpreload);
+    printf("EXE instance pages in demand (e32_instdemand)    %#010lx\n", lxinfo->e32_instdemand);
+    printf("Size of heap - for 16-bit apps (e32_heapsize)    %#010lx (16-bit use only)\n", lxinfo->e32_heapsize);
     printf("Size of stack (e32_stacksize)                    %#010lx\n", lxinfo->e32_stacksize);
 }
