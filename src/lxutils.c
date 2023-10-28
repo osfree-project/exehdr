@@ -213,7 +213,13 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
      *
      * !!! Remember table ends with a 00 byte:
      * "A zero length indicates there are no more entries in table."
-     *
+     */
+
+    /* So let's talk the resindent and non-resident table first slot
+     * The first slot in the resident table is the module name for every file
+     * I have looked at (DLL, EXE, ...). The first slot in the non-resident
+     * table is where the linker stuffs the description provided. Given
+     * this I assume there will always be a resident table?
      */
 
     // if nres or res table not zero then something is there - duh
@@ -232,26 +238,18 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         lxhdrinfo->desc1[0] = 0; // res table 0 slot
         lxhdrinfo->desc2[0] = 0; // non-res table 0 slot
 
-        /* So let's talk the resindent and non-resident table first slot
-         * The first slot in the resident table is the module name for every file
-         * I have looked at (DLL, EXE, ...). The first slot in the non-resident
-         * table is where the linker stuffs the description provided. Given
-         * this I assume there will always be a resident table.
-         */
-
+        // resident table processing
         if (lxinfo->e32_restab != 0) // should always be true for first record, see above
         {
-            // okay here is another funny thing - resident table is ref to the
-            // LX header, but the non-resident table is ref'd to beginning of exe
-            // probably because it is off in another position of the file
+            // set position for res table read
             uint32_t residentpos = lxinfo->e32_restab + exehdrinfo->exthdroffset;
 
             // get the description from the res table
-            fseek(fp, residentpos, SEEK_SET);
-            fread(&recsize, sizeof(uint8_t), 1, fp);
-            fread(&lxhdrinfo->desc1, sizeof(uint8_t), recsize, fp);
-            lxhdrinfo->desc1[recsize] = 0;
-            fread(&ordinal, sizeof(uint16_t), 1, fp); // read to move pos - will be 0
+            fseek(fp, residentpos, SEEK_SET);                       // set postion
+            fread(&recsize, sizeof(uint8_t), 1, fp);                // read size
+            fread(&lxhdrinfo->desc1, sizeof(uint8_t), recsize, fp); // read module name
+            lxhdrinfo->desc1[recsize] = 0;                          // terminate the string
+            fread(&ordinal, sizeof(uint16_t), 1, fp);               // read to move pos - will be 0
 
             // set res module count to zero
             lxhdrinfo->restabcount = 0;
@@ -285,7 +283,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             // skip if we are just processing an EXE
             if (lxinfo->e32_nrestab == 0 & lxhdrinfo->restabcount != 0)
                 tmprestable->nextrestab = NULL;
-        }
+        } // end res  processing
 
         if (lxinfo->e32_nrestab != 0)
         {
@@ -328,24 +326,55 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                 tmprestable->nextrestab = NULL;
             }
         }
-    }
+    } // end res and nres processing
 
     // *************************************************************
     // ***********************  Entry Table  ***********************
     // *************************************************************
+
+    /*
+     *
+     * Forwarder Entry:
+     *  DB count | DB type (4) | DW reserved   [4 bytes]
+     *
+     * ]
+
+
+    */
+
     uint8_t bundlecnt;
     uint8_t bundletype;
+    fpos_t position;
 
     lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
 
     // seek to start of objects
     fseek(fp, lxhdrinfo->entrytabpos, SEEK_SET);
+
+    // read first bundle
     fread(&bundlecnt, sizeof(uint8_t), 1, fp);
 
     if (bundlecnt)
     {
         fread(&bundletype, sizeof(uint8_t), 1, fp);
         printf("Bundle Type:  %d   Count:  %d\n", bundletype, bundlecnt);
+
+        fgetpos(fp, &position);
+
+        switch (bundletype)
+        {
+        case ENTRY16:
+            break;
+
+        case GATE16:
+            break;
+
+        case ENTRY32:
+            break;
+
+        case ENTRYFWD:
+            break;
+        }
     }
     else
         printf("no entry\n");
