@@ -299,7 +299,7 @@ int main(int argc, char *argv[])
         break;
 
     case UKHEADER:
-        printf("%d\n", exehdrinfo.hdrexttype);
+        printf("Unknown header type (%d)\n", exehdrinfo.hdrexttype);
         exehdrmsg(1124, 1, 0); // unknown file type
         exit(1);
 
