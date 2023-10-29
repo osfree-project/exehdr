@@ -116,6 +116,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     exehdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
 
+    lxhdrinfo->modulever = lxinfo->e32_ver;
     lxhdrinfo->pagesize = lxinfo->e32_pagesize;
     lxhdrinfo->pageshift = lxinfo->e32_pageshift;
     lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
@@ -310,6 +311,16 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             lxhdrinfo->desc2[recsize] = 0;                          // terminate the string
             fread(&ordinal, sizeof(uint16_t), 1, fp);               // read to move pos - will be 0
 
+            // BULLSHIT ALERT - While the docs say the first slot in the nres table will
+            // hold the module name, or with others the linker passed description, not always true.
+            // I have found some DLLs that the first slot is a real record! (ex INST32.DLL)
+            // Here is my work around:
+            if (ordinal != 0)
+            {
+                lxhdrinfo->desc2[0] = 0;                  // kill the description field
+                fseek(fp, lxinfo->e32_nrestab, SEEK_SET); // reset postion
+            }
+
             // here is were shit gets real - sort of - if there was a resident table then
             // tmprestable is still setting on the last structure and tmprestable->nextrestab
             // is stiil hanging out there.
@@ -384,43 +395,78 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
 
     */
-
-    uint8_t bundlecnt;
-    uint8_t bundletype;
-    fpos_t position;
+    struct b32_bundle currentbundle = {0};
 
     lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
 
     // seek to start of objects
     fseek(fp, lxhdrinfo->entrytabpos, SEEK_SET);
 
-    // read first bundle
-    fread(&bundlecnt, sizeof(uint8_t), 1, fp);
+    // just read what could be a bundle header
 
-    if (bundlecnt)
+    // for (int i = 0; currentbundle.b32_cnt != 0; i++)
+    for (fread(&currentbundle, sizeof(struct b32_bundle), 1, fp);
+         currentbundle.b32_cnt != 0;
+         fread(&currentbundle, sizeof(struct b32_bundle), 1, fp))
     {
-        fread(&bundletype, sizeof(uint8_t), 1, fp);
-        printf("Bundle Type:  %d   Count:  %d\n", bundletype, bundlecnt);
+        // read bundle header
+        // fread(&currentbundle, sizeof(struct b32_bundle), 1, fp);
 
-        fgetpos(fp, &position);
-
-        switch (bundletype)
+        if (currentbundle.b32_cnt)
         {
-        case ENTRY16:
-            break;
 
-        case GATE16:
-            break;
+            uint8_t flags = 0;
+            uint16_t offsetword = 0;
+            uint16_t callgate = 0;
+            uint16_t ordinal = 0;
+            uint32_t offsetlong = 0;
 
-        case ENTRY32:
-            break;
+            printf("Bundle Type:  %d   Count:  %d  Object:  %d\n",
+                   currentbundle.b32_type,
+                   currentbundle.b32_cnt,
+                   currentbundle.b32_obj);
 
-        case ENTRYFWD:
-            break;
+            switch (currentbundle.b32_type)
+            {
+            case ENTRY16:
+                for (int x = 0; x < currentbundle.b32_cnt; x++)
+                {
+                    fread(&flags, sizeof(uint8_t), 1, fp);
+                    fread(&offsetword, sizeof(uint16_t), 1, fp);
+                    printf("%d  %#02lx  %#04lx\n", (x + 1), flags, offsetword);
+                }
+                break;
+
+            case GATE16:
+                for (int x = 0; x < currentbundle.b32_cnt; x++)
+                {
+                    fread(&flags, sizeof(uint8_t), 1, fp);
+                    fread(&offsetword, sizeof(uint16_t), 1, fp);
+                    fread(&callgate, sizeof(uint16_t), 1, fp);
+                    printf("%d  %#02lx  %#04lx  %#04lx\n", (x + 1), flags, offsetword, callgate);
+                }
+                break;
+
+            case ENTRY32:
+                for (int x = 0; x < currentbundle.b32_cnt; x++)
+                {
+                    fread(&flags, sizeof(uint8_t), 1, fp);
+                    fread(&offsetlong, sizeof(uint32_t), 1, fp);
+                    printf("%d  %#02lx  %#08lx\n", (x + 1), flags, offsetlong);
+                }
+                break;
+
+            case ENTRYFWD:
+                for (int x = 0; x < currentbundle.b32_cnt; x++)
+                {
+                    fread(&flags, sizeof(uint8_t), 1, fp);
+                    fread(&ordinal, sizeof(uint16_t), 1, fp);
+                    printf("%d  %#02lx  %#04lx  %#08lx\n", (x + 1), flags, ordinal, offsetlong);
+                }
+                break;
+            }
         }
     }
-    else
-        printf("no entry\n");
 
     /*
         printf("DIR:  %lu\n", lxinfo->e32_dirtab);

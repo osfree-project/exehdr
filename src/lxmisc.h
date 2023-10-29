@@ -109,6 +109,8 @@ struct RESTABLE
 // Header of message file
 typedef struct _LXHDRINFO
 {
+    uint32_t modulever;
+    
     uint32_t pagesize;
     uint32_t pageshift;
 
