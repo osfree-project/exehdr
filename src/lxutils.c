@@ -285,12 +285,14 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                     fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);      // ordinal num
                     tmprestable->type = RESENTRY;                               // type of mod entry
                 }
-                else
-                    lxhdrinfo->restabcount -= 1; // just get rid of the blank ending record
             }
-        } // end res  processing
-
-        printf("RES: %d\n", lxhdrinfo->restabcount);
+            // why the below - the table ends in 0 if no more records, but I run through as
+            // though it could be a real record which makes my record count +1 from reality.
+            // So, if restabcount is greater than 0 then -1 to make the count reflect reality
+            if (lxhdrinfo->restabcount > 0)
+                lxhdrinfo->restabcount -= 1; // just get rid of the blank ending record
+        }
+        // end res  processing
 
         // non-resident table processing
         // To the best of my knowledge, lxinfo->e32_restab should never be zero because
@@ -322,7 +324,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                 if (recsize)
                 {
                     // if this is the first pass calloc the first mem block
-                    if (lxhdrinfo->restabcount == 0)
+                    if (lxhdrinfo->nrestabcount == 0)
                     {
                         // but wait - what if we processed a resident table? Better check it
                         if (lxhdrinfo->restabcount > 0)
@@ -353,19 +355,21 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                     fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);      // ordinal num
                     tmprestable->type = NRESENTRY;                              // type of mod entry
                 }
-                else
-                    lxhdrinfo->nrestabcount -= 1; // just get rid of the blank ending record
-            }                                     // end non-res  processing
+            }
+            // rehash - see above in res
+            if (lxhdrinfo->nrestabcount > 0)
+                lxhdrinfo->nrestabcount -= 1; // just get rid of the blank ending record
+
+            // end non-res  processing
         }
 
-        // if a res or non-res table was processed - do the right thing and NULL the 
-        // next pointer so I don't do something stupid later
+        // if a res or non-res table was processed - do the right thing and NULL the
+        // next pointer so I don't do something stupid later - should already be NULL
+        // and I have the count so ... just in case
         if (lxhdrinfo->restabcount | lxhdrinfo->nrestabcount > 0)
             tmprestable->nextrestab = NULL;
 
     } // end res and nres processing
-
-    printf("RES: %d\n", lxhdrinfo->nrestabcount);
 
     // *************************************************************
     // ***********************  Entry Table  ***********************
