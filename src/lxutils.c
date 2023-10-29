@@ -239,6 +239,9 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         lxhdrinfo->desc2[0] = 0; // non-res table 0 slot
 
         // resident table processing
+        // To the best of my knowledge, lxinfo->e32_restab should never be zero because
+        // it will always contain the module name -- BUT just in case an old file does
+        // not do this check it
         if (lxinfo->e32_restab != 0) // should always be true for first record, see above
         {
             // set position for res table read
@@ -251,82 +254,118 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             lxhdrinfo->desc1[recsize] = 0;                          // terminate the string
             fread(&ordinal, sizeof(uint16_t), 1, fp);               // read to move pos - will be 0
 
-            // set res module count to zero
-            lxhdrinfo->restabcount = 0;
-
             // both res and non-res tables end with a zero byte so fread of recsize
-            // will be zero when all records read
-            for (fread(&recsize, sizeof(uint8_t), 1, fp); recsize != 0;
-                 fread(&recsize, sizeof(uint8_t), 1, fp))
+            // will be zero when all records are read
+            for (lxhdrinfo->restabcount = 0; recsize != 0; lxhdrinfo->restabcount++)
             {
-                // if this is the first pass calloc the first mem block
-                if (lxhdrinfo->restabcount == 0)
+                // on entry into the for loop the next read will pull in the
+                // record size - if zero then no records
+                fread(&recsize, sizeof(uint8_t), 1, fp);
+
+                // if recsize true then capture the data
+                if (recsize)
                 {
-                    lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
-                    tmprestable = lxhdrinfo->restable;
+                    // if this is the first pass calloc the first mem block
+                    if (lxhdrinfo->restabcount == 0)
+                    {
+                        lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
+                        tmprestable = lxhdrinfo->restable;
+                    }
+                    else
+                    {
+                        // if not the first pass allocate next pointer to next mem blockin in
+                        // current structure then swap tmp pointer to new block
+                        tmprestable->nextrestab = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
+                        tmprestable = tmprestable->nextrestab;
+                    }
+
+                    // read in a record and setup local restab block variables
+                    fread(&tmprestable->resname, sizeof(uint8_t), recsize, fp); // res name
+                    tmprestable->resname[recsize] = 0;                          // null term name
+                    fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);      // ordinal num
+                    tmprestable->type = RESENTRY;                               // type of mod entry
                 }
-
-                lxhdrinfo->restabcount += 1; // increment record count
-
-                // read in an import record and setup local restab block variables
-                fread(&tmprestable->resname, sizeof(uint8_t), recsize, fp); // res name
-                tmprestable->resname[recsize] = 0;                          // null term name
-                fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);      // ordinal num
-                tmprestable->type = RESENTRY;                               // type of mod entry
-
-                // get next restab mem block and set tmp ptr to block
-                tmprestable->nextrestab = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
-                tmprestable = tmprestable->nextrestab;
+                else
+                    lxhdrinfo->restabcount -= 1; // just get rid of the blank ending record
             }
-
-            // set last struct next pointer to NULL if no non-res entries
-            // skip if we are just processing an EXE
-            if (lxinfo->e32_nrestab == 0 & lxhdrinfo->restabcount != 0)
-                tmprestable->nextrestab = NULL;
         } // end res  processing
 
+        printf("RES: %d\n", lxhdrinfo->restabcount);
+
+        // non-resident table processing
+        // To the best of my knowledge, lxinfo->e32_restab should never be zero because
+        // it will always contain the module name -- BUT just in case an old file does
+        // not do this check it
         if (lxinfo->e32_nrestab != 0)
         {
+            // !!! remember e32_nrestab is referenced to the exe/dll file start
+            // unlike the resident table - no position correction required
+
             // get the description from the non-res table
-            fseek(fp, lxinfo->e32_nrestab, SEEK_SET);
-            fread(&recsize, sizeof(uint8_t), 1, fp);
-            fread(&lxhdrinfo->desc2, sizeof(uint8_t), recsize, fp);
-            lxhdrinfo->desc2[recsize] = 0;
-            fread(&ordinal, sizeof(uint16_t), 1, fp); // read to move pos - will be 0
+            fseek(fp, lxinfo->e32_nrestab, SEEK_SET);               // set postion
+            fread(&recsize, sizeof(uint8_t), 1, fp);                // read size
+            fread(&lxhdrinfo->desc2, sizeof(uint8_t), recsize, fp); // read module name
+            lxhdrinfo->desc2[recsize] = 0;                          // terminate the string
+            fread(&ordinal, sizeof(uint16_t), 1, fp);               // read to move pos - will be 0
 
-            // here is how checking for being done - recsize + len byte + ordinal DW
-            // should = table size (e32_cbnrestab) if there are no exports
-            if ((recsize + 4) != lxinfo->e32_cbnrestab)
+            // here is were shit gets real - sort of - if there was a resident table then
+            // tmprestable is still setting on the last structure and tmprestable->nextrestab
+            // is stiil hanging out there.
+
+            for (lxhdrinfo->nrestabcount = 0; recsize != 0; lxhdrinfo->nrestabcount++)
             {
-                lxhdrinfo->nrestabcount = 0;
+                // on entry into the for loop the next read will pull in the
+                // record size - if zero then no records
+                fread(&recsize, sizeof(uint8_t), 1, fp);
 
-                // if we have already added resident modules then continue by adding
-                // non-res modules else setup for non-res save mem block
-                if (lxhdrinfo->restabcount == 0)
-                    lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
-
-                // we are going to loop based on that final len being zero
-                // for end of res table
-                for (fread(&recsize, sizeof(uint8_t), 1, fp); recsize != 0;
-                     fread(&recsize, sizeof(uint8_t), 1, fp))
+                // if recsize true then capture the data
+                if (recsize)
                 {
-                    lxhdrinfo->nrestabcount += 1; // increment record count
+                    // if this is the first pass calloc the first mem block
+                    if (lxhdrinfo->restabcount == 0)
+                    {
+                        // but wait - what if we processed a resident table? Better check it
+                        if (lxhdrinfo->restabcount > 0)
+                        {
+                            // Ah we did do a resident table which means tmprestable is still
+                            // pointing at the last structure, so use it and add to the list
+                            tmprestable->nextrestab = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
+                            tmprestable = tmprestable->nextrestab;
+                        }
+                        else
+                        {
+                            // okay - there was no res table, so start from ground zero
+                            lxhdrinfo->restable = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
+                            tmprestable = lxhdrinfo->restable;
+                        }
+                    }
+                    else
+                    {
+                        // if not the first pass allocate next pointer to next mem blockin in
+                        // current structure then swap tmp pointer to new block
+                        tmprestable->nextrestab = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
+                        tmprestable = tmprestable->nextrestab;
+                    }
 
-                    // read in an import record and setup local restab block variables
+                    // read in a record and setup local restab block variables
                     fread(&tmprestable->resname, sizeof(uint8_t), recsize, fp); // res name
                     tmprestable->resname[recsize] = 0;                          // null term name
                     fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);      // ordinal num
                     tmprestable->type = NRESENTRY;                              // type of mod entry
-
-                    // get next restab mem block and set tmp ptr to block
-                    tmprestable->nextrestab = calloc(sizeof(struct RESTABLE), sizeof(uint8_t));
-                    tmprestable = tmprestable->nextrestab;
                 }
-                // set last pointer to NULL (end)
-                tmprestable->nextrestab = NULL;
-            }
+                else
+                    lxhdrinfo->nrestabcount -= 1; // just get rid of the blank ending record
+            }                                     // end non-res  processing
         }
+
+        // if a res or non-res table was processed - do the right thing and NULL the 
+        // next pointer so I don't do something stupid later
+        if (lxhdrinfo->restabcount | lxhdrinfo->nrestabcount > 0)
+            tmprestable->nextrestab = NULL;
+
     } // end res and nres processing
+
+    printf("RES: %d\n", lxhdrinfo->nrestabcount);
 
     // *************************************************************
     // ***********************  Entry Table  ***********************
