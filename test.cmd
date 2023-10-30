@@ -6,8 +6,8 @@ if dir=' ' then
    return
    end
 
-searchdir = dir"\v*.dll"
-rc = SysFileTree(searchdir, dllfiles, "FSO")
+/* searchdir = dir"\bv*.dll" */
+rc = SysFileTree(dir, dllfiles, "FSO")
 
 
 
