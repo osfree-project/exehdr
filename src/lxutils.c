@@ -382,6 +382,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     } // end res and nres processing
 
+    printf("Res:  %d   %d   %d\n",
+           lxhdrinfo->restabcount,
+           lxhdrinfo->nrestabcount,
+           lxhdrinfo->restabcount + lxhdrinfo->nrestabcount);
+
     // *************************************************************
     // ***********************  Entry Table  ***********************
     // *************************************************************
@@ -399,69 +404,92 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
 
+    printf("Offset: %#08lx\n", lxhdrinfo->entrytabpos);
+
     // seek to start of objects
     fseek(fp, lxhdrinfo->entrytabpos, SEEK_SET);
 
-    // just read what could be a bundle header
+    int eordinal = 0;
 
-    // for (int i = 0; currentbundle.b32_cnt != 0; i++)
+    // just read what could be a bundle header
     for (fread(&currentbundle, sizeof(struct b32_bundle), 1, fp);
          currentbundle.b32_cnt != 0;
          fread(&currentbundle, sizeof(struct b32_bundle), 1, fp))
     {
-        // read bundle header
-        // fread(&currentbundle, sizeof(struct b32_bundle), 1, fp);
-
         if (currentbundle.b32_cnt)
         {
-
             uint8_t flags = 0;
             uint16_t offsetword = 0;
             uint16_t callgate = 0;
             uint16_t ordinal = 0;
             uint32_t offsetlong = 0;
 
-            printf("Bundle Type:  %d   Count:  %d  Object:  %d\n",
-                   currentbundle.b32_type,
+            printf("Bundle Count: %d  Object: %d  ",
                    currentbundle.b32_cnt,
                    currentbundle.b32_obj);
+
+            switch (currentbundle.b32_type)
+            {
+            case 0:
+                printf("Unused Entry\n");
+                break;
+            case 1:
+                printf("16-bit Entry\n");
+                break;
+            case 2:
+                printf("286 Call Gate Entry\n");
+                break;
+            case 3:
+                printf("32-bit Entry\n");
+                break;
+            case 4:
+                printf("Forwarder Entry\n");
+                break;
+            default:
+                printf("WTF\n");
+            }
 
             switch (currentbundle.b32_type)
             {
             case ENTRY16:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    eordinal++;
                     fread(&flags, sizeof(uint8_t), 1, fp);
                     fread(&offsetword, sizeof(uint16_t), 1, fp);
-                    printf("%d  %#02lx  %#04lx\n", (x + 1), flags, offsetword);
+                    printf("%d  %d  %#04lx  %#04lx\n", eordinal, (x + 1), flags, offsetword);
                 }
                 break;
 
             case GATE16:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    eordinal++;
                     fread(&flags, sizeof(uint8_t), 1, fp);
                     fread(&offsetword, sizeof(uint16_t), 1, fp);
                     fread(&callgate, sizeof(uint16_t), 1, fp);
-                    printf("%d  %#02lx  %#04lx  %#04lx\n", (x + 1), flags, offsetword, callgate);
+                    printf("%d  %d  %#04lx  %#04lx  %#04lx\n", eordinal, (x + 1), flags, offsetword, callgate);
                 }
                 break;
 
             case ENTRY32:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    eordinal++;
                     fread(&flags, sizeof(uint8_t), 1, fp);
                     fread(&offsetlong, sizeof(uint32_t), 1, fp);
-                    printf("%d  %#02lx  %#08lx\n", (x + 1), flags, offsetlong);
+                    printf("%d  %d  %#04lx  %#08lx\n", eordinal, (x + 1), flags, offsetlong);
                 }
                 break;
 
             case ENTRYFWD:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    eordinal++;
                     fread(&flags, sizeof(uint8_t), 1, fp);
                     fread(&ordinal, sizeof(uint16_t), 1, fp);
-                    printf("%d  %#02lx  %#04lx  %#08lx\n", (x + 1), flags, ordinal, offsetlong);
+                    fread(&offsetlong, sizeof(uint32_t), 1, fp);
+                    printf("%d  %d  %#04lx  %#04lx  %#08lx\n", eordinal, (x + 1), flags, ordinal, offsetlong);
                 }
                 break;
             }

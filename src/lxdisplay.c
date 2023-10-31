@@ -238,13 +238,13 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     {
         struct RESTABLE *tmpobject = lxhdrinfo->restable;
 
-        printf("\nExports:\n ord  res  obj   offset   name\n");
+        printf("\nExports:\n ord   res  obj   offset   name\n");
         printf("ModVer  %lu\n", lxhdrinfo->modulever);
 
         for (int x = 0; x < restotal; x++)
         {
 
-            printf(" %03d  %s  %03d  %08lx  %s\n",
+            printf(" %04d  %s  %03d  %08lx  %s\n",
                    tmpobject->ordinal,
                    (tmpobject->type ? " N " : " R "),
                    0, 0,
