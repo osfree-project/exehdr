@@ -19,7 +19,7 @@ typedef unsigned short DWORD;
 void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
     /* Read in the LX header */
-    
+
     // open input file
     FILE *fp = fopen(exehdrinfo->infile, "rb");
     // if (fp == NULL)
@@ -73,8 +73,8 @@ void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     printf("Offset of Resource Table (e32_rsrctab)           %#010lx\n", lxinfo->e32_rsrctab);
     printf("Number of resource entries (e32_rsrccnt)         %#010lx\n", lxinfo->e32_rsrccnt);
     printf("Offset of resident name table (e32_restab)       %#010lx\n", lxinfo->e32_restab);
-    printf("Offset of Entry Table (e32_enttab)               %#010lx (actual %#010lx)\n", 
-    lxinfo->e32_enttab, lxinfo->e32_enttab + exehdrinfo->exthdroffset);
+    printf("Offset of Entry Table (e32_enttab)               %#010lx (actual %#010lx)\n",
+           lxinfo->e32_enttab, lxinfo->e32_enttab + exehdrinfo->exthdroffset);
     printf("Offset of Module Directive Table (e32_dirtab)    %#010lx\n", lxinfo->e32_dirtab);
     printf("Number of module directives (e32_dircnt)         %#010lx\n", lxinfo->e32_dircnt);
     printf("Offset of Fixup Page Table (e32_fpagetab)        %#010lx\n", lxinfo->e32_fpagetab);
@@ -82,10 +82,7 @@ void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     printf("Offset of Import Module Name Table (e32_impmod)  %#010lx\n", lxinfo->e32_impmod);
     printf("Import Module Name Table Count (e32_impmodcnt)   %#010lx\n", lxinfo->e32_impmodcnt);
     printf("Offset Import Procedure Name Table (e32_impproc) %#010lx\n", lxinfo->e32_impproc);
-    if (lxinfo->e32_pagesum)
-        printf("Offset of Per-Page Checksum Table (e32_pagesum)  %#010lx\n", lxinfo->e32_pagesum);
-    else
-        printf("Offset of Per-Page Checksum Table (e32_pagesum)  No checksum\n");
+    printf("Offset of Per-Page Checksum Table (e32_pagesum)  %#010lx\n", lxinfo->e32_pagesum);
     printf("Offset of Enumerated Data Pages (e32_datapage)   %#010lx\n", lxinfo->e32_datapage);
     printf("Number of preload pages (e32_preload)            %#010lx\n", lxinfo->e32_preload);
     printf("Offset of Non-resident Names Table (e32_nrestab) %#010lx\n", lxinfo->e32_nrestab);

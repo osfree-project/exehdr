@@ -396,15 +396,33 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
      * Forwarder Entry:
      *  DB count | DB type (4) | DW reserved   [4 bytes]
      *
-     * ]
-
+     *
+     * E32EXPORT       0x01            Exported entry
+     * E32SHARED 0x02  Uses shared data
+     * E32PARAMS 0xf8  Parameter word count mask
 
     */
     struct b32_bundle currentbundle = {0};
 
-    lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
+    // lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
+    printf("Loader Section\n");
+    printf("LdrSiz:  %#08lx\n", lxinfo->e32_ldrsize);
 
-    printf("Offset: %#08lx\n", lxhdrinfo->entrytabpos);
+    printf("EntOff:  %#08lx\n", lxinfo->e32_enttab + exehdrinfo->exthdroffset);
+
+    if (lxinfo->e32_dirtab)
+        printf("EntSiz:  %#08lx\n", lxinfo->e32_dirtab - lxinfo->e32_enttab);
+    else
+        printf("EntSiz:  %#08lx\n", lxinfo->e32_pagesum - lxinfo->e32_enttab);
+
+    printf("ModDir:  %#08lx\n", lxinfo->e32_dirtab);
+    printf("PerPag:  %#08lx\n", lxinfo->e32_pagesum);
+
+    printf("Fixup Section\n");
+    printf("FixPag:  %#08lx\n", lxinfo->e32_fpagetab + exehdrinfo->exthdroffset);
+    printf("FixRec:  %#08lx\n", lxinfo->e32_frectab + exehdrinfo->exthdroffset);
+    printf("ImpTab:  %#08lx\n", lxinfo->e32_impmod + exehdrinfo->exthdroffset);
+    printf("ImpPro:  %#08lx\n", lxinfo->e32_impproc + exehdrinfo->exthdroffset);
 
     // seek to start of objects
     fseek(fp, lxhdrinfo->entrytabpos, SEEK_SET);
