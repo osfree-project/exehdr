@@ -73,7 +73,7 @@ void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     printf("Offset of Resource Table (e32_rsrctab)           %#010lx\n", lxinfo->e32_rsrctab);
     printf("Number of resource entries (e32_rsrccnt)         %#010lx\n", lxinfo->e32_rsrccnt);
     printf("Offset of resident name table (e32_restab)       %#010lx\n", lxinfo->e32_restab);
-    printf("Offset of Entry Table (e32_enttab)               %#010lx (actual %#010lx)\n",
+    printf("Offset of Entry Table (e32_enttab)               %#010lx (actual offset %#010lx)\n",
            lxinfo->e32_enttab, lxinfo->e32_enttab + exehdrinfo->exthdroffset);
     printf("Offset of Module Directive Table (e32_dirtab)    %#010lx\n", lxinfo->e32_dirtab);
     printf("Number of module directives (e32_dircnt)         %#010lx\n", lxinfo->e32_dircnt);
