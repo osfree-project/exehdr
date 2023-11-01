@@ -104,6 +104,24 @@ struct RESTABLE
     uint16_t type;
 };
 
+struct bundlehdr
+{
+    unsigned char b32_cnt;  /* Number of entries in this bundle */
+    unsigned char b32_type; /* Bundle type */
+    // unsigned short      b32_obj;        /* Object number */
+}; /* Follows entry types */
+
+struct ENTRYLIST
+{
+    struct ENTRYLIST *nextentry; // pointer to next
+    uint16_t ordinal;            // ordinal number
+    uint16_t object;             // store object with each entry
+    uint8_t type;                // entry type
+    uint8_t flags;               // entry flags
+    uint32_t object;             // use for 16 and 32 - call gate hi
+    uint16_t fwmodord;           // only used for forwarder
+};
+
 // https://www.hackerearth.com/practice/data-structures/linked-list/singly-linked-list/tutorial/
 
 // Header of message file

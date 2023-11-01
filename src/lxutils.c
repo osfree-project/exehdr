@@ -382,58 +382,27 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     } // end res and nres processing
 
-    printf("Res:  %d   %d   %d\n",
-           lxhdrinfo->restabcount,
-           lxhdrinfo->nrestabcount,
-           lxhdrinfo->restabcount + lxhdrinfo->nrestabcount);
-
     // *************************************************************
     // ***********************  Entry Table  ***********************
     // *************************************************************
 
-    /*
-     *
-     * Forwarder Entry:
-     *  DB count | DB type (4) | DW reserved   [4 bytes]
-     *
-     *
-     * E32EXPORT       0x01            Exported entry
-     * E32SHARED 0x02  Uses shared data
-     * E32PARAMS 0xf8  Parameter word count mask
+    int16_t eordinal = 0;  // ordinal counter
+    int16_t entobject = 0; // current bundle object num
 
-    */
-    struct b32_bundle currentbundle = {0};
+    // struct to read count and type
+    struct bundlehdr currentbundle = {0};
 
-    // lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
-    printf("Loader Section\n");
-    printf("LdrSiz:  %#08lx\n", lxinfo->e32_ldrsize);
-
-    printf("EntOff:  %#08lx\n", lxinfo->e32_enttab + exehdrinfo->exthdroffset);
-
-    if (lxinfo->e32_dirtab)
-        printf("EntSiz:  %#08lx\n", lxinfo->e32_dirtab - lxinfo->e32_enttab);
-    else
-        printf("EntSiz:  %#08lx\n", lxinfo->e32_pagesum - lxinfo->e32_enttab);
-
-    printf("ModDir:  %#08lx\n", lxinfo->e32_dirtab);
-    printf("PerPag:  %#08lx\n", lxinfo->e32_pagesum);
-
-    printf("Fixup Section\n");
-    printf("FixPag:  %#08lx\n", lxinfo->e32_fpagetab + exehdrinfo->exthdroffset);
-    printf("FixRec:  %#08lx\n", lxinfo->e32_frectab + exehdrinfo->exthdroffset);
-    printf("ImpTab:  %#08lx\n", lxinfo->e32_impmod + exehdrinfo->exthdroffset);
-    printf("ImpPro:  %#08lx\n", lxinfo->e32_impproc + exehdrinfo->exthdroffset);
+    lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
 
     // seek to start of objects
     fseek(fp, lxhdrinfo->entrytabpos, SEEK_SET);
 
-    int eordinal = 0;
-
     // just read what could be a bundle header
-    for (fread(&currentbundle, sizeof(struct b32_bundle), 1, fp);
+    for (fread(&currentbundle, sizeof(struct bundlehdr), 1, fp);
          currentbundle.b32_cnt != 0;
-         fread(&currentbundle, sizeof(struct b32_bundle), 1, fp))
+         fread(&currentbundle, sizeof(struct bundlehdr), 1, fp))
     {
+
         if (currentbundle.b32_cnt)
         {
             uint8_t flags = 0;
@@ -442,83 +411,66 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             uint16_t ordinal = 0;
             uint32_t offsetlong = 0;
 
-            printf("Bundle Count: %d  Object: %d  ",
-                   currentbundle.b32_cnt,
-                   currentbundle.b32_obj);
-
             switch (currentbundle.b32_type)
             {
-            case 0:
-                printf("Unused Entry\n");
+            case EMPTY:
+                eordinal += currentbundle.b32_cnt;
                 break;
-            case 1:
-                printf("16-bit Entry\n");
-                break;
-            case 2:
-                printf("286 Call Gate Entry\n");
-                break;
-            case 3:
-                printf("32-bit Entry\n");
-                break;
-            case 4:
-                printf("Forwarder Entry\n");
-                break;
-            default:
-                printf("WTF\n");
-            }
 
-            switch (currentbundle.b32_type)
-            {
             case ENTRY16:
+                fread(&entobject, sizeof(uint16_t), 1, fp);
+
+                printf("(Obj: %x)  16-bit Entry %#08lx\n", entobject, currentbundle.b32_cnt);
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
                     eordinal++;
                     fread(&flags, sizeof(uint8_t), 1, fp);
                     fread(&offsetword, sizeof(uint16_t), 1, fp);
-                    printf("%d  %d  %#04lx  %#04lx\n", eordinal, (x + 1), flags, offsetword);
+                    printf("%d  %d  %#04lx  %#04lx\n", eordinal, entobject, flags, offsetword);
                 }
                 break;
 
             case GATE16:
+                fread(&entobject, sizeof(uint16_t), 1, fp);
+                printf("(Obj: %x)  286 Call Gate Entry %#08lx\n", entobject, currentbundle.b32_cnt);
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
                     eordinal++;
                     fread(&flags, sizeof(uint8_t), 1, fp);
                     fread(&offsetword, sizeof(uint16_t), 1, fp);
                     fread(&callgate, sizeof(uint16_t), 1, fp);
-                    printf("%d  %d  %#04lx  %#04lx  %#04lx\n", eordinal, (x + 1), flags, offsetword, callgate);
+                    printf("%d  %d  %#04lx  %#04lx  %#04lx\n", eordinal, entobject, flags, offsetword, callgate);
                 }
                 break;
 
             case ENTRY32:
+                fread(&entobject, sizeof(uint16_t), 1, fp);
+                printf("(Obj: %x)  32-bit Entry %#08lx\n", entobject, currentbundle.b32_cnt);
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
                     eordinal++;
                     fread(&flags, sizeof(uint8_t), 1, fp);
                     fread(&offsetlong, sizeof(uint32_t), 1, fp);
-                    printf("%d  %d  %#04lx  %#08lx\n", eordinal, (x + 1), flags, offsetlong);
+                    printf("%d  %d  %#04lx  %#08lx\n", eordinal, entobject, flags, offsetlong);
                 }
                 break;
 
             case ENTRYFWD:
+                fread(&entobject, sizeof(uint16_t), 1, fp);
+                printf("(Obj: %x)  Forwarder Entry %#08lx\n", entobject, currentbundle.b32_cnt);
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
                     eordinal++;
                     fread(&flags, sizeof(uint8_t), 1, fp);
                     fread(&ordinal, sizeof(uint16_t), 1, fp);
                     fread(&offsetlong, sizeof(uint32_t), 1, fp);
-                    printf("%d  %d  %#04lx  %#04lx  %#08lx\n", eordinal, (x + 1), flags, ordinal, offsetlong);
+                    printf("%d  %d  %#04lx  %#04lx  %#08lx\n", eordinal, entobject, flags, ordinal, offsetlong);
                 }
                 break;
             }
         }
     }
 
-    /*
-        printf("DIR:  %lu\n", lxinfo->e32_dirtab);
-        printf("DIR:  %lu\n", lxinfo->e32_dircnt);
-        printf("PRO:  %lu\n", lxinfo->e32_impproc);
-    */
     fclose(fp);
 
     return 0;
