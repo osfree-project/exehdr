@@ -199,12 +199,12 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     int16_t eordinal = 0;  // ordinal counter
     int16_t entobject = 0; // current bundle object num
+    int16_t firstrun = 1;  // set mem for the first run through
 
     struct bundlehdr currentbundle = {0}; // struct to read count and type
     // struct ENTRYLIST entrylist = {0};
     struct ENTRYLIST *tmpenttable = NULL;
-
-    struct ENTRYLIST *entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+    struct ENTRYLIST *entrylist = NULL;
 
     // Entry Table actual offset
     lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
@@ -223,8 +223,18 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         {
             uint16_t offsetword = 0;
 
+            // things to do if this is not an EMPTY bundle
             if (currentbundle.b32_type != EMPTY)
+            {
+                // need to read the object field
                 fread(&entobject, sizeof(uint16_t), 1, fp);
+                if (firstrun)
+                {
+                    entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+                    lxhdrinfo->entrylist = entrylist; // set head in LXHDRINFO
+                    firstrun = 0;                     // first run complete
+                }
+            }
 
             switch (currentbundle.b32_type)
             {
