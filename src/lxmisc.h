@@ -118,7 +118,7 @@ struct ENTRYLIST
     uint16_t object;             // store object with each entry
     uint8_t type;                // entry type
     uint8_t flags;               // entry flags
-    uint32_t object;             // use for 16 and 32 - call gate hi
+    uint32_t offset;             // use for 16 and 32 - call gate hi
     uint16_t fwmodord;           // only used for forwarder
 };
 

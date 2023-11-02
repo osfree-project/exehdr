@@ -5,7 +5,14 @@
         "os2.h": "c",
         "stat.h": "c",
         "cstdint": "c",
-        "cstdio": "c"
+        "cstdio": "c",
+        "compare": "c",
+        "array": "c",
+        "functional": "c",
+        "ratio": "c",
+        "tuple": "c",
+        "type_traits": "c",
+        "utility": "c"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }
