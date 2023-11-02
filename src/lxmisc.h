@@ -163,6 +163,7 @@ typedef struct _LXHDRINFO
 
     // Entry Table
     uint32_t entrytabpos;
+    struct ENTRYLIST *entrylist;
 
 } LXHDRINFO;
 

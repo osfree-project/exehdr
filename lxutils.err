@@ -1,1 +1,1 @@
-.\src\lxutils.c(225): Warning! W202: Symbol 'offsetlong' has been defined, but not referenced
+.\src\lxutils.c(205): Warning! W202: Symbol 'tmpenttable' has been defined, but not referenced
