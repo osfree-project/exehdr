@@ -202,7 +202,9 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     int16_t firstrun = 1;  // set mem for the first run through
 
     struct bundlehdr currentbundle = {0}; // struct to read count and type
-    // struct ENTRYLIST entrylist = {0};
+
+    lxhdrinfo->entrylist = NULL; // set head in LXHDRINFO
+
     struct ENTRYLIST *tmpenttable = NULL;
     struct ENTRYLIST *entrylist = NULL;
 
@@ -218,23 +220,13 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
          currentbundle.b32_cnt != 0;
          fread(&currentbundle, sizeof(struct bundlehdr), 1, fp))
     {
-
         if (currentbundle.b32_cnt) // if count then have a bundle
         {
             uint16_t offsetword = 0;
 
             // things to do if this is not an EMPTY bundle
             if (currentbundle.b32_type != EMPTY)
-            {
-                // need to read the object field
-                fread(&entobject, sizeof(uint16_t), 1, fp);
-                if (firstrun)
-                {
-                    entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
-                    lxhdrinfo->entrylist = entrylist; // set head in LXHDRINFO
-                    firstrun = 0;                     // first run complete
-                }
-            }
+                fread(&entobject, sizeof(uint16_t), 1, fp); // need to read the object field
 
             switch (currentbundle.b32_type)
             {
@@ -245,6 +237,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             case ENTRY16:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+
                     eordinal++;
                     entrylist->ordinal = eordinal;
                     entrylist->object = entobject;
@@ -260,6 +254,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                            entrylist->flags,
                            entrylist->offset);
                 }
+
                 break;
 
             case GATE16:
