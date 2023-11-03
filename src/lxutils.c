@@ -238,6 +238,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
                     entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+                    if (firstrun)
+                    {
+                        lxhdrinfo->entrylist = entrylist;
+                        firstrun = 0;
+                    }
 
                     eordinal++;
                     entrylist->ordinal = eordinal;
@@ -253,13 +258,21 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                            entrylist->type,
                            entrylist->flags,
                            entrylist->offset);
-                }
 
+                    entrylist = entrylist->nextentry;
+                }
                 break;
 
             case GATE16:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+                    if (firstrun)
+                    {
+                        lxhdrinfo->entrylist = entrylist;
+                        firstrun = 0;
+                    }
+
                     eordinal++;
                     entrylist->ordinal = eordinal;
                     entrylist->object = entobject;
@@ -276,12 +289,21 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                            entrylist->type,
                            entrylist->flags,
                            entrylist->offset);
+
+                    entrylist = entrylist->nextentry;
                 }
                 break;
 
             case ENTRY32:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+                    if (firstrun)
+                    {
+                        lxhdrinfo->entrylist = entrylist;
+                        firstrun = 0;
+                    }
+
                     eordinal++;
                     entrylist->ordinal = eordinal;
                     entrylist->object = entobject;
@@ -295,12 +317,21 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                            entrylist->type,
                            entrylist->flags,
                            entrylist->offset);
+
+                    entrylist = entrylist->nextentry;
                 }
                 break;
 
             case ENTRYFWD:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+                    if (firstrun)
+                    {
+                        lxhdrinfo->entrylist = entrylist;
+                        firstrun = 0;
+                    }
+
                     eordinal++;
                     entrylist->ordinal = eordinal;
                     entrylist->object = entobject;
@@ -316,13 +347,29 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                            entrylist->flags,
                            entrylist->offset,
                            entrylist->fwmodord);
+
+                    entrylist = entrylist->nextentry;
                 }
                 break;
             }
         }
     }
+/*
+    entrylist = lxhdrinfo->entrylist;
 
-    free(entrylist);
+    for (int x = 0; x < eordinal; x++)
+    {
+        printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx\n",
+               entrylist->ordinal,
+               entrylist->object,
+               entrylist->type,
+               entrylist->flags,
+               entrylist->offset);
+        
+        entrylist = entrylist->nextentry;
+    }
+*/
+    // free(entrylist);
 
     // *************************************************************
     // ************ Resident or Non-resident Name Table ************
