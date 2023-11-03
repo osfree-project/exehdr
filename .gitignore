@@ -1,3 +1,7 @@
 ./.vscode
 .vscode/c_cpp_properties.json
 .vscode/settings.json
+*.map 
+*.sym
+*.err 
+*.obj
