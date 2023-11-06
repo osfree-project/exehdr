@@ -237,15 +237,21 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
             case ENTRY16:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    // get a block of memory
                     entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+
+                    // if first run set head to first block
                     if (firstrun)
                     {
                         lxhdrinfo->entrylist = entrylist;
                         firstrun = 0;
                     }
+                    else
+                        // not first run, tmpenttable points to previous block
+                        // so set previous struct next to current block
+                        tmpenttable->nextentry = entrylist;
 
-                    eordinal++;
-                    entrylist->ordinal = eordinal;
+                    entrylist->ordinal = ++eordinal;
                     entrylist->object = entobject;
                     entrylist->type = currentbundle.b32_type;
                     fread(&entrylist->flags, sizeof(uint8_t), 1, fp);
@@ -259,22 +265,28 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                            entrylist->flags,
                            entrylist->offset);
 
-                    entrylist = entrylist->nextentry;
+                    tmpenttable = entrylist;
                 }
                 break;
 
             case GATE16:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    // get a block of memory
                     entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+
+                    // if first run set head to first block
                     if (firstrun)
                     {
                         lxhdrinfo->entrylist = entrylist;
                         firstrun = 0;
                     }
+                    else
+                        // not first run, tmpenttable points to previous block
+                        // so set previous struct next to current block
+                        tmpenttable->nextentry = entrylist;
 
-                    eordinal++;
-                    entrylist->ordinal = eordinal;
+                    entrylist->ordinal = ++eordinal;
                     entrylist->object = entobject;
                     entrylist->type = currentbundle.b32_type;
                     fread(&entrylist->flags, sizeof(uint8_t), 1, fp);
@@ -290,22 +302,28 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                            entrylist->flags,
                            entrylist->offset);
 
-                    entrylist = entrylist->nextentry;
+                    tmpenttable = entrylist;
                 }
                 break;
 
             case ENTRY32:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    // get a block of memory
                     entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+
+                    // if first run set head to first block
                     if (firstrun)
                     {
                         lxhdrinfo->entrylist = entrylist;
                         firstrun = 0;
                     }
+                    else
+                        // not first run, tmpenttable points to previous block
+                        // so set previous struct next to current block
+                        tmpenttable->nextentry = entrylist;
 
-                    eordinal++;
-                    entrylist->ordinal = eordinal;
+                    entrylist->ordinal = ++eordinal;
                     entrylist->object = entobject;
                     entrylist->type = currentbundle.b32_type;
                     fread(&entrylist->flags, sizeof(uint8_t), 1, fp);
@@ -318,22 +336,28 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                            entrylist->flags,
                            entrylist->offset);
 
-                    entrylist = entrylist->nextentry;
+                    tmpenttable = entrylist;
                 }
                 break;
 
             case ENTRYFWD:
                 for (int x = 0; x < currentbundle.b32_cnt; x++)
                 {
+                    // get a block of memory
                     entrylist = calloc(sizeof(struct ENTRYLIST), sizeof(uint8_t));
+
+                    // if first run set head to first block
                     if (firstrun)
                     {
                         lxhdrinfo->entrylist = entrylist;
                         firstrun = 0;
                     }
+                    else
+                        // not first run, tmpenttable points to previous block
+                        // so set previous struct next to current block
+                        tmpenttable->nextentry = entrylist;
 
-                    eordinal++;
-                    entrylist->ordinal = eordinal;
+                    entrylist->ordinal = ++eordinal;
                     entrylist->object = entobject;
                     entrylist->type = currentbundle.b32_type;
                     fread(&entrylist->flags, sizeof(uint8_t), 1, fp);
@@ -348,13 +372,13 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                            entrylist->offset,
                            entrylist->fwmodord);
 
-                    entrylist = entrylist->nextentry;
+                    tmpenttable = entrylist;
                 }
                 break;
             }
         }
     }
-/*
+
     entrylist = lxhdrinfo->entrylist;
 
     for (int x = 0; x < eordinal; x++)
@@ -365,10 +389,10 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                entrylist->type,
                entrylist->flags,
                entrylist->offset);
-        
+
         entrylist = entrylist->nextentry;
     }
-*/
+
     // free(entrylist);
 
     // *************************************************************
