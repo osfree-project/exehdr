@@ -194,8 +194,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // ***********************  Entry Table  ***********************
     // *************************************************************
 
-    /* This processes the entry table into a single linked list of type 
-     * ENTRYLIST. 
+    /* This processes the entry table into a single linked list of type
+     * ENTRYLIST.
      */
 
     int16_t eordinal = 0;  // ordinal counter
@@ -351,7 +351,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         }
     } // remember, using calloc so last struct next pointer is NULL
 
-
     // *************************************************************
     // ************ Resident or Non-resident Name Table ************
     // *************************************************************
@@ -444,6 +443,18 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                     tmprestable->resname[recsize] = 0;                          // null term name
                     fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);      // ordinal num
                     tmprestable->type = RESENTRY;                               // type of mod entry
+
+                    struct ENTRYLIST *entrylist = lxhdrinfo->entrylist;
+
+                    while (entrylist != NULL)
+                    {
+                        if (entrylist->ordinal == tmprestable->ordinal)
+                        {
+                            tmprestable->entryinfo = entrylist;
+                            break;
+                        }
+                        entrylist = entrylist->nextentry;
+                    }
                 }
             }
             // why the below - the table ends in 0 if no more records, but I run through as
@@ -524,6 +535,18 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                     tmprestable->resname[recsize] = 0;                          // null term name
                     fread(&tmprestable->ordinal, sizeof(uint16_t), 1, fp);      // ordinal num
                     tmprestable->type = NRESENTRY;                              // type of mod entry
+
+                    struct ENTRYLIST *entrylist = lxhdrinfo->entrylist;
+
+                    while (entrylist != NULL)
+                    {
+                        if (entrylist->ordinal == tmprestable->ordinal)
+                        {
+                            tmprestable->entryinfo = entrylist;
+                            break;
+                        }
+                        entrylist = entrylist->nextentry;
+                    }
                 }
             }
             // rehash - see above in res

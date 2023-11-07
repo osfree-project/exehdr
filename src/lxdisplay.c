@@ -247,15 +247,34 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     {
         struct RESTABLE *tmpobject = lxhdrinfo->restable;
 
-        printf("\nExports:\n ord   res  obj   offset   name\n");
+        printf("\nExports:\n ord  type res  obj   offset   name\n");
 
         for (int x = 0; x < restotal; x++)
         {
+            char *restype;
 
-            printf(" %04d  %s  %03d  %08lx  %s\n",
+            switch (tmpobject->entryinfo->type)
+            {
+            case 1:
+                restype = "16";
+                break;
+            case 2:
+                restype = "CG";
+                break;
+            case 3:
+                restype = "32";
+                break;
+            case 4:
+                restype = "FW";
+                break;
+            }
+
+            printf(" %04d  %s  %s  %03d  %08lx  %s\n",
                    tmpobject->ordinal,
+                   restype,
                    (tmpobject->type ? " N " : " R "),
-                   0, 0,
+                   tmpobject->entryinfo->object,
+                   tmpobject->entryinfo->offset,
                    tmpobject->resname);
 
             tmpobject = tmpobject->nextrestab;
@@ -414,7 +433,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
     struct ENTRYLIST *entrylist = lxhdrinfo->entrylist;
 
-    while(entrylist != NULL)
+    while (entrylist != NULL)
     {
         printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx",
                entrylist->ordinal,

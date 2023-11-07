@@ -90,20 +90,6 @@ struct LXOBJECTS
     unsigned long o32_reserved;
 };
 
-// Resident and Non-Resident Name Tables structure
-// and defines
-#define RESENTRY 0x00  // Entry from resident table
-#define NRESENTRY 0x01 // Entry from non-resident table
-
-struct RESTABLE
-{
-    struct RESTABLE *nextrestab;
-    struct RESTABLE *priorrestab;
-    char resname[256];
-    uint16_t ordinal;
-    uint16_t type;
-};
-
 struct bundlehdr
 {
     unsigned char b32_cnt;  /* Number of entries in this bundle */
@@ -120,6 +106,21 @@ struct ENTRYLIST
     uint8_t flags;               // entry flags
     uint32_t offset;             // use for 16 and 32 - call gate hi
     uint16_t fwmodord;           // only used for forwarder
+};
+
+// Resident and Non-Resident Name Tables structure
+// and defines
+#define RESENTRY 0x00  // Entry from resident table
+#define NRESENTRY 0x01 // Entry from non-resident table
+
+struct RESTABLE
+{
+    struct RESTABLE *nextrestab;
+    struct RESTABLE *priorrestab;
+    char resname[256];
+    uint16_t ordinal;
+    uint16_t type;
+    struct ENTRYLIST *entryinfo;
 };
 
 // https://www.hackerearth.com/practice/data-structures/linked-list/singly-linked-list/tutorial/
