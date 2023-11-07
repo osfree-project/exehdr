@@ -92,9 +92,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // read in LX header
     fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
 
-    // exehdrinfo->ostype = (uint8_t)(lxinfo->e32_os);
-    // exehdrinfo->cpureq = (uint8_t)(lxinfo->e32_cpu);
-
     exehdrinfo->noextfix =
         (lxinfo->e32_mflags & E32NOEXTFIX) ? 1 : 0;
     exehdrinfo->nointfix =
@@ -190,12 +187,16 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         tmpobject->nextobject = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
         tmpobject = tmpobject->nextobject;
     }
-    // set last pointer to NULL (end)
+    // set last pointer to NULL (end), should already be NULL since using calloc
     tmpobject->nextobject = NULL;
 
     // *************************************************************
     // ***********************  Entry Table  ***********************
     // *************************************************************
+
+    /* This processes the entry table into a single linked list of type 
+     * ENTRYLIST. 
+     */
 
     int16_t eordinal = 0;  // ordinal counter
     int16_t entobject = 0; // current bundle object num
@@ -258,13 +259,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                     fread(&offsetword, sizeof(uint16_t), 1, fp);
                     entrylist->offset = (uint32_t)offsetword;
 
-                    printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx\n",
-                           entrylist->ordinal,
-                           entrylist->object,
-                           entrylist->type,
-                           entrylist->flags,
-                           entrylist->offset);
-
                     tmpenttable = entrylist;
                 }
                 break;
@@ -295,13 +289,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                     fread(&offsetword, sizeof(uint16_t), 1, fp);
                     entrylist->offset = (entrylist->offset << 16) | offsetword;
 
-                    printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx\n",
-                           entrylist->ordinal,
-                           entrylist->object,
-                           entrylist->type,
-                           entrylist->flags,
-                           entrylist->offset);
-
                     tmpenttable = entrylist;
                 }
                 break;
@@ -328,13 +315,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                     entrylist->type = currentbundle.b32_type;
                     fread(&entrylist->flags, sizeof(uint8_t), 1, fp);
                     fread(&entrylist->offset, sizeof(uint32_t), 1, fp);
-
-                    printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx\n",
-                           entrylist->ordinal,
-                           entrylist->object,
-                           entrylist->type,
-                           entrylist->flags,
-                           entrylist->offset);
 
                     tmpenttable = entrylist;
                 }
@@ -364,36 +344,13 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
                     fread(&entrylist->fwmodord, sizeof(uint16_t), 1, fp);
                     fread(&entrylist->offset, sizeof(uint32_t), 1, fp);
 
-                    printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx  FW: %d\n",
-                           entrylist->ordinal,
-                           entrylist->object,
-                           entrylist->type,
-                           entrylist->flags,
-                           entrylist->offset,
-                           entrylist->fwmodord);
-
                     tmpenttable = entrylist;
                 }
                 break;
             }
         }
-    }
+    } // remember, using calloc so last struct next pointer is NULL
 
-    entrylist = lxhdrinfo->entrylist;
-
-    for (int x = 0; x < eordinal; x++)
-    {
-        printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx\n",
-               entrylist->ordinal,
-               entrylist->object,
-               entrylist->type,
-               entrylist->flags,
-               entrylist->offset);
-
-        entrylist = entrylist->nextentry;
-    }
-
-    // free(entrylist);
 
     // *************************************************************
     // ************ Resident or Non-resident Name Table ************

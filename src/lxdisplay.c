@@ -19,6 +19,15 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
 void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
+    printf("Module:                         %s\n", lxhdrinfo->desc1);
+
+    printf("Header type:                    ");
+
+    if (exehdrinfo->LXOnly)
+        printf("LX header without DOS stub\n");
+    else
+        printf("LX header with DOS stub (MZ)\n");
+
     printf("Description:                    %s\n", lxhdrinfo->desc2);
 
     // printf("Header type:                    ");
@@ -401,6 +410,24 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("e32_ldrsum           %#08lx (%lu)\n", lxinfo->e32_ldrsum, lxinfo->e32_ldrsum);
 
         printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap, lxinfo->e32_objmap);
+    }
+
+    struct ENTRYLIST *entrylist = lxhdrinfo->entrylist;
+
+    while(entrylist != NULL)
+    {
+        printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx",
+               entrylist->ordinal,
+               entrylist->object,
+               entrylist->type,
+               entrylist->flags,
+               entrylist->offset);
+        if (entrylist->type == ENTRYFWD)
+            printf("  FW: %d\n", entrylist->fwmodord);
+        else
+            printf("\n");
+
+        entrylist = entrylist->nextentry;
     }
 
     return;

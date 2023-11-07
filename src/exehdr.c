@@ -36,9 +36,9 @@
  * 3. display type of file (i.e. LX, PE, NE, MZ, ...)
  * 4. call header type routines
  * 5. the end
- * 
+ *
  * exehdrmsg( ) gobal error routine
- * 
+ *
  */
 
 #define INCL_DOSMISC
@@ -257,9 +257,14 @@ int main(int argc, char *argv[])
     findfiletype(&exehdrinfo); // need error catch
 
     prgheading(); // display program heading
-    printf("Module:                         %s\n", exehdrinfo.infname);
 
-    printf("Header type:                    ");
+    // print LX header in display module
+    if (exehdrinfo.hdrexttype != LXHEADER)
+    {
+        printf("Module:                         %s\n", exehdrinfo.infname);
+
+        printf("Header type:                    ");
+    }
 
     switch (exehdrinfo.hdrexttype)
     {
@@ -287,10 +292,7 @@ int main(int argc, char *argv[])
         break;
 
     case LXHEADER:
-        if (exehdrinfo.LXOnly)
-            printf("LX header without DOS stub\n");
-        else
-            printf("LX header with DOS stub (MZ)\n");
+        // print LX header in display module
         break;
 
     case MZHEADER:
@@ -569,11 +571,11 @@ int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...)
 
     char dataarea[MSG_BUFFER] = {0};
 
- //   int *ivtable[9]; // plan for max
+    //   int *ivtable[9]; // plan for max
     unsigned long msglen;
 
- //   int val = 0;
- //   va_list ap;
+    //   int val = 0;
+    //   va_list ap;
 
     // need check >9 num_args ?
     /*
