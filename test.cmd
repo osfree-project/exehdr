@@ -6,7 +6,7 @@ if dir=' ' then
    return
    end
 
-/* searchdir = dir"\bv*.dll" */
+/* searchdir = dir"\*.dll" */
 rc = SysFileTree(dir, dllfiles, "FSO")
 
 

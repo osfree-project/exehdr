@@ -128,6 +128,17 @@ struct RESTABLE
 // Header of message file
 typedef struct _LXHDRINFO
 {
+    uint8_t moduletype; // MFlags-Module
+    uint8_t pmcompat;   // MFlags : PMtype
+    uint8_t noextfix;   // MFlags :
+    uint8_t nointfix;   // MFlags :
+    uint8_t sysdll;     // MFlags :
+    uint8_t procinit;   // MFlags :
+    uint8_t procterm;   // MFlags :
+    uint8_t noload;     // MFlags :
+    uint8_t mpunsafe;   // MFlags :
+
+
     uint32_t modulever;
 
     uint32_t pagesize;

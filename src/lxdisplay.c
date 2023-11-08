@@ -146,14 +146,14 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
             char *tmpobjflag[15];
 
+            if (tmpobject->o32_flags & NSEXRD)
+                tmpobjflag[indexobjflag++] = "EXECUTABLE";
+
             if (tmpobject->o32_flags & OBJREAD)
                 tmpobjflag[indexobjflag++] = "READABLE";
 
             if (tmpobject->o32_flags & OBJWRITE)
                 tmpobjflag[indexobjflag++] = "WRITEABLE";
-
-            if (tmpobject->o32_flags & NSEXRD)
-                tmpobjflag[indexobjflag++] = "EXECUTABLE";
 
             if (tmpobject->o32_flags & OBJRSRC)
                 tmpobjflag[indexobjflag++] = "RESOURCE";
@@ -252,20 +252,25 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         for (int x = 0; x < restotal; x++)
         {
             char *restype;
+            unsigned long _offset;
 
             switch (tmpobject->entryinfo->type)
             {
             case 1:
                 restype = "16";
+                _offset = tmpobject->entryinfo->offset;
                 break;
             case 2:
                 restype = "CG";
+                _offset = tmpobject->entryinfo->offset >> 16;
                 break;
             case 3:
                 restype = "32";
+                _offset = tmpobject->entryinfo->offset;
                 break;
             case 4:
                 restype = "FW";
+                _offset = tmpobject->entryinfo->offset;
                 break;
             }
 
@@ -274,7 +279,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                    restype,
                    (tmpobject->type ? " N " : " R "),
                    tmpobject->entryinfo->object,
-                   tmpobject->entryinfo->offset,
+                   _offset,
                    tmpobject->resname);
 
             tmpobject = tmpobject->nextrestab;
@@ -430,7 +435,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap, lxinfo->e32_objmap);
     }
-
+/*
     struct ENTRYLIST *entrylist = lxhdrinfo->entrylist;
 
     while (entrylist != NULL)
@@ -448,6 +453,6 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         entrylist = entrylist->nextentry;
     }
-
+*/
     return;
 }

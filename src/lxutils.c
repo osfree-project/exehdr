@@ -35,22 +35,24 @@ extern int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
  */
 void processlx(EXEHDRINFO *exehdrinfo)
 {
-
-    struct e32_exe *lxinfo = {0};
-
+    // structure to hold all the LX info
     LXHDRINFO lxhdrinfo = {0};
 
-    // buffer to read in header
+    // buffer to read in header memory block
+    struct e32_exe *lxinfo = {0};
+
     char *lxheader = (char *)calloc(sizeof(struct e32_exe), sizeof(char));
     if (lxheader == NULL)
     {
         exehdrmsg(MEMALLOCERR, 1, 1, __LINE__);
         exit(1);
     }
-
     lxinfo = (struct e32_exe *)lxheader;
 
+    // read and process LX header info
     getlxinfo(&lxhdrinfo, exehdrinfo, lxinfo);
+
+    // display processed info or just raw header
     if (!exehdrinfo->dumpraw)
         displaylx(&lxhdrinfo, exehdrinfo, lxinfo);
     else
