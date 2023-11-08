@@ -1,0 +1,542 @@
+
+Operating System/2 Executable File Header Utility
+Version 4.01.001 Oct  4 2001
+Copyright (C) IBM Corporation 1988-2001
+Copyright (C) Microsoft Corp. 1988-1992.
+All rights reserved.
+
+Library:                        pmmerge
+Description:                    @#IBM:14.106#@ OS/2 PM Merged Library
+
+Module type:                    Dynamic link library
+                                Per-process initialization
+                                Per-process termination
+                                NO internal fixups in executable image
+Number of memory pages:         000001a8 (424)
+Initial CS:EIP:                 object 4 offset 00003e7c
+Initial SS:ESP:                 object 0 offset 00000000
+Automatic data object:          c
+Extra heap allocation:          00000024 (36) bytes
+
+ no. virtual  virtual  map      map      flags
+     address   size    index    size
+0001 1e800000 0000886c 00000001 00000009 EXECUTABLE, READABLE, PRELOAD,
+                                         CONFORMING, 16:16 ALIAS, IOPL
+0002 1e810000 0000d270 0000000a 0000000e EXECUTABLE, READABLE, PRELOAD,
+                                         16:16 ALIAS
+0003 1e820000 000002dc 00000018 00000001 EXECUTABLE, READABLE, PRELOAD,
+                                         16:16 ALIAS, IOPL
+0004 1e830000 00163f84 00000019 00000164 EXECUTABLE, READABLE, PRELOAD, 32-bit
+0005 1e9a0000 00000020 0000017d 00000001 EXECUTABLE, READABLE, PRELOAD,
+                                         16:16 ALIAS
+0006 1e9b0000 000022b0 0000017e 00000003 EXECUTABLE, READABLE, PRELOAD, 32-bit
+0007 1e9c0000 00001924 00000181 00000002 READABLE, SHARED, 16:16 ALIAS
+0008 13e30000 000009d0 00000183 00000001 READABLE, WRITEABLE, PRELOAD,
+                                         16:16 ALIAS
+0009 13e40000 0001a5c0 00000184 0000001b READABLE, WRITEABLE, SHARED, PRELOAD,
+                                         32-bit
+000a 13e60000 000008b0 0000019f 00000001 READABLE, WRITEABLE, SHARED, 32-bit
+000b 13e70000 00000200 000001a0 00000000 READABLE, WRITEABLE, SHARED,
+                                         16:16 ALIAS
+000c 13e80000 0000ffdc 000001a0 00000009 READABLE, WRITEABLE, SHARED, PRELOAD,
+                                         16:16 ALIAS
+
+
+Exports:
+ ord  obj   offset    name
+3211    2  00000434  WINQUERYUPDATEREGION	exported, shared data
+3185    2  00000bd4  WINQUERYDLGITEMSHORT	exported, shared data
+3162    2  000006c8  WINLOCKPOINTERUPDATE	exported, shared data
+3114    2  00000aa0  WINENABLEWINDOWUPDATE	exported, shared data
+3046    2  00000308  WIN16QUERYANCHORBLOCK	exported, shared data
+3184    2  0000074c  WINQUERYDESKTOPBKGND	exported, shared data
+3193    2  00000318  WINQUERYOBJECTWINDOW	exported, shared data
+3248    2  00000234  WINSETCLASSTHUNKPROC	exported, shared data
+3200    2  00000328  WINQUERYQUEUESTATUS	exported, shared data
+2108    1  000035bc  WINCPTRANSLATESTRING	exported, shared data
+3151    2  000002bc  WINISPHYSINPUTENABLED	exported, shared data
+3066    2  000008b8  WIN16SETMULTWINDOWPOS	exported, shared data
+3287    2  0000084c  WINSUBSTITUTESTRINGS	exported, shared data
+3182    2  00000ad8  WINQUERYCLIPBRDVIEWER	exported, shared data
+2176    1  00003464  WIN16QUERYPOINTERINFO	exported, shared data
+3056    2  00000a40  WIN16QUERYWINDOWULONG	exported, shared data
+3275    2  00000498  WINSETWINDOWTHUNKPROC	exported, shared data
+3030    2  00000798  WIN16GETMSG	exported, shared data
+3069    2  00000490  WIN16SETSYSMODALWINDOW	exported, shared data
+3093    2  000007dc  WINCREATEFRAMECONTROLS	exported, shared data
+2081    1  00003300  WINQUERYCLIPBRDFMTINFO	exported, shared data
+3122    2  00000404  WINEXCLUDEUPDATEREGION	exported, shared data
+2120    1  00003d81  WIN16FREEMEM	exported, shared data
+3179    2  00000228  WINQUERYCLASSTHUNKPROC	exported, shared data
+3037    2  00000580  WIN16LOADDLG	exported, shared data
+2117    1  00003ba8  WINAVAILMEM	exported, shared data
+2121    1  00003dd0  WINLOCKHEAP	exported, shared data
+2092    1  0000392c  WINMAKERECT	exported, shared data
+3045    2  00000ac0  WIN16QUERYACTIVEWINDOW	exported, shared data
+3042    2  000007ac  WIN16PEEKMSG	exported, shared data
+3034    2  0000040c  WIN16ISCHILD	exported, shared data
+3092    2  00000530  WINCREATEDLG	exported, shared data
+3062    2  00000b80  WIN16SENDMSG	exported, shared data
+2125    1  000033dc  WINFINDATOM	exported, shared data
+3159    2  00000c40  WINLOADMENU	exported, shared data
+3247    2  000008c0  WINSETCLASSMSGINTEREST	exported, shared data
+3121    2  000007c0  WINEQUALRECT	exported, shared data
+2089    1  0000385c  WINPTINRECT	exported, shared data
+3057    2  00000920  WIN16QUERYWINDOWUSHORT	exported, shared data
+2114    1  00003750  WINPREVCHAR	exported, shared data
+3300    2  0000081c  WINUNIONRECT	exported, shared data
+3228    2  00000340  WINRELEASEPS	exported, shared data
+3043    2  00000b64  WIN16POSTMSG	exported, shared data
+3262    2  00000474  WINSETOWNER	exported, shared data
+3028    2  00000784  WIN16FILLRECT	exported, shared data
+2113    1  0000373c  WINNEXTCHAR	exported, shared data
+2118    1  00003bea  WIN16ALLOCMEM	exported, shared data
+3065    2  0000046c  WIN16SETFOCUS	exported, shared data
+3027    2  00000284  WIN16ENDPAINT	exported, shared data
+3128    2  000006a0  WINGETCLIPPS	exported, shared data
+3130    2  0000076c  WINGETDLGMSG	exported, shared data
+3146    2  000002b4  WININSENDMSG	exported, shared data
+3284    2  000006b8  WINSTOPTIMER	exported, shared data
+2087    1  00003800  WINCOPYRECT	exported, shared data
+3095    2  0000075c  WINCREATEMENU	exported, shared data
+3035    2  00000414  WIN16ISWINDOW	exported, shared data
+3026    2  00000998  WIN16DRAWTEXT	exported, shared data
+2082    1  000035f4  GPILOADBITMAP	exported, shared data
+3172    2  00000558  WINPOPUPMENU	exported, shared data
+2119    1  00003cbe  WINREALLOCMEM	exported, shared data
+3131    2  0000059c  WINGETERASEPS	exported, shared data
+3088    2  0000038c  WINCHECKINPUT	exported, shared data
+2126    1  000034d8  WINDELETEATOM	exported, shared data
+2093    1  00003964  WINMAKEPOINTS	exported, shared data
+3150    2  00000754  WININVERTRECT	exported, shared data
+3106    2  00000a88  WINDISMISSDLG	exported, shared data
+2090    1  0000388c  WINOFFSETRECT	exported, shared data
+3109    2  00000860  WINDRAWBORDER	exported, shared data
+3099    2  000005d8  WINDDERESPOND	exported, shared data
+3098    2  000006d0  WINDDEPOSTMSG	exported, shared data
+3261    2  00000838  WINSETMSGMODE	exported, shared data
+3245    2  0000044c  WINSETCAPTURE	exported, shared data
+3282    2  000006f8  WINSTARTTIMER	exported, shared data
+3108    2  000005ec  WINDRAWBITMAP	exported, shared data
+3263    2  00000488  WINSETPOINTER	exported, shared data
+3278    2  00000b0c  WINSHOWCURSOR	exported, shared data
+2136    1  000033c0  WIN16TERMINATE	exported, shared data
+2112    1  00003660  WIN16UPPERCHAR	exported, shared data
+3067    2  000006b0  WIN16SETPARENT	exported, shared data
+3227    2  0000063c  WINRELEASEHOOK	exported, shared data
+3125    2  0000068c  WINFOCUSCHANGE	exported, shared data
+2175    1  0000346c  WINCREATEPOINTERINDIRECT	exported, shared data
+3097    2  000007ec  WINDDEINITIATE	exported, shared data
+2084    1  00003630  WINLOADMESSAGE	exported, shared data
+2069    1  000035d0  WINLOADPOINTER	exported, shared data
+3077    2  000005a4  WIN16TRACKRECT	exported, shared data
+3158    2  00000700  WINLOADLIBRARY	exported, shared data
+3223    2  000009d4  WINREGISTERUSERDATATYPE	exported, shared data
+3170    2  000002f0  WINOPENCLIPBRD	exported, shared data
+3120    2  000006e4  WINENUMDLGITEM	exported, shared data
+2091    1  000038dc  WININFLATERECT	exported, shared data
+3139    2  000002ac  WINGETSCREENPS	exported, shared data
+2088    1  00003838  WINISRECTEMPTY	exported, shared data
+3124    2  00000ab0  WINFLASHWINDOW	exported, shared data
+3258    2  00000898  WINSETKEYBOARDSTATETABLE	exported, shared data
+3110    2  000009c0  WINDRAWPOINTER	exported, shared data
+3191    2  00000714  WINQUERYMSGPOS	exported, shared data
+3225    2  00000b04  WINREGISTERWINDOWDESTROY	exported, shared data
+2107    1  00003554  WINQUERYCPLIST	exported, shared data
+2130    1  00003350  WINQUERYSYSTEMATOMTABLE	exported, shared data
+3047    2  0000042c  WIN16QUERYDESKTOPWINDOW	exported, shared data
+3279    2  00000b14  WINSHOWPOINTER	exported, shared data
+2068    1  0000312a  WINQUERYWINDOWLOCKCOUNT	exported, shared data
+3218    2  00000364  WINQUERYWINDOWTHUNKPROC	exported, shared data
+3054    2  000003e4  WIN16QUERYWINDOWPROCESS	exported, shared data
+3050    2  00000afc  WIN16QUERYSYSMODALWINDOW	exported, shared data
+3187    2  00000ae0  WINQUERYDLGITEMTEXTLENGTH	exported, shared data
+3217    2  00000338  WINQUERYWINDOWTEXTLENGTH	exported, shared data
+2095    1  000049c8  WIN16DEFDLGPROC	exported, shared data
+2135    1  000036d0  WIN16INITIALIZE	exported, shared data
+2115    1  000039e5  WIN16CREATEHEAP	exported, shared data
+3039    2  00000614  WIN16MESSAGEBOX	exported, shared data
+2116    1  00003b6d  WIN16DESTROYHEAP	exported, shared data
+3016    2  00000588  WIN16BEGINPAINT	exported, shared data
+3044    2  00000300  WIN16PROCESSDLG	exported, shared data
+3082    2  00000874  WINCALCFRAMERECT	exported, shared data
+2083    1  00003644  WIN16LOADSTRING	exported, shared data
+3307    2  0000035c  WINWINDOWFROMDC	exported, shared data
+3040    2  000004b8  WIN16MSGSEMWAIT	exported, shared data
+3302    2  00000890  WINVALIDATERECT	exported, shared data
+3241    2  000004d4  WINSETACCELTABLE	exported, shared data
+3148    2  00000800  WININTERSECTRECT	exported, shared data
+2067    1  00003116  WIN16LOCKWINDOW	exported, shared data
+3089    2  00000254  WINCLOSECLIPBRD	exported, shared data
+3025    2  00000764  WIN16DISPATCHMSG	exported, shared data
+3074    2  00000b24  WIN16SHOWWINDOW	exported, shared data
+3113    2  00000a98  WINENABLEWINDOW	exported, shared data
+2076    1  000035e4  WINLOADACCELTABLE	exported, shared data
+2104    1  00003270  WIN16GETKEYSTATE	exported, shared data
+3111    2  00000274  WINEMPTYCLIPBRD	exported, shared data
+3192    2  00000310  WINQUERYMSGTIME	exported, shared data
+3301    2  00000348  WINUPDATEWINDOW	exported, shared data
+3091    2  00000a10  WINCREATECURSOR	exported, shared data
+3084    2  000008d4  WINCALLMSGFILTER	exported, shared data
+3048    2  00000ae8  WIN16QUERYFOCUS	exported, shared data
+2070    1  00003438  WINCREATEPOINTER	exported, shared data
+3160    2  00000ba4  WINLOADPROCEDURE	exported, shared data
+3176    2  00000ac8  WINQUERYCAPTURE	exported, shared data
+3101    2  00000a80  WINDELETELIBRARY	exported, shared data
+2074    1  000034fc  WINGETSYSBITMAP	exported, shared data
+3280    2  00000b1c  WINSHOWTRACKRECT	exported, shared data
+2133    1  00003248  WINGETERRORINFO	exported, shared data
+2134    1  00003690  WINFREEERRORINFO	exported, shared data
+3165    2  000008e8  WINMAPDLGPOINTS	exported, shared data
+2080    1  000032d4  WINSETCLIPBRDDATA	exported, shared data
+3168    2  00000cf8  WINMSGMUXSEMWAIT	exported, shared data
+3288    2  00000814  WINSUBTRACTRECT	exported, shared data
+3017    2  00000b90  WIN16BROADCASTMSG	exported, shared data
+3194    2  00000320  WINQUERYPOINTER	exported, shared data
+3022    2  000003d8  WIN16CREATEWINDOW	exported, shared data
+3070    2  00000930  WIN16SETSYSVALUE	exported, shared data
+3234    2  000008b0  WINSAVEWINDOWPOS	exported, shared data
+3068    2  0000050c  WIN16SETPRESPARAM	exported, shared data
+2139    1  000033a8  WINQUERYVERSION	exported, shared data
+3235    2  000009e8  WINSCROLLWINDOW	exported, shared data
+3173    2  00000b78  WINPOSTQUEUEMSG	exported, shared data
+3226    2  0000028c  WINRELEASEERASEPS	exported, shared data
+3212    2  00000330  WINQUERYWINDOWDC	exported, shared data
+2129    1  000035a8  WINQUERYATOMNAME	exported, shared data
+2085    1  000037dc  WINSETRECTEMPTY	exported, shared data
+3270    2  000004f8  WINSETSYSCOLORS	exported, shared data
+3052    2  00000a48  WIN16QUERYWINDOW	exported, shared data
+2132    1  00003398  WIN16GETLASTERROR	exported, shared data
+3303    2  000006c0  WINVALIDATEREGION	exported, shared data
+3153    2  000002c4  WINISTHREADACTIVE	exported, shared data
+2079    1  0000349c  WINCOPYACCELTABLE	exported, shared data
+3298    2  00000520  WINTRANSLATEACCEL	exported, shared data
+3178    2  0000097c  WINQUERYCLASSNAME	exported, shared data
+3274    2  00000960  WINSETWINDOWPTR	exported, shared data
+5432    4  001447e0  WINDRAWTABBEDTEXT	exported, shared data
+3104    2  0000025c  WINDESTROYCURSOR	exported, shared data
+3072    2  00000664  WIN16SETWINDOWPOS	exported, shared data
+3129    2  00000294  WINGETCURRENTTIME	exported, shared data
+3078    2  00000b2c  WIN16WINDOWFROMID	exported, shared data
+3041    2  000002f8  WIN16OPENWINDOWDC	exported, shared data
+3265    2  000009ac  WINSETPOINTERPOS	exported, shared data
+2065    1  00003298  WINQUERYCLASSINFO	exported, shared data
+3207    2  000004c0  WINQUERYSYSCOLOR	exported, shared data
+3221    2  000005ac  WINREALIZEPALETTE	exported, shared data
+3260    2  00000bf0  WINSETMSGINTEREST	exported, shared data
+2127    1  000034f4  WINQUERYATOMUSAGE	exported, shared data
+3115    2  0000027c  WINENDENUMWINDOWS	exported, shared data
+3196    2  00000544  WINQUERYPRESPARAM	exported, shared data
+3268    2  00000928  WINSETSYNCHROMODE	exported, shared data
+3163    2  00000ab8  WINLOCKVISREGIONS	exported, shared data
+3286    2  000009fc  WINSTRETCHPOINTER	exported, shared data
+3135    2  000007e4  WINGETMINPOSITION	exported, shared data
+3134    2  0000077c  WINGETMAXPOSITION	exported, shared data
+2110    1  0000361c  WINCOMPARESTRINGS	exported, shared data
+3276    2  00000974  WINSETWINDOWULONG	exported, shared data
+3214    2  00000a38  WINQUERYWINDOWPTR	exported, shared data
+2122    1  00003704  WINCREATEATOMTABLE	exported, shared data
+2094    1  000049bc  WIN16DEFWINDOWPROC	exported, shared data
+3174    2  00000424  WINQUERYACCELTABLE	exported, shared data
+3071    2  0000094c  WIN16SETWINDOWBITS	exported, shared data
+3102    2  000003f0  WINDELETEPROCEDURE	exported, shared data
+3058    2  000003cc  WIN16REGISTERCLASS	exported, shared data
+3024    2  0000026c  WIN16DESTROYWINDOW	exported, shared data
+3031    2  0000029c  WIN16GETNEXTWINDOW	exported, shared data
+3112    2  00000a90  WINENABLEPHYSINPUT	exported, shared data
+3154    2  000002d8  WINISWINDOWENABLED	exported, shared data
+3251    2  00000744  WINSETDESKTOPBKGND	exported, shared data
+3249    2  00000454  WINSETCLIPBRDOWNER	exported, shared data
+3073    2  00000734  WIN16SETWINDOWTEXT	exported, shared data
+3230    2  0000043c  WINREMOVEPRESPARAM	exported, shared data
+2109    1  0000364c  WINCPTRANSLATECHAR	exported, shared data
+3051    2  00000918  WIN16QUERYSYSVALUE	exported, shared data
+3119    2  00000aa8  WINENUMCLIPBRDFMTS	exported, shared data
+3224    2  00000c18  WINREGISTERUSERMSG	exported, shared data
+3252    2  00000c90  WINSETDLGITEMSHORT	exported, shared data
+3210    2  00000724  WINQUERYUPDATERECT	exported, shared data
+2128    1  000034ec  WINQUERYATOMLENGTH	exported, shared data
+3308    2  000008fc  WINWINDOWFROMPOINT	exported, shared data
+2137    1  00004800  WINCATCH		exported, shared data
+3195    2  0000071c  WINQUERYPOINTERPOS	exported, shared data
+3166    2  00000628  WINMAPWINDOWPOINTS	exported, shared data
+2075    1  000032ac  WINQUERYCURSORINFO	exported, shared data
+2105    1  00003504  WINSETCP		exported, shared data
+3136    2  00000904  WINGETPHYSKEYSTATE	exported, shared data
+3277    2  00000a5c  WINSETWINDOWUSHORT	exported, shared data
+3155    2  000002e0  WINISWINDOWSHOWING	exported, shared data
+2073    1  000034c4  WINQUERYSYSPOINTER	exported, shared data
+6000    7  00000a8c  KBDPACKET		exported, shared data
+3216    2  00000990  WINQUERYWINDOWTEXT	exported, shared data
+3264    2  00000c5c  WINSETPOINTEROWNER	exported, shared data
+3137    2  000002a4  WINGETPS		exported, shared data
+2138    1  00004834  WINTHROW		exported, shared data
+3107    2  0000056c  WINDLGBOX		exported, shared data
+2154    1  00003688  WIN16BUILDPTRHANDLE	exported, shared data
+3061    2  00000c74  WIN16SENDDLGITEMMSG	exported, shared data
+2077    1  00003474  WINCREATEACCELTABLE	exported, shared data
+3033    2  00000888  WIN16INVALIDATERECT	exported, shared data
+3014    2  00000a64  WIN16ALARM	exported, shared data
+3020    2  00000a24  WIN16CREATEMSGQUEUE	exported, shared data
+3149    2  000006a8  WININVALIDATEREGION	exported, shared data
+3019    2  00000a78  WIN16CANCELSHUTDOWN	exported, shared data
+2124    1  000033d0  WINADDATOM	exported, shared data
+3064    2  00000bb8  WIN16SETDLGITEMTEXT	exported, shared data
+2071    1  00003390  WIN16DESTROYPOINTER	exported, shared data
+3180    2  00000c2c  WINQUERYCLIPBRDDATA	exported, shared data
+2111    1  00003608  WIN16UPPER	exported, shared data
+3250    2  00000464  WINSETCLIPBRDVIEWER	exported, shared data
+3036    2  000002e8  WIN16ISWINDOWVISIBLE	exported, shared data
+3075    2  00000678  WIN16SUBCLASSWINDOW	exported, shared data
+3164    2  0000041c  WINLOCKWINDOWUPDATE	exported, shared data
+3257    2  00000650  WINSETHOOK	exported, shared data
+3021    2  000005cc  WIN16CREATESTDWINDOW	exported, shared data
+3023    2  00000264  WIN16DESTROYMSGQUEUE	exported, shared data
+3049    2  000008a0  WIN16QUERYQUEUEINFO	exported, shared data
+3063    2  00000444  WIN16SETACTIVEWINDOW	exported, shared data
+3305    2  00000c54  WINWAITMSG	exported, shared data
+2106    1  000033a0  WINQUERYCP	exported, shared data
+2078    1  000033b8  WINDESTROYACCELTABLE	exported, shared data
+2123    1  00003388  WINDESTROYATOMTABLE	exported, shared data
+3181    2  00000ad0  WINQUERYCLIPBRDOWNER	exported, shared data
+2086    1  000037a8  WINSETRECT	exported, shared data
+3213    2  0000036c  WINQUERYWINDOWMODEL	exported, shared data
+3186    2  00000c04  WINQUERYDLGITEMTEXT	exported, shared data
+3055    2  0000072c  WIN16QUERYWINDOWRECT	exported, shared data
+2066    1  000034bc  WINMULTWINDOWFROMIDS	exported, shared data
+3015    2  00000240  WIN16BEGINENUMWINDOWS	exported, shared data
+3053    2  00000774  WIN16QUERYWINDOWPOS	exported, shared data
+3009    2  0000232e  SHLUNLOADPUBLICFONTS	exported, shared data
+3011    2  000012c4  SHPUNLOCKPROGRAMLIST	exported, shared data
+3087    2  00005cc8  WINCHANGESWITCHENTRY	exported, shared data
+5049    4  000ff9d8  GRE32ENTRY2	exported, shared data
+5050    4  000ff9e0  GRE32ENTRY3	exported, shared data
+5051    4  000ff9e4  GRE32ENTRY4	exported, shared data
+3189    2  00001260  WINQUERYFILEEXTOPTS	exported, shared data
+5052    4  000ff9e8  GRE32ENTRY5	exported, shared data
+5053    4  000ff9ec  GRE32ENTRY6	exported, shared data
+5054    4  000ff9f0  GRE32ENTRY7	exported, shared data
+5048    4  000ff9fc  GRE32ENTRY10	exported, shared data
+5085    4  0013a4d4  PRF32QUERYPROFILESIZE	exported, shared data
+5055    4  000ff9f4  GRE32ENTRY8	exported, shared data
+5056    4  000ff9f8  GRE32ENTRY9	exported, shared data
+3202    2  0000603e  WINQUERYSESSIONTITLE	exported, shared data
+3208    2  00006062  WINQUERYTASKSIZEPOS	exported, shared data
+2027    1  000004e2  PRFQUERYPROGRAMHANDLE	exported, shared data
+3232    2  000062e4  WINREMOVESWITCHENTRY	exported, shared data
+2012    1  0000012c  PRFQUERYPROFILESTRING	exported, shared data
+2013    1  000000e8  PRFWRITEPROFILESTRING	exported, shared data
+2002    1  00007eee  WINQUERYPROFILESTRING	exported, shared data
+2003    1  00007f28  WINWRITEPROFILESTRING	exported, shared data
+2025    1  000003b6  PRFQUERYPROGRAMTITLES	exported, shared data
+5286    4  000b8320  WIN32QUERYSWITCHENTRY	exported, shared data
+3197    2  00000da0  WINQUERYPROGRAMTITLES	exported, shared data
+5295    4  000b84e4  WIN32QUERYTASKSIZEPOS	exported, shared data
+5122    4  000b816c  WIN32CHANGESWITCHENTRY	exported, shared data
+2060    1  00001074  SSALLOCHUGE	exported, shared data
+5324    4  000b945c  WIN32REMOVESWITCHENTRY	exported, shared data
+5140    4  000b7fb4  WIN32CREATESWITCHENTRY	exported, shared data
+5287    4  000b9410  WIN32QUERYSWITCHHANDLE	exported, shared data
+3013    2  00001cf4  STARTSYSTEMEXECUTABLES	exported, shared data
+3309    2  00008048  WINSETTITLEANDHWNDICON	exported, shared data
+5481    4  0010c864  WIN32QUERYCHARXLATETBL	exported, shared data
+2034    1  00008233  ENABLEPMPRE	exported, shared data
+3292    2  00005610  WINSWITCHTOTASKMANAGER	exported, shared data
+5285    4  000b94b8  WIN32QUERYSESSIONTITLE	exported, shared data
+2062    1  00001514  SSFLUSHSEGS	exported, shared data
+5096    4  000ff004  RAMSEMCLEAR32	exported, shared data
+6202   12  000001c4  SHELLWINDOW	exported, shared data
+2064    1  00000a44  RAMSEMCLEAR16	exported, shared data, 8 parm wds
+3271    2  000082d4  WINSETTITLE	exported, shared data
+3281    2  0000a764  WINSTARTAPP	exported, shared data
+5385    4  000b8698  WIN32STARTAPP	exported, shared data
+2036    1  000010d8  GREINITIALIZE	exported, shared data
+2021    1  00000182  PRFADDPROGRAM	exported, shared data
+5106    4  000b9480  START32SYSTEMEXECUTABLES	exported, shared data
+3079    2  00000fa2  WINADDPROGRAM	exported, shared data
+3116    2  0000a5fc  WINENDPROGRAM	exported, shared data
+5102    4  000ba1c4  SHPPISHUTDOWN	exported, shared data
+3169    2  0000a374  WINNOSHUTDOWN	exported, shared data
+3117    2  00008302  WINENDSESSION	exported, shared data
+3081    2  00001290  WINADDTOGROUP	exported, shared data
+4010    3  00000028  ENABLE_CALL_16	exported, shared data, 8 parm wds
+2046    1  000010f4  GETDRIVERINFO	exported, shared data, 6 parm wds
+2047    1  0000112c  SETDRIVERINFO	exported, shared data
+2035    1  00000996  INNERGREENTRY	exported, shared data
+3267    2  000079e8  WINSETSWENTRY	exported, shared data
+2030    1  00008048  SHEPROFILEHOOK	exported, shared data
+5088    4  000c22c4  PRF32QUERYPROGRAMHANDLE	exported, shared data
+2026    1  00000312  PRFCREATEGROUP	exported, shared data
+2017    1  000000bc  PRFOPENPROFILE	exported, shared data
+5093    4  000bc604  PRF32WRITEPROFILESTRING	exported, shared data
+3502    4  001472e4  WINSETKBDLAYER	exported, shared data
+3094    2  000011f6  WINCREATEGROUP	exported, shared data
+4003    3  00000210  DISPATCH16GATE3	exported, shared data, 6 parm wds
+2050    1  00000798  PMWINGREENTRY2	exported, shared data
+2051    1  0000079c  PMWINGREENTRY3	exported, shared data
+4004    3  00000224  DISPATCH16GATE4	exported, shared data, 8 parm wds
+2052    1  000007a0  PMWINGREENTRY4	exported, shared data
+2053    1  000007a4  PMWINGREENTRY5	exported, shared data
+4005    3  00000238  DISPATCH16GATE5	exported, shared data, 10 parm wds
+2054    1  000007a8  PMWINGREENTRY6	exported, shared data
+2055    1  000007ac  PMWINGREENTRY7	exported, shared data
+3500    4  00147710  WINSETLANGINFO	exported, shared data
+4006    3  0000024c  DISPATCH16GATE6	exported, shared data, 12 parm wds
+2056    1  000007b0  PMWINGREENTRY8	exported, shared data
+2057    1  000007b4  PMWINGREENTRY9	exported, shared data
+4007    3  00000260  DISPATCH16GATE7	exported, shared data, 14 parm wds
+4002    3  0000029c  DISPATCH16GATE10	exported, shared data, 20 parm wds
+2008    1  00000098  PMEXECREGISTER	exported, shared data
+4008    3  00000274  DISPATCH16GATE8	exported, shared data, 16 parm wds
+5086    4  00132f4c  PRF32QUERYPROFILESTRING	exported, shared data
+4009    3  00000288  DISPATCH16GATE9	exported, shared data, 18 parm wds
+3140    2  00006cc2  WINHAPPFROMPID	exported, shared data
+3283    2  0000a5b8  WINSTOPPROGRAM	exported, shared data
+5089    4  000c1d18  PRF32QUERYPROGRAMTITLES	exported, shared data
+3090    2  000041ec  WINCPLREGISTER	exported, shared data
+5480    4  00146f28  WINQUERYCPTYPE	exported, shared data
+4000    3  0000003c  DEVMODE_CALL_16	exported, shared data, 12 parm wds
+3289    2  00003b2c  WINSWITCHPROGRAMREGISTER	exported, shared data
+4001    3  0000008c  DEVNAME_CALL_16	exported, shared data, 18 parm wds
+3285    2  00004228  WINSTPREGISTER	exported, shared data
+2028    1  000000d0  PRFQUERYPROGRAMCATEGORY	exported, shared data
+3143    2  00006e2a  WININITSESSION	exported, shared data
+3145    2  000079b0  WININITSWENTRY	exported, shared data
+5097    4  001000ec  RAMSEMREQUEST32	exported, shared data
+2063    1  000009bc  RAMSEMREQUEST16	exported, shared data, 8 parm wds
+5087    4  000c1c74  PRF32QUERYPROGRAMCATEGORY	exported, shared data
+5046    4  0010ad80  GETDRIVERINFO32	exported, shared data
+5098    4  00043930  SETDRIVERINFO32	exported, shared data
+2058    1  000007b8  PMWINGREENTRY10	exported, shared data
+5069    4  000befd4  PM32EXECREGISTER	exported, shared data
+2033    1  00000074  SHPPI16SHUTDOWN	exported, shared data
+4015    3  00000114  PFN4R2		exported, shared data, 10 parm wds
+4016    3  0000012c  PFN5R2		exported, shared data, 12 parm wds
+4017    3  00000148  PFN6R2		exported, shared data, 14 parm wds
+4018    3  00000168  PFN7R2		exported, shared data, 16 parm wds
+4019    3  0000018c  PFN8R2		exported, shared data, 18 parm wds
+4020    3  000001b4  PFN9R2		exported, shared data, 20 parm wds
+5074    4  000bf750  PRF32ADDPROGRAM	exported, shared data
+3001    2  0000942a  FNBADAPPDLGPROC	exported, shared data
+2000    1  00007e92  SHEPIINITIALISE	exported, shared data
+5060    4  000fff5c  INNERGRE32ENTRY2	exported, shared data
+5061    4  000fff60  INNERGRE32ENTRY3	exported, shared data
+5062    4  000fff64  INNERGRE32ENTRY4	exported, shared data
+5063    4  000fff68  INNERGRE32ENTRY5	exported, shared data
+5064    4  000fff6c  INNERGRE32ENTRY6	exported, shared data
+5065    4  000fff70  INNERGRE32ENTRY7	exported, shared data
+5066    4  000fff74  INNERGRE32ENTRY8	exported, shared data
+5067    4  000fff78  INNERGRE32ENTRY9	exported, shared data
+5170    4  000b949c  WIN32ENDPROGRAM	exported, shared data
+3003    2  00002a90  LPFNICONWNDPROC	exported, shared data
+5198    4  000b9424  WIN32HAPPFROMPID	exported, shared data
+5392    4  000b9488  WIN32SWITCHPROGRAMREGISTER	exported, shared data
+3007    2  000012cc  SHEUPDATEINIFILE	exported, shared data
+5059    4  000fff7c  INNERGRE32ENTRY10	exported, shared data
+2010    1  0000007c  SHECONVERT190PROGRAMLISTTO300	exported, shared data
+5078    4  000c06f0  PRF32CREATEGROUP	exported, shared data
+2032    1  00000170  SHPPI16LOCKINIFILE	exported, shared data
+5080    4  000bd290  PRF32OPENPROFILE	exported, shared data
+3085    2  00006db6  WINCANTERMINATE	exported, shared data
+2023    1  0000024e  PRFCHANGEPROGRAM	exported, shared data
+2018    1  00000090  PRFCLOSEPROFILE	exported, shared data
+2020    1  000000d8  PRFQUERYPROFILE	exported, shared data
+5431    4  000b94cc  WIN32NOSHUTDOWN	exported, shared data
+3142    2  000012b0  WININITIALIZEPL	exported, shared data
+3503    4  001638b0  WINQUERYKBDLAYER	exported, shared data
+3086    2  00001010  WINCHANGEPROGRAM	exported, shared data
+5421    4  00132b50  WINPROCESSHOTKEY	exported, shared data
+5397    4  000b9478  WIN32TERMINATEAPP	exported, shared data
+5077    4  000bd4bc  PRF32CLOSEPROFILE	exported, shared data
+3295    2  0000b444  WINTERMINATEAPP	exported, shared data
+2048    1  000014ec  POSTDEVICEMODES	exported, shared data
+3253    2  00001ee4  WINSETEXTIDFOCUS	exported, shared data
+5108    4  000611c8  SETDEVICESURFACE	exported, shared data
+2022    1  000000a0  PRFREMOVEPROGRAM	exported, shared data
+3501    4  001474d0  WINQUERYLANGINFO	exported, shared data
+5101    4  000ba41c  SHPPILOCKINIFILE	exported, shared data
+3004    2  0000257e  LPFNSHELLWNDPROC	exported, shared data
+4021    3  000002b0  DELETEBITMAP16CALL	exported, shared data, 14 parm wds
+3231    2  00001076  WINREMOVEPROGRAM	exported, shared data
+2029    1  000000b4  PRFDESTROYGROUP	exported, shared data
+3254    2  0000201c  WINSETFGNDWINDOW	exported, shared data
+3147    2  0000ae4a  WININSTSTARTAPP	exported, shared data
+5079    4  000c0c58  PRF32DESTROYGROUP	exported, shared data
+3504    4  00163888  WINSETLANGVIEWER	exported, shared data
+3105    2  0000121c  WINDESTROYGROUP	exported, shared data
+6099    4  00004190  INITGAMEFRAMEPROC	exported, shared data
+4014    3  000001e0  PFN10R2		exported, shared data, 22 parm wds
+5073    4  000a8a4c  POSTDEVICEMODES32	exported, shared data
+2009    1  00000154  SHEPIINITINIFILES	exported, shared data
+5082    4  000bd908  PRF32QUERYPROFILE	exported, shared data
+3255    2  00001270  WINSETFILEEXTOPTS	exported, shared data
+3171    2  0000420a  WINPMFILEREGISTER	exported, shared data
+5075    4  000c0078  PRF32CHANGEPROGRAM	exported, shared data
+3080    2  00005780  WINADDSWITCHENTRY	exported, shared data
+3006    2  0000a118  SHESYSTEMSHUTDOWN	exported, shared data
+3209    2  00005f5e  WINQUERYTASKTITLE	exported, shared data
+5090    4  000bfcd8  PRF32REMOVEPROGRAM	exported, shared data
+3144    2  00003928  WININITSESSIONMGR	exported, shared data
+5440    4  00161d10  WIN32SETCLIPREGION	exported, shared data
+3008    2  00002276  SHLLOADPUBLICFONTS	exported, shared data
+3141    2  00006d36  WINHSWITCHFROMHAPP	exported, shared data
+3010    2  000012bc  SHPLOCKPROGRAMLIST	exported, shared data
+2024    1  000005da  PRFQUERYDEFINITION	exported, shared data
+3272    2  00007ed6  WINSETTITLEANDICON	exported, shared data
+3505    4  00163880  WINQUERYLANGVIEWER	exported, shared data
+3183    2  00001098  WINQUERYDEFINITION	exported, shared data
+2011    1  00000140  PRFQUERYPROFILEINT	exported, shared data
+2049    1  00000718  BITMAPLIMITWARNING	exported, shared data
+2001    1  00007ec2  WINQUERYPROFILEINT	exported, shared data
+3199    2  00001280  WINQUERYPROGRAMUSE	exported, shared data
+2007    1  00008058  PRFCHANGEWRITETHRU	exported, shared data
+3291    2  0000562c  WINSWITCHTOPROGRAM	exported, shared data
+3206    2  000061ec  WINQUERYSWITCHLIST	exported, shared data
+3229    2  000012a0  WINREMOVEFROMGROUP	exported, shared data
+2019    1  000000e0  PRFRESET		exported, shared data
+3188    2  00001e4a  WINQUERYEXTIDFOCUS	exported, shared data
+3012    2  00001d54  STARTSTARTUPDOTCMD	exported, shared data
+2037    1  00000798  GREENTRY2		exported, shared data
+2038    1  0000079c  GREENTRY3		exported, shared data
+2039    1  000007a0  GREENTRY4		exported, shared data
+2040    1  000007a4  GREENTRY5		exported, shared data
+2041    1  000007a8  GREENTRY6		exported, shared data
+2042    1  000007ac  GREENTRY7		exported, shared data
+2043    1  000007b0  GREENTRY8		exported, shared data
+2044    1  000007b4  GREENTRY9		exported, shared data
+5105    4  0003dbd4  SSFREEMEM		exported, shared data
+2061    1  00001088  SSFREESEG		exported, shared data
+3290    2  00005662  WINSWITCHTOPROGRAM2	exported, shared data
+2045    1  000007b8  GREENTRY10	exported, shared data
+5099    4  000ba470  SHE32PIINITINIFILES	exported, shared data
+5091    4  000bd828  PRF32RESET	exported, shared data
+5112    4  000b7e00  WIN32ADDSWITCHENTRY	exported, shared data
+2059    1  0000104c  SSALLOCSEG	exported, shared data
+5104    4  0003df20  SSALLOCMEM	exported, shared data
+5076    4  000b98a4  PRF32CHANGEWRITETHRU	exported, shared data
+2015    1  00000118  PRFQUERYPROFILEDATA	exported, shared data
+2016    1  00000104  PRFWRITEPROFILEDATA	exported, shared data
+5199    4  000b93fc  WIN32HSWITCHFROMHAPP	exported, shared data
+2005    1  00007f56  WINQUERYPROFILEDATA	exported, shared data
+2006    1  00007fa8  WINWRITEPROFILEDATA	exported, shared data
+5479    4  0015b54c  WIN32QUERYKBDLAYOUT	exported, shared data
+6200    9  000177a0  GREMEMPTRS	exported, shared data
+5081    4  000c0f8c  PRF32QUERYDEFINITION	exported, shared data
+2031    1  0000826e  SHEINITIALIZEINIFILE	exported, shared data
+3005    2  0000a46e  SHESTARTLONGPROGRAM	exported, shared data
+2014    1  000000fc  PRFQUERYPROFILESIZE	exported, shared data
+5393    4  000b9470  WIN32SWITCHTOPROGRAM	exported, shared data
+5100    4  000b9448  SHE32SYSTEMSHUTDOWN	exported, shared data
+5092    4  000bc6f8  PRF32WRITEPROFILEDATA	exported, shared data
+5084    4  000bc434  PRF32QUERYPROFILEINT	exported, shared data
+2004    1  00007fdc  WINQUERYPROFILESIZE	exported, shared data
+5296    4  000b94e0  WIN32QUERYTASKTITLE	exported, shared data
+5441    4  00161cd0  WIN32QUERYCLIPREGION	exported, shared data
+3198    2  0000123e  WINQUERYPROGRAMTYPE	exported, shared data
+3205    2  00005e10  WINQUERYSWITCHHANDLE	exported, shared data
+5394    4  000b94b0  WIN32SWITCHTOPROGRAM2	exported, shared data
+5083    4  00134450  PRF32QUERYPROFILEDATA	exported, shared data
+3118    2  00008820  WINENDWINDOWSESSION	exported, shared data
+3096    2  00005caa  WINCREATESWITCHENTRY	exported, shared data
+5288    4  000b7c24  WIN32QUERYSWITCHLIST	exported, shared data
+3204    2  00005da4  WINQUERYSWITCHENTRY	exported, shared data

@@ -274,13 +274,36 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                 break;
             }
 
-            printf(" %04d  %s  %s  %03d  %08lx  %s\n",
+            // use 4, still figuring out the flags
+            uint8_t indexentflag = 0;
+            char *tmpentflag[4];
+
+            if (tmpobject->entryinfo->flags & E32EXPORT) // exported entry
+                tmpentflag[indexentflag++] = "exported";
+
+            if (tmpobject->entryinfo->flags & E32SHARED) // uses shared data
+                tmpentflag[indexentflag++] = "shared data";
+
+            if (tmpobject->entryinfo->flags & E32PARAMS)
+            { // parameter word count
+                tmpentflag[indexentflag++] = "word count";
+            }
+
+            printf(" %04d  %s  %s  %03d  %08lx  %s  ",
                    tmpobject->ordinal,
                    restype,
                    (tmpobject->type ? " N " : " R "),
                    tmpobject->entryinfo->object,
                    _offset,
                    tmpobject->resname);
+
+            for (int x = 0; x < indexentflag; x++)
+            {
+                printf("%s", tmpentflag[x]);
+                if (x != (indexentflag - 1))
+                    printf(", ");
+            }
+            printf("\n");
 
             tmpobject = tmpobject->nextrestab;
         }
@@ -435,24 +458,24 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap, lxinfo->e32_objmap);
     }
-/*
-    struct ENTRYLIST *entrylist = lxhdrinfo->entrylist;
+    /*
+        struct ENTRYLIST *entrylist = lxhdrinfo->entrylist;
 
-    while (entrylist != NULL)
-    {
-        printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx",
-               entrylist->ordinal,
-               entrylist->object,
-               entrylist->type,
-               entrylist->flags,
-               entrylist->offset);
-        if (entrylist->type == ENTRYFWD)
-            printf("  FW: %d\n", entrylist->fwmodord);
-        else
-            printf("\n");
+        while (entrylist != NULL)
+        {
+            printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx",
+                   entrylist->ordinal,
+                   entrylist->object,
+                   entrylist->type,
+                   entrylist->flags,
+                   entrylist->offset);
+            if (entrylist->type == ENTRYFWD)
+                printf("  FW: %d\n", entrylist->fwmodord);
+            else
+                printf("\n");
 
-        entrylist = entrylist->nextentry;
-    }
-*/
+            entrylist = entrylist->nextentry;
+        }
+    */
     return;
 }
