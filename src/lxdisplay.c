@@ -284,9 +284,12 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             if (tmpobject->entryinfo->flags & E32SHARED) // uses shared data
                 tmpentflag[indexentflag++] = "shared data";
 
-            if (tmpobject->entryinfo->flags & E32PARAMS)
-            { // parameter word count
-                tmpentflag[indexentflag++] = "word count";
+            if (tmpobject->entryinfo->flags & E32PARAMS) // parameter word count
+            {
+                char wordparms[25];
+
+                sprintf(wordparms, "%d parm wds", (tmpobject->entryinfo->flags >> 3));
+                tmpentflag[indexentflag++] = wordparms;
             }
 
             printf(" %04d  %s  %s  %03d  %08lx  %s  ",
