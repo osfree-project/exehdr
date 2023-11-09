@@ -292,7 +292,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                 tmpentflag[indexentflag++] = wordparms;
             }
 
-            printf(" %04d  %s  %s  %03d  %08lx  %s  ",
+            printf(" %04d  %s  %s  %03d  %08lx  %-25s  ",
                    tmpobject->ordinal,
                    restype,
                    (tmpobject->type ? " N " : " R "),
