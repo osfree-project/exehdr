@@ -256,7 +256,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
             switch (tmpobject->entryinfo->type)
             {
-            case 1:
+            case ENTRY16:
                 restype = "16";
                 _offset = tmpobject->entryinfo->offset;
                 break;
@@ -268,7 +268,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                 restype = "32";
                 _offset = tmpobject->entryinfo->offset;
                 break;
-            case 4:
+            case ENTRYFWD:
                 restype = "FW";
                 _offset = tmpobject->entryinfo->offset;
                 break;
@@ -279,7 +279,28 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             char *tmpentflag[4];
 
             if (tmpobject->entryinfo->flags & E32EXPORT) // exported entry
-                tmpentflag[indexentflag++] = "exported";
+                if (tmpobject->entryinfo->type == ENTRYFWD)
+                {
+                    char fwdto[40];
+                    char *importname;
+
+                    struct IMPORTMODS *tmpimport = lxhdrinfo->importlist;
+
+                    // go through import list to get forward mod
+                    for (int i = 0; i < tmpobject->entryinfo->fwmodord; i++)
+                    {
+                        importname = tmpimport->importname;
+                        tmpimport = tmpimport->importnext;
+                    }
+
+                    sprintf(fwdto, "forwarded to %s.%d",
+                            importname,
+                            tmpobject->entryinfo->offset);
+                    _offset = 0; // FW offset 0
+                    tmpentflag[indexentflag++] = fwdto;
+                }
+                else
+                    tmpentflag[indexentflag++] = "exported";
 
             if (tmpobject->entryinfo->flags & E32SHARED) // uses shared data
                 tmpentflag[indexentflag++] = "shared data";

@@ -3,7 +3,7 @@ exehdr.exe  c:\os2\dll\acpi32.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         acpi32
 Header type:                    LX header with DOS stub (MZ)
@@ -123,7 +123,7 @@ exehdr.exe  c:\os2\dll\ANSICALL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         ansicall
 Header type:                    LX header with DOS stub (MZ)
@@ -147,7 +147,7 @@ exehdr.exe  c:\os2\dll\ASIACOL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         ASIACOL
 Header type:                    LX header with DOS stub (MZ)
@@ -169,7 +169,7 @@ exehdr.exe  c:\os2\dll\BDBVH.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bdbvh
 Header type:                    LX header with DOS stub (MZ)
@@ -221,7 +221,7 @@ exehdr.exe  c:\os2\dll\BDCALL32.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bdcall32
 Header type:                    LX header with DOS stub (MZ)
@@ -278,7 +278,7 @@ exehdr.exe  c:\os2\dll\BDCALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bdcalls
 Header type:                    LX header with DOS stub (MZ)
@@ -317,7 +317,7 @@ exehdr.exe  c:\os2\dll\BDIME.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bdime
 Header type:                    LX header with DOS stub (MZ)
@@ -350,7 +350,7 @@ exehdr.exe  c:\os2\dll\BDVIEW.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         BDVIEW
 Header type:                    LX header with DOS stub (MZ)
@@ -388,7 +388,7 @@ exehdr.exe  c:\os2\dll\BDWPCLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         BDWPCLS
 Header type:                    LX header with DOS stub (MZ)
@@ -430,7 +430,7 @@ exehdr.exe  c:\os2\dll\BIDIPM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bidipm
 Header type:                    LX header with DOS stub (MZ)
@@ -483,7 +483,7 @@ exehdr.exe  c:\os2\dll\BKSCALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bkscalls
 Header type:                    LX header with DOS stub (MZ)
@@ -505,7 +505,7 @@ exehdr.exe  c:\os2\dll\BMSCALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bmscalls
 Header type:                    LX header with DOS stub (MZ)
@@ -527,7 +527,7 @@ exehdr.exe  c:\os2\dll\bvhefi.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bvhefi
 Header type:                    LX header without DOS stub
@@ -559,7 +559,7 @@ exehdr.exe  c:\os2\dll\BVHINIT.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bvhinit
 Header type:                    LX header with DOS stub (MZ)
@@ -590,7 +590,7 @@ exehdr.exe  c:\os2\dll\BVHMPA.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bvhmpa
 Header type:                    LX header with DOS stub (MZ)
@@ -624,7 +624,7 @@ exehdr.exe  c:\os2\dll\bvhsvga.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bvhsvga
 Header type:                    LX header with DOS stub (MZ)
@@ -663,7 +663,7 @@ exehdr.exe  c:\os2\dll\bvhvga.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bvhvga
 Header type:                    LX header with DOS stub (MZ)
@@ -706,7 +706,7 @@ exehdr.exe  c:\os2\dll\BVHWNDW.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bvhwndw
 Header type:                    LX header with DOS stub (MZ)
@@ -735,7 +735,7 @@ exehdr.exe  c:\os2\dll\BVSCALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         bvscalls
 Header type:                    LX header with DOS stub (MZ)
@@ -759,7 +759,7 @@ exehdr.exe  c:\os2\dll\CDTBL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         cdtbl
 Header type:                    LX header with DOS stub (MZ)
@@ -787,7 +787,7 @@ exehdr.exe  c:\os2\dll\CHKDSK32.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         CHKDSK32
 Header type:                    LX header with DOS stub (MZ)
@@ -822,7 +822,7 @@ exehdr.exe  c:\os2\dll\CIDLOG.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         CIDLOG
 Header type:                    LX header with DOS stub (MZ)
@@ -857,7 +857,7 @@ exehdr.exe  c:\os2\dll\COMETDLL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         cometdll
 Header type:                    LX header with DOS stub (MZ)
@@ -891,7 +891,7 @@ exehdr.exe  c:\os2\dll\CPISPFPC.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         CPISPFPC
 Header type:                    NE header with DOS stub (MZ)
@@ -904,7 +904,7 @@ exehdr.exe  c:\os2\dll\CYRIME.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         cyrime
 Header type:                    LX header with DOS stub (MZ)
@@ -934,7 +934,7 @@ exehdr.exe  c:\os2\dll\DIBDRVR.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         dibdrvr
 Header type:                    LX header with DOS stub (MZ)
@@ -963,7 +963,7 @@ exehdr.exe  c:\os2\dll\DISPLAY.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         display
 Header type:                    LX header with DOS stub (MZ)
@@ -999,7 +999,7 @@ exehdr.exe  c:\os2\dll\DMQSPROF.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         dmqsprof
 Header type:                    LX header with DOS stub (MZ)
@@ -1040,7 +1040,7 @@ exehdr.exe  c:\os2\dll\DOSCALL1.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         doscall1
 Header type:                    LX header with DOS stub (MZ)
@@ -1109,7 +1109,7 @@ exehdr.exe  c:\os2\dll\DOSRFICO.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         DOSRFICO
 Header type:                    LX header with DOS stub (MZ)
@@ -1138,7 +1138,7 @@ exehdr.exe  c:\os2\dll\DSPIMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         dspimri
 Header type:                    LX header with DOS stub (MZ)
@@ -1160,7 +1160,7 @@ exehdr.exe  c:\os2\dll\dspres.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         dspres
 Header type:                    LX header with DOS stub (MZ)
@@ -1195,7 +1195,7 @@ exehdr.exe  c:\os2\dll\DTM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         DTM
 Header type:                    NE header with DOS stub (MZ)
@@ -1208,7 +1208,7 @@ exehdr.exe  c:\os2\dll\EHXDLMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         EHXDLMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -1232,7 +1232,7 @@ exehdr.exe  c:\os2\dll\ENGINE.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         ENGINE
 Header type:                    LX header with DOS stub (MZ)
@@ -1302,7 +1302,7 @@ exehdr.exe  c:\os2\dll\ERRTXT.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         errtxt
 Header type:                    LX header with DOS stub (MZ)
@@ -1330,7 +1330,7 @@ exehdr.exe  c:\os2\dll\FFST.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         ffst
 Header type:                    LX header with DOS stub (MZ)
@@ -1361,7 +1361,7 @@ exehdr.exe  c:\os2\dll\FILEVER.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         FILEVER
 Header type:                    LX header with DOS stub (MZ)
@@ -1428,7 +1428,7 @@ exehdr.exe  c:\os2\dll\FKA.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         FKA
 Header type:                    LX header with DOS stub (MZ)
@@ -1463,7 +1463,7 @@ exehdr.exe  c:\os2\dll\FREETYPE.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         FREETYPE
 Header type:                    LX header with DOS stub (MZ)
@@ -1494,7 +1494,7 @@ exehdr.exe  c:\os2\dll\FW2DLL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         fw2dll
 Header type:                    LX header with DOS stub (MZ)
@@ -1528,7 +1528,7 @@ exehdr.exe  c:\os2\dll\gengradd.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         GENGRADD
 Header type:                    LX header with DOS stub (MZ)
@@ -1559,7 +1559,7 @@ exehdr.exe  c:\os2\dll\genpmi.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         GENPMI
 Header type:                    LX header with DOS stub (MZ)
@@ -1595,7 +1595,7 @@ exehdr.exe  c:\os2\dll\GLOCMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         GLOCMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -1617,7 +1617,7 @@ exehdr.exe  c:\os2\dll\GRE2VMAN.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         GRE2VMAN
 Header type:                    LX header with DOS stub (MZ)
@@ -1651,7 +1651,7 @@ exehdr.exe  c:\os2\dll\HPMGRMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         hpmgrmri
 Header type:                    LX header with DOS stub (MZ)
@@ -1674,7 +1674,7 @@ exehdr.exe  c:\os2\dll\ibmdev32.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         ibmdev32
 Header type:                    LX header with DOS stub (MZ)
@@ -1772,7 +1772,7 @@ exehdr.exe  c:\os2\dll\ibmgpmi.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         ibmgpmi
 Header type:                    LX header with DOS stub (MZ)
@@ -1804,7 +1804,7 @@ exehdr.exe  c:\os2\dll\IBMHMGR.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         IBMHMGR
 Header type:                    LX header with DOS stub (MZ)
@@ -1909,7 +1909,7 @@ exehdr.exe  c:\os2\dll\ibmvga32.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         ibmvga32
 Header type:                    LX header with DOS stub (MZ)
@@ -2042,7 +2042,7 @@ exehdr.exe  c:\os2\dll\IMP.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         IMP
 Header type:                    LX header with DOS stub (MZ)
@@ -2077,7 +2077,7 @@ exehdr.exe  c:\os2\dll\INSCFG32.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         inscfg32
 Header type:                    LX header with DOS stub (MZ)
@@ -2137,7 +2137,7 @@ exehdr.exe  c:\os2\dll\INSPGM32.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         inspgm32
 Header type:                    LX header with DOS stub (MZ)
@@ -2166,7 +2166,7 @@ exehdr.exe  c:\os2\dll\INST32.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         inst32
 Header type:                    LX header with DOS stub (MZ)
@@ -2197,7 +2197,7 @@ exehdr.exe  c:\os2\dll\INSTALL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         INSTALL
 Header type:                    LX header with DOS stub (MZ)
@@ -2236,7 +2236,7 @@ exehdr.exe  c:\os2\dll\INSTRES.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         instres
 Header type:                    LX header with DOS stub (MZ)
@@ -2262,7 +2262,7 @@ exehdr.exe  c:\os2\dll\IVM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         IVM
 Header type:                    LX header with DOS stub (MZ)
@@ -2401,7 +2401,7 @@ exehdr.exe  c:\os2\dll\KBDCALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         kbdcalls
 Header type:                    LX header with DOS stub (MZ)
@@ -2445,7 +2445,7 @@ exehdr.exe  c:\os2\dll\LFAPI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         lfapi
 Header type:                    LX header with DOS stub (MZ)
@@ -2483,7 +2483,7 @@ exehdr.exe  c:\os2\dll\LIBCM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         LIBCM
 Header type:                    LX header with DOS stub (MZ)
@@ -3511,7 +3511,7 @@ exehdr.exe  c:\os2\dll\LIBCN.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         LIBCN
 Header type:                    LX header with DOS stub (MZ)
@@ -3838,7 +3838,7 @@ exehdr.exe  c:\os2\dll\LIBCS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         LIBCS
 Header type:                    LX header with DOS stub (MZ)
@@ -4801,7 +4801,7 @@ exehdr.exe  c:\os2\dll\LIBUNI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         LIBUNI
 Header type:                    LX header with DOS stub (MZ)
@@ -4909,7 +4909,7 @@ exehdr.exe  c:\os2\dll\LMDLL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         lmdll
 Header type:                    LX header with DOS stub (MZ)
@@ -4981,7 +4981,7 @@ exehdr.exe  c:\os2\dll\LOCALE.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         LOCALE
 Header type:                    LX header with DOS stub (MZ)
@@ -5003,7 +5003,7 @@ exehdr.exe  c:\os2\dll\LVM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         LVM
 Header type:                    LX header without DOS stub
@@ -5141,7 +5141,7 @@ exehdr.exe  c:\os2\dll\mdmi.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         mdmi
 Header type:                    LX header with DOS stub (MZ)
@@ -5188,7 +5188,7 @@ exehdr.exe  c:\os2\dll\MINXMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         MINXMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -5210,7 +5210,7 @@ exehdr.exe  c:\os2\dll\MINXOBJ.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         MINXOBJ
 Header type:                    LX header with DOS stub (MZ)
@@ -5241,7 +5241,7 @@ exehdr.exe  c:\os2\dll\mipmini.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         mipmini
 Header type:                    LX header with DOS stub (MZ)
@@ -5281,7 +5281,7 @@ exehdr.exe  c:\os2\dll\MIRRORS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         mirrors
 Header type:                    LX header with DOS stub (MZ)
@@ -6050,7 +6050,7 @@ exehdr.exe  c:\os2\dll\mmioi.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         mmioi
 Header type:                    LX header with DOS stub (MZ)
@@ -6183,7 +6183,7 @@ exehdr.exe  c:\os2\dll\mmpmcrts.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         mmpmcrts
 Header type:                    LX header with DOS stub (MZ)
@@ -6501,7 +6501,7 @@ exehdr.exe  c:\os2\dll\mmpmini.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         mmpmini
 Header type:                    LX header with DOS stub (MZ)
@@ -6657,7 +6657,7 @@ exehdr.exe  c:\os2\dll\MMSNIFF.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         mmsniff
 Header type:                    LX header with DOS stub (MZ)
@@ -6688,7 +6688,7 @@ exehdr.exe  c:\os2\dll\MONCALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         moncalls
 Header type:                    LX header with DOS stub (MZ)
@@ -6720,7 +6720,7 @@ exehdr.exe  c:\os2\dll\MOUCALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         moucalls
 Header type:                    LX header with DOS stub (MZ)
@@ -6768,7 +6768,7 @@ exehdr.exe  c:\os2\dll\MSG.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         msg
 Header type:                    LX header with DOS stub (MZ)
@@ -6794,7 +6794,7 @@ exehdr.exe  c:\os2\dll\NAMEDSP.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         NAMEDSP
 Header type:                    LX header with DOS stub (MZ)
@@ -6839,7 +6839,7 @@ exehdr.exe  c:\os2\dll\NAMEFW.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         NAMEFW
 Header type:                    LX header with DOS stub (MZ)
@@ -6905,7 +6905,7 @@ exehdr.exe  c:\os2\dll\NAMEREXX.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         NAMEREXX
 Header type:                    LX header with DOS stub (MZ)
@@ -6941,7 +6941,7 @@ exehdr.exe  c:\os2\dll\NAMPIPES.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         nampipes
 Header type:                    LX header with DOS stub (MZ)
@@ -6976,7 +6976,7 @@ exehdr.exe  c:\os2\dll\NLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         nls
 Header type:                    LX header with DOS stub (MZ)
@@ -7001,7 +7001,7 @@ exehdr.exe  c:\os2\dll\NPFIMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         NPFIMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -7025,7 +7025,7 @@ exehdr.exe  c:\os2\dll\NPXEMLTR.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         npxemltr
 Header type:                    LX header with DOS stub (MZ)
@@ -7054,7 +7054,7 @@ exehdr.exe  c:\os2\dll\NWIAPI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         NWIAPI
 Header type:                    LX header with DOS stub (MZ)
@@ -7148,7 +7148,7 @@ exehdr.exe  c:\os2\dll\OASIS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         OASIS
 Header type:                    LX header with DOS stub (MZ)
@@ -7260,7 +7260,7 @@ exehdr.exe  c:\os2\dll\OBJDATA.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         OBJDATA
 Header type:                    LX header with DOS stub (MZ)
@@ -7296,7 +7296,7 @@ exehdr.exe  c:\os2\dll\OREXUTIL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXXUTIL
 Header type:                    LX header with DOS stub (MZ)
@@ -7410,7 +7410,7 @@ exehdr.exe  c:\os2\dll\OREXX.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXX
 Header type:                    LX header with DOS stub (MZ)
@@ -7533,7 +7533,7 @@ exehdr.exe  c:\os2\dll\OREXXSC.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXXSC
 Header type:                    LX header with DOS stub (MZ)
@@ -7573,7 +7573,7 @@ exehdr.exe  c:\os2\dll\OREXXSOM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXXSOM
 Header type:                    LX header with DOS stub (MZ)
@@ -7656,7 +7656,7 @@ exehdr.exe  c:\os2\dll\OREXXWPS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXXWPS
 Header type:                    LX header with DOS stub (MZ)
@@ -7694,7 +7694,7 @@ exehdr.exe  c:\os2\dll\OS2CHAR.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         os2char
 Header type:                    LX header with DOS stub (MZ)
@@ -7712,7 +7712,7 @@ exehdr.exe  c:\os2\dll\OS2MM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         os2mm
 Header type:                    LX header with DOS stub (MZ)
@@ -7749,7 +7749,7 @@ exehdr.exe  c:\os2\dll\OS2OM30.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         OS2OM30
 Header type:                    LX header with DOS stub (MZ)
@@ -8697,7 +8697,7 @@ exehdr.exe  c:\os2\dll\OS2OOOC.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         OS2OOOC
 Header type:                    LX header with DOS stub (MZ)
@@ -8725,7 +8725,7 @@ exehdr.exe  c:\os2\dll\OS2OOR3U.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         OS2OOR3U
 Header type:                    LX header with DOS stub (MZ)
@@ -8749,7 +8749,7 @@ exehdr.exe  c:\os2\dll\OS2SM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         os2sm
 Header type:                    LX header with DOS stub (MZ)
@@ -8815,7 +8815,7 @@ exehdr.exe  c:\os2\dll\PANOGREX.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PANOGREX
 Header type:                    LX header with DOS stub (MZ)
@@ -8844,7 +8844,7 @@ exehdr.exe  c:\os2\dll\PANOPMI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PANOPMI
 Header type:                    LX header with DOS stub (MZ)
@@ -8876,7 +8876,7 @@ exehdr.exe  c:\os2\dll\PICV.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         picv
 Header type:                    LX header with DOS stub (MZ)
@@ -8907,7 +8907,7 @@ exehdr.exe  c:\os2\dll\PMATM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmatm
 Header type:                    LX header with DOS stub (MZ)
@@ -8939,7 +8939,7 @@ exehdr.exe  c:\os2\dll\PMBIDI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmbidi
 Header type:                    LX header with DOS stub (MZ)
@@ -9029,7 +9029,7 @@ exehdr.exe  c:\os2\dll\PMBIND.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMBIND
 Header type:                    NE header with DOS stub (MZ)
@@ -9042,7 +9042,7 @@ exehdr.exe  c:\os2\dll\PMCHKDSK.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmchkdsk
 Header type:                    LX header with DOS stub (MZ)
@@ -9065,7 +9065,7 @@ exehdr.exe  c:\os2\dll\PMCLIP.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmclip
 Header type:                    LX header with DOS stub (MZ)
@@ -9094,7 +9094,7 @@ exehdr.exe  c:\os2\dll\PMCTLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmctls
 Header type:                    LX header with DOS stub (MZ)
@@ -9150,7 +9150,7 @@ exehdr.exe  c:\os2\dll\PMDDE.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmdde
 Header type:                    LX header with DOS stub (MZ)
@@ -9180,7 +9180,7 @@ exehdr.exe  c:\os2\dll\PMDDEML.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmddeml
 Header type:                    LX header with DOS stub (MZ)
@@ -9237,7 +9237,7 @@ exehdr.exe  c:\os2\dll\pmdfmsg.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmdfmsg
 Header type:                    LX header with DOS stub (MZ)
@@ -9261,7 +9261,7 @@ exehdr.exe  c:\os2\dll\PMDRAG.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmdrag
 Header type:                    LX header with DOS stub (MZ)
@@ -9315,7 +9315,7 @@ exehdr.exe  c:\os2\dll\PMEX.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmex
 Header type:                    LX header with DOS stub (MZ)
@@ -9350,7 +9350,7 @@ exehdr.exe  c:\os2\dll\PMFORMAT.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMFORMAT
 Header type:                    NE header with DOS stub (MZ)
@@ -9363,7 +9363,7 @@ exehdr.exe  c:\os2\dll\PMGPI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmgpi
 Header type:                    LX header with DOS stub (MZ)
@@ -9693,7 +9693,7 @@ exehdr.exe  c:\os2\dll\PMGRE.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmgre
 Header type:                    LX header with DOS stub (MZ)
@@ -9792,7 +9792,7 @@ exehdr.exe  c:\os2\dll\pmi1002.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMI1002
 Header type:                    LX header with DOS stub (MZ)
@@ -9822,7 +9822,7 @@ exehdr.exe  c:\os2\dll\pmi1023.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMI1023
 Header type:                    LX header with DOS stub (MZ)
@@ -9851,7 +9851,7 @@ exehdr.exe  c:\os2\dll\pmi102b.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMI102B
 Header type:                    LX header with DOS stub (MZ)
@@ -9882,7 +9882,7 @@ exehdr.exe  c:\os2\dll\pmi102c.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMI102C
 Header type:                    LX header with DOS stub (MZ)
@@ -9911,7 +9911,7 @@ exehdr.exe  c:\os2\dll\pmi10c8.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMI10C8
 Header type:                    LX header with DOS stub (MZ)
@@ -9940,7 +9940,7 @@ exehdr.exe  c:\os2\dll\pmi5333.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMI5333
 Header type:                    LX header with DOS stub (MZ)
@@ -9969,7 +9969,7 @@ exehdr.exe  c:\os2\dll\PMMERGE.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmmerge
 Header type:                    LX header with DOS stub (MZ)
@@ -10504,7 +10504,7 @@ exehdr.exe  c:\os2\dll\PMMLE.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmmle
 Header type:                    LX header with DOS stub (MZ)
@@ -10529,7 +10529,7 @@ exehdr.exe  c:\os2\dll\PMMRGRES.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmmrgres
 Header type:                    LX header with DOS stub (MZ)
@@ -10557,7 +10557,7 @@ exehdr.exe  c:\os2\dll\PMPIC.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmpic
 Header type:                    LX header with DOS stub (MZ)
@@ -10592,7 +10592,7 @@ exehdr.exe  c:\os2\dll\PMPRE.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         display
 Header type:                    LX header with DOS stub (MZ)
@@ -10627,7 +10627,7 @@ exehdr.exe  c:\os2\dll\PMREXXIO.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMREXXIO
 Header type:                    LX header with DOS stub (MZ)
@@ -10660,7 +10660,7 @@ exehdr.exe  c:\os2\dll\PMSDMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmsdmri
 Header type:                    LX header with DOS stub (MZ)
@@ -10682,7 +10682,7 @@ exehdr.exe  c:\os2\dll\PMSHAPI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmshapi
 Header type:                    LX header with DOS stub (MZ)
@@ -10848,7 +10848,7 @@ exehdr.exe  c:\os2\dll\PMSHLTKT.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMSHLTKT
 Header type:                    LX header with DOS stub (MZ)
@@ -10930,7 +10930,7 @@ exehdr.exe  c:\os2\dll\PMSPL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMSPL
 Header type:                    LX header with DOS stub (MZ)
@@ -11196,7 +11196,7 @@ exehdr.exe  c:\os2\dll\PMTKT.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMTKT
 Header type:                    NE header with DOS stub (MZ)
@@ -11209,7 +11209,7 @@ exehdr.exe  c:\os2\dll\PMUNIF.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmunif
 Header type:                    LX header with DOS stub (MZ)
@@ -11252,7 +11252,7 @@ exehdr.exe  c:\os2\dll\PMVDMH.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmvdmh
 Header type:                    LX header with DOS stub (MZ)
@@ -11301,7 +11301,7 @@ exehdr.exe  c:\os2\dll\PMVDMP.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmvdmp
 Header type:                    LX header with DOS stub (MZ)
@@ -11346,7 +11346,7 @@ exehdr.exe  c:\os2\dll\PMVIOP.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmviop
 Header type:                    LX header with DOS stub (MZ)
@@ -11444,7 +11444,7 @@ exehdr.exe  c:\os2\dll\PMWIN.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmwin
 Header type:                    LX header with DOS stub (MZ)
@@ -11743,7 +11743,7 @@ exehdr.exe  c:\os2\dll\pmwinx.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmwinx
 Header type:                    LX header with DOS stub (MZ)
@@ -12574,7 +12574,7 @@ exehdr.exe  c:\os2\dll\PMWP.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMWP
 Header type:                    LX header with DOS stub (MZ)
@@ -12623,7 +12623,7 @@ exehdr.exe  c:\os2\dll\PMWPMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PMWPMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -12646,7 +12646,7 @@ exehdr.exe  c:\os2\dll\PNP.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PNP
 Header type:                    LX header with DOS stub (MZ)
@@ -12677,7 +12677,7 @@ exehdr.exe  c:\os2\dll\PNPMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PNPMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -12701,7 +12701,7 @@ exehdr.exe  c:\os2\dll\prodmri.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         prodmri
 Header type:                    LX header with DOS stub (MZ)
@@ -12723,7 +12723,7 @@ exehdr.exe  c:\os2\dll\PROG.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PROG
 Header type:                    LX header with DOS stub (MZ)
@@ -12765,7 +12765,7 @@ exehdr.exe  c:\os2\dll\progfldr.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         PROGFLDR
 Header type:                    LX header with DOS stub (MZ)
@@ -12800,7 +12800,7 @@ exehdr.exe  c:\os2\dll\QUECALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         quecalls
 Header type:                    LX header with DOS stub (MZ)
@@ -12829,7 +12829,7 @@ exehdr.exe  c:\os2\dll\REGISTRY.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         registry
 Header type:                    LX header with DOS stub (MZ)
@@ -12891,7 +12891,7 @@ exehdr.exe  c:\os2\dll\REXX.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXX
 Header type:                    LX header with DOS stub (MZ)
@@ -12935,7 +12935,7 @@ exehdr.exe  c:\os2\dll\REXXAPI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXXAPI
 Header type:                    LX header with DOS stub (MZ)
@@ -13014,7 +13014,7 @@ exehdr.exe  c:\os2\dll\REXXCRT.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXXCRT
 Header type:                    LX header with DOS stub (MZ)
@@ -13160,7 +13160,7 @@ exehdr.exe  c:\os2\dll\REXXINIT.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXXINIT
 Header type:                    LX header with DOS stub (MZ)
@@ -13189,7 +13189,7 @@ exehdr.exe  c:\os2\dll\rexxsom.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         REXXSOM
 Header type:                    LX header with DOS stub (MZ)
@@ -13267,90 +13267,90 @@ Exports:
  0054  32   R   001  00001ea1  DLFBasicTypeNewClass       exported, shared data
 
 Done
-******************  c:\os2\dll\rexxutil.dll
-exehdr.exe  c:\os2\dll\rexxutil.dll
+******************  c:\os2\dll\REXXUTIL.DLL
+exehdr.exe  c:\os2\dll\REXXUTIL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         rexxutil
 Header type:                    LX header without DOS stub
-Description:                    @#Netlabs:2.11#@##1## 10 Sep 2023 21:58:07     ARCAOS-99C::::0::@@REXX Utilities - rexxutil replacement for ArcaOS
+Description:                    @#Netlabs:2.11#@##1## 21 Aug 2023 06:11:46     ARCAOS-99C::::0::@@REXX Utilities - rexxutil replacement for ArcaOS
 
 Module type: (1)                Library module (DLL)
                                 NO internal fixups in executable image
                                 Per-process initialization
                                 Per-process termination
 Number of memory pages:         0x00001a (26)
-Initial CS:EIP:                 object 2  offset 0x00b928
+Initial CS:EIP:                 object 2  offset 0x00b728
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          3
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
 0001 00010000 00000068 00000001 00000001 EXECUTABLE, READABLE, 16:16 ALIAS
-0002 00020000 00016d08 00000002 00000017 EXECUTABLE, READABLE, 32-bit
+0002 00020000 00016aa8 00000002 00000017 EXECUTABLE, READABLE, 32-bit
 0003 00040000 00001f60 00000019 00000002 READABLE, WRITEABLE, 32-bit
 
 Exports:
  ord  type res  obj   offset   name
- 0092  32   R   002  0000ab60  SYSPI                      exported
- 0093  32   R   002  0000a750  SYSSQRT                    exported
- 0094  32   R   002  0000a7b0  SYSEXP                     exported
- 0095  32   R   002  0000a820  SYSLOG                     exported
- 0096  32   R   002  0000a880  SYSLOG10                   exported
- 0097  32   R   002  0000a8e0  SYSSINH                    exported
- 0098  32   R   002  0000a940  SYSCOSH                    exported
- 0099  32   R   002  0000a9a0  SYSTANH                    exported
- 0100  32   R   002  0000aa00  SYSPOWER                   exported
- 0101  32   R   002  0000aae0  SYSSIN                     exported
- 0102  32   R   002  0000ab00  SYSCOS                     exported
- 0103  32   R   002  0000ab20  SYSTAN                     exported
- 0104  32   R   002  0000ab40  SYSCOTAN                   exported
- 0105  32   R   002  0000abd0  SYSARCSIN                  exported
- 0106  32   R   002  0000abf0  SYSARCCOS                  exported
- 0107  32   R   002  0000ac10  SYSARCTAN                  exported
- 0108  32   R   002  0000ab60  RXCALCPI                   exported
- 0109  32   R   002  0000a750  RXCALCSQRT                 exported
- 0110  32   R   002  0000a7b0  RXCALCEXP                  exported
- 0111  32   R   002  0000a820  RXCALCLOG                  exported
- 0112  32   R   002  0000a880  RXCALCLOG10                exported
- 0113  32   R   002  0000a8e0  RXCALCSINH                 exported
- 0114  32   R   002  0000a940  RXCALCCOSH                 exported
- 0115  32   R   002  0000a9a0  RXCALCTANH                 exported
- 0116  32   R   002  0000aa00  RXCALCPOWER                exported
- 0117  32   R   002  0000aae0  RXCALCSIN                  exported
- 0118  32   R   002  0000ab00  RXCALCCOS                  exported
- 0119  32   R   002  0000ab20  RXCALCTAN                  exported
- 0120  32   R   002  0000ab40  RXCALCCOTAN                exported
- 0121  32   R   002  0000abd0  RXCALCARCSIN               exported
- 0122  32   R   002  0000abf0  RXCALCARCCOS               exported
- 0123  32   R   002  0000ac10  RXCALCARCTAN               exported
- 0001  32   N   002  00009430  SYSCLS                     exported
- 0002  32   N   002  00009500  SYSCURPOS                  exported
- 0003  32   N   002  00009670  SYSCURSTATE                exported
+ 0092  32   R   002  0000a960  SYSPI                      exported
+ 0093  32   R   002  0000a550  SYSSQRT                    exported
+ 0094  32   R   002  0000a5b0  SYSEXP                     exported
+ 0095  32   R   002  0000a620  SYSLOG                     exported
+ 0096  32   R   002  0000a680  SYSLOG10                   exported
+ 0097  32   R   002  0000a6e0  SYSSINH                    exported
+ 0098  32   R   002  0000a740  SYSCOSH                    exported
+ 0099  32   R   002  0000a7a0  SYSTANH                    exported
+ 0100  32   R   002  0000a800  SYSPOWER                   exported
+ 0101  32   R   002  0000a8e0  SYSSIN                     exported
+ 0102  32   R   002  0000a900  SYSCOS                     exported
+ 0103  32   R   002  0000a920  SYSTAN                     exported
+ 0104  32   R   002  0000a940  SYSCOTAN                   exported
+ 0105  32   R   002  0000a9d0  SYSARCSIN                  exported
+ 0106  32   R   002  0000a9f0  SYSARCCOS                  exported
+ 0107  32   R   002  0000aa10  SYSARCTAN                  exported
+ 0108  32   R   002  0000a960  RXCALCPI                   exported
+ 0109  32   R   002  0000a550  RXCALCSQRT                 exported
+ 0110  32   R   002  0000a5b0  RXCALCEXP                  exported
+ 0111  32   R   002  0000a620  RXCALCLOG                  exported
+ 0112  32   R   002  0000a680  RXCALCLOG10                exported
+ 0113  32   R   002  0000a6e0  RXCALCSINH                 exported
+ 0114  32   R   002  0000a740  RXCALCCOSH                 exported
+ 0115  32   R   002  0000a7a0  RXCALCTANH                 exported
+ 0116  32   R   002  0000a800  RXCALCPOWER                exported
+ 0117  32   R   002  0000a8e0  RXCALCSIN                  exported
+ 0118  32   R   002  0000a900  RXCALCCOS                  exported
+ 0119  32   R   002  0000a920  RXCALCTAN                  exported
+ 0120  32   R   002  0000a940  RXCALCCOTAN                exported
+ 0121  32   R   002  0000a9d0  RXCALCARCSIN               exported
+ 0122  32   R   002  0000a9f0  RXCALCARCCOS               exported
+ 0123  32   R   002  0000aa10  RXCALCARCTAN               exported
+ 0001  32   N   002  00009230  SYSCLS                     exported
+ 0002  32   N   002  00009300  SYSCURPOS                  exported
+ 0003  32   N   002  00009470  SYSCURSTATE                exported
  0004  32   N   002  000036c0  SYSDRIVEINFO               exported
  0005  32   N   002  00003840  SYSDRIVEMAP                exported
  0006  32   N   002  00000060  SYSDROPFUNCS               exported
  0007  32   N   002  00000b00  SYSFILEDELETE              exported
  0008  32   N   002  00000b50  SYSFILESEARCH              exported
  0009  32   N   002  00001660  SYSFILETREE                exported
- 0010  32   N   002  00008a70  SYSGETKEY                  exported
- 0011  32   N   002  000097f0  SYSGETMESSAGE              exported
- 0012  32   N   002  00008b30  SYSINI                     exported
+ 0010  32   N   002  00008870  SYSGETKEY                  exported
+ 0011  32   N   002  000095f0  SYSGETMESSAGE              exported
+ 0012  32   N   002  00008930  SYSINI                     exported
  0013  32   N   002  00000010  SYSLOADFUNCS               exported
  0014  32   N   002  00002a70  SYSMKDIR                   exported
  0015  32   N   002  00003290  SYSOS2VER                  exported
  0016  32   N   002  00002ac0  SYSRMDIR                   exported
  0017  32   N   002  00000740  SYSSEARCHPATH              exported
- 0018  32   N   002  00009760  SYSSLEEP                   exported
+ 0018  32   N   002  00009560  SYSSLEEP                   exported
  0019  32   N   002  00002b10  SYSTEMPFILENAME            exported
  0020  32   N   002  00002f20  SYSTEXTSCREENREAD          exported
  0021  32   N   002  00002ea0  SYSTEXTSCREENSIZE          exported
  0022  32   N   002  00003fa0  SYSGETEA                   exported
  0023  32   N   002  00004290  SYSPUTEA                   exported
- 0024  32   N   002  0000b420  SYSWAITNAMEDPIPE           exported
+ 0024  32   N   002  0000b220  SYSWAITNAMEDPIPE           exported
  0025  32   N   002  00004720  SYSSETICON                 exported
  0026  32   N   002  00004870  SYSREGISTEROBJECTCLASS     exported
  0027  32   N   002  00004a70  SYSDEREGISTEROBJECTCLASS   exported
@@ -13369,17 +13369,17 @@ Exports:
  0040  32   N   002  00000990  SYSFILESYSTEMTYPE          exported
  0041  32   N   002  00002bf0  SYSADDFILEHANDLE           exported
  0042  32   N   002  00002c70  SYSSETFILEHANDLE           exported
- 0043  32   N   002  0000a160  SYSCREATEMUTEXSEM          exported
- 0044  32   N   002  0000a260  SYSOPENMUTEXSEM            exported
- 0045  32   N   002  0000a330  SYSCLOSEMUTEXSEM           exported
- 0046  32   N   002  0000a390  SYSREQUESTMUTEXSEM         exported
- 0047  32   N   002  0000a2d0  SYSRELEASEMUTEXSEM         exported
- 0048  32   N   002  0000a420  SYSCREATEEVENTSEM          exported
- 0049  32   N   002  0000a520  SYSOPENEVENTSEM            exported
- 0050  32   N   002  0000a590  SYSCLOSEEVENTSEM           exported
- 0051  32   N   002  0000a5f0  SYSRESETEVENTSEM           exported
- 0052  32   N   002  0000a660  SYSPOSTEVENTSEM            exported
- 0053  32   N   002  0000a6c0  SYSWAITEVENTSEM            exported
+ 0043  32   N   002  00009f60  SYSCREATEMUTEXSEM          exported
+ 0044  32   N   002  0000a060  SYSOPENMUTEXSEM            exported
+ 0045  32   N   002  0000a130  SYSCLOSEMUTEXSEM           exported
+ 0046  32   N   002  0000a190  SYSREQUESTMUTEXSEM         exported
+ 0047  32   N   002  0000a0d0  SYSRELEASEMUTEXSEM         exported
+ 0048  32   N   002  0000a220  SYSCREATEEVENTSEM          exported
+ 0049  32   N   002  0000a320  SYSOPENEVENTSEM            exported
+ 0050  32   N   002  0000a390  SYSCLOSEEVENTSEM           exported
+ 0051  32   N   002  0000a3f0  SYSRESETEVENTSEM           exported
+ 0052  32   N   002  0000a460  SYSPOSTEVENTSEM            exported
+ 0053  32   N   002  0000a4c0  SYSWAITEVENTSEM            exported
  0054  32   N   002  00005cc0  SYSSETPRIORITY             exported
  0055  32   N   002  00005bf0  SYSPROCESSTYPE             exported
  0056  32   N   002  000063c0  SYSGETCOLLATE              exported
@@ -13394,22 +13394,22 @@ Exports:
  0065  32   N   002  000069f0  SYSCLEARREXXMACROSPACE     exported
  0066  32   N   002  00006a80  SYSLOADREXXMACROSPACE      exported
  0067  32   N   002  00006a30  SYSSAVEREXXMACROSPACE      exported
- 0068  32   N   002  0000a0d0  SYSSHUTDOWNSYSTEM          exported
- 0069  32   N   002  00009980  SYSSWITCHSESION            exported
+ 0068  32   N   002  00009ed0  SYSSHUTDOWNSYSTEM          exported
+ 0069  32   N   002  00009780  SYSSWITCHSESION            exported
  0070  32   N   002  000060f0  SYSLOADLIBRARY             exported
  0071  32   N   002  000060f0  SYSDROPLIBRARY             exported
- 0072  32   N   002  00009f70  SYSELAPSEDTIME             exported
- 0073  32   N   002  00009a40  SYSWAITFORSHELL            exported
- 0074  32   N   002  00009b70  SYSQUERYSWITCHLIST         exported
+ 0072  32   N   002  00009d70  SYSELAPSEDTIME             exported
+ 0073  32   N   002  00009840  SYSWAITFORSHELL            exported
+ 0074  32   N   002  00009970  SYSQUERYSWITCHLIST         exported
  0075  32   N   002  00005d40  SYSQUERYEXTLIBPATH         exported
  0076  32   N   002  00005dd0  SYSSETEXTLIBPATH           exported
  0077  32   N   002  00005ea0  SYSDUMPVARIABLES           exported
  0078  32   N   002  000012d0  SYSSETFILEDATETIME         exported
  0079  32   N   002  00001130  SYSGETFILEDATETIME         exported
- 0080  32   N   002  00007c30  SYSSTEMSORT                exported
- 0081  32   N   002  00006cd0  SYSSTEMDELETE              exported
- 0082  32   N   002  000070e0  SYSSTEMINSERT              exported
- 0083  32   N   002  000074c0  SYSSTEMCOPY                exported
+ 0080  32   N   002  00007a30  SYSSTEMSORT                exported
+ 0081  32   N   002  00006ad0  SYSSTEMDELETE              exported
+ 0082  32   N   002  00006ee0  SYSSTEMINSERT              exported
+ 0083  32   N   002  000072c0  SYSSTEMCOPY                exported
  0084  32   N   002  00003590  SYSVERSION                 exported
  0085  32   N   002  00003600  SYSUTILVERSION             exported
  0086  32   N   002  000056c0  SYSREPLACEOBJECT           exported
@@ -13425,7 +13425,7 @@ exehdr.exe  c:\os2\dll\RMINFO.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         rminfo
 Header type:                    LX header with DOS stub (MZ)
@@ -13490,7 +13490,7 @@ exehdr.exe  c:\os2\dll\RSPIMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         rspimri
 Header type:                    LX header with DOS stub (MZ)
@@ -13512,7 +13512,7 @@ exehdr.exe  c:\os2\dll\rxvidcfg.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         RXVIDCFG
 Header type:                    LX header with DOS stub (MZ)
@@ -13543,7 +13543,7 @@ exehdr.exe  c:\os2\dll\s3pmi.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         S3PMI
 Header type:                    LX header with DOS stub (MZ)
@@ -13581,7 +13581,7 @@ exehdr.exe  c:\os2\dll\sbfilter.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SBFILTER
 Header type:                    LX header with DOS stub (MZ)
@@ -13610,7 +13610,7 @@ exehdr.exe  c:\os2\dll\SCENTER.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SCENTER
 Header type:                    LX header with DOS stub (MZ)
@@ -13686,7 +13686,7 @@ exehdr.exe  c:\os2\dll\SEAMLESS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         seamless
 Header type:                    LX header with DOS stub (MZ)
@@ -13731,7 +13731,7 @@ exehdr.exe  c:\os2\dll\SESMGR.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         sesmgr
 Header type:                    LX header with DOS stub (MZ)
@@ -13787,7 +13787,7 @@ exehdr.exe  c:\os2\dll\SHIELD.DLl
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SHIELD
 Header type:                    LX header with DOS stub (MZ)
@@ -13841,7 +13841,7 @@ exehdr.exe  c:\os2\dll\SHPIINST.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         shpiinst
 Header type:                    LX header with DOS stub (MZ)
@@ -13898,7 +13898,7 @@ exehdr.exe  c:\os2\dll\SOFTDRAW.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         softdraw
 Header type:                    LX header with DOS stub (MZ)
@@ -13932,7 +13932,7 @@ exehdr.exe  c:\os2\dll\SOM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SOM
 Header type:                    LX header with DOS stub (MZ)
@@ -14059,7 +14059,7 @@ exehdr.exe  c:\os2\dll\SOMD.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SOMD
 Header type:                    LX header with DOS stub (MZ)
@@ -14225,7 +14225,7 @@ exehdr.exe  c:\os2\dll\SOMEM.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SOMEM
 Header type:                    LX header with DOS stub (MZ)
@@ -14279,7 +14279,7 @@ exehdr.exe  c:\os2\dll\SOMIR.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SOMIR
 Header type:                    LX header with DOS stub (MZ)
@@ -14362,7 +14362,7 @@ exehdr.exe  c:\os2\dll\SOMS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SOMS
 Header type:                    LX header with DOS stub (MZ)
@@ -14393,7 +14393,7 @@ exehdr.exe  c:\os2\dll\SOMSEC.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SOMSEC
 Header type:                    LX header with DOS stub (MZ)
@@ -14449,7 +14449,7 @@ exehdr.exe  c:\os2\dll\SOMTC.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SOMTC
 Header type:                    LX header with DOS stub (MZ)
@@ -14527,7 +14527,7 @@ exehdr.exe  c:\os2\dll\SOMU.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SOMU
 Header type:                    LX header with DOS stub (MZ)
@@ -14632,7 +14632,7 @@ exehdr.exe  c:\os2\dll\SOMUC.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SOMUC
 Header type:                    LX header with DOS stub (MZ)
@@ -14735,7 +14735,7 @@ exehdr.exe  c:\os2\dll\SPL1B.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         spl1b
 Header type:                    LX header with DOS stub (MZ)
@@ -14820,7 +14820,7 @@ exehdr.exe  c:\os2\dll\SPOOLCP.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         spoolcp
 Header type:                    LX header with DOS stub (MZ)
@@ -14852,7 +14852,7 @@ exehdr.exe  c:\os2\dll\STXTDMPC.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         STXTDMPC
 Header type:                    NE header with DOS stub (MZ)
@@ -14865,7 +14865,7 @@ exehdr.exe  c:\os2\dll\SVGA.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         svga
 Header type:                    LX header with DOS stub (MZ)
@@ -14898,7 +14898,7 @@ exehdr.exe  c:\os2\dll\SVGAIMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         svgaimri
 Header type:                    LX header with DOS stub (MZ)
@@ -14920,7 +14920,7 @@ exehdr.exe  c:\os2\dll\SVGAINST.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         svgainst
 Header type:                    LX header with DOS stub (MZ)
@@ -14953,7 +14953,7 @@ exehdr.exe  c:\os2\dll\SVGAMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         svgamri
 Header type:                    LX header with DOS stub (MZ)
@@ -14975,7 +14975,7 @@ exehdr.exe  c:\os2\dll\SYSFONT.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         SYSFONT
 Header type:                    NE header with DOS stub (MZ)
@@ -14988,7 +14988,7 @@ exehdr.exe  c:\os2\dll\THAILIB.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         thailib
 Header type:                    LX header with DOS stub (MZ)
@@ -15030,7 +15030,7 @@ exehdr.exe  c:\os2\dll\trcformt.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         trcformt
 Header type:                    LX header with DOS stub (MZ)
@@ -15057,7 +15057,7 @@ exehdr.exe  c:\os2\dll\TRUETYPE.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         truetype
 Header type:                    LX header with DOS stub (MZ)
@@ -15098,7 +15098,7 @@ exehdr.exe  c:\os2\dll\UCDFS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         UCDFS
 Header type:                    NE header with DOS stub (MZ)
@@ -15111,7 +15111,7 @@ exehdr.exe  c:\os2\dll\UCONV.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         uconv
 Header type:                    LX header with DOS stub (MZ)
@@ -15152,7 +15152,7 @@ exehdr.exe  c:\os2\dll\UCV32.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         UCV32
 Header type:                    LX header without DOS stub
@@ -15194,7 +15194,7 @@ exehdr.exe  c:\os2\dll\ufat32.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         ufat32
 Header type:                    LX header with DOS stub (MZ)
@@ -15237,7 +15237,7 @@ exehdr.exe  c:\os2\dll\UHPFS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         UHPFS
 Header type:                    NE header with DOS stub (MZ)
@@ -15250,7 +15250,7 @@ exehdr.exe  c:\os2\dll\UJFS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         UJFS
 Header type:                    LX header with DOS stub (MZ)
@@ -15287,7 +15287,7 @@ exehdr.exe  c:\os2\dll\UNIKBD.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         UNIKBD
 Header type:                    LX header with DOS stub (MZ)
@@ -15325,7 +15325,7 @@ exehdr.exe  c:\os2\dll\USBCALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         USBCALLS
 Header type:                    LX header with DOS stub (MZ)
@@ -15418,7 +15418,7 @@ exehdr.exe  c:\os2\dll\UUDF.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         UUDF
 Header type:                    LX header with DOS stub (MZ)
@@ -15453,7 +15453,7 @@ exehdr.exe  c:\os2\dll\VBE2GRAD.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         VBE2GRAD
 Header type:                    LX header with DOS stub (MZ)
@@ -15483,7 +15483,7 @@ exehdr.exe  c:\os2\dll\vcfgmri.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         VCFGMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -15506,7 +15506,7 @@ exehdr.exe  c:\os2\dll\vgagradd.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         vgagradd
 Header type:                    LX header with DOS stub (MZ)
@@ -15535,7 +15535,7 @@ exehdr.exe  c:\os2\dll\videocfg.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         VIDEOCFG
 Header type:                    LX header with DOS stub (MZ)
@@ -15578,7 +15578,7 @@ exehdr.exe  c:\os2\dll\videopmi.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         videopmi
 Header type:                    LX header with DOS stub (MZ)
@@ -15615,7 +15615,7 @@ exehdr.exe  c:\os2\dll\VIOCALLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         viocalls
 Header type:                    LX header with DOS stub (MZ)
@@ -15699,7 +15699,7 @@ exehdr.exe  c:\os2\dll\vman.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         VMAN
 Header type:                    LX header with DOS stub (MZ)
@@ -15745,7 +15745,7 @@ exehdr.exe  c:\os2\dll\WCFGMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WCFGMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -15767,7 +15767,7 @@ exehdr.exe  c:\os2\dll\WINCFG.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WINCFG
 Header type:                    LX header with DOS stub (MZ)
@@ -15798,7 +15798,7 @@ exehdr.exe  c:\os2\dll\WINPRF.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         winprf
 Header type:                    LX header with DOS stub (MZ)
@@ -15830,7 +15830,7 @@ exehdr.exe  c:\os2\dll\WPCOMET.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         wpcomet
 Header type:                    LX header with DOS stub (MZ)
@@ -15861,7 +15861,7 @@ exehdr.exe  c:\os2\dll\WPCONFIG.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPCONFIG
 Header type:                    LX header with DOS stub (MZ)
@@ -15980,7 +15980,7 @@ exehdr.exe  c:\os2\dll\WPCONMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPCONMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -16003,7 +16003,7 @@ exehdr.exe  c:\os2\dll\WPDSERV.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPDSERV
 Header type:                    LX header with DOS stub (MZ)
@@ -16035,7 +16035,7 @@ exehdr.exe  c:\os2\dll\WPDSRVP.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPDSRVP
 Header type:                    LX header with DOS stub (MZ)
@@ -16069,7 +16069,7 @@ exehdr.exe  c:\os2\dll\WPINET.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPINET
 Header type:                    LX header with DOS stub (MZ)
@@ -16097,7 +16097,7 @@ exehdr.exe  c:\os2\dll\WPINSTAL.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPINSTAL
 Header type:                    LX header with DOS stub (MZ)
@@ -16149,7 +16149,7 @@ exehdr.exe  c:\os2\dll\WPINTMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPINTMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -16173,7 +16173,7 @@ exehdr.exe  c:\os2\dll\WPNLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPNLS
 Header type:                    LX header with DOS stub (MZ)
@@ -16216,7 +16216,7 @@ exehdr.exe  c:\os2\dll\WPPANSYS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         wppansys
 Header type:                    LX header with DOS stub (MZ)
@@ -16249,7 +16249,7 @@ exehdr.exe  c:\os2\dll\WPPRINT.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPPRINT
 Header type:                    LX header with DOS stub (MZ)
@@ -16342,7 +16342,7 @@ exehdr.exe  c:\os2\dll\WPPRTMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPPRTMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -16368,7 +16368,7 @@ exehdr.exe  c:\os2\dll\WPSTKMOU.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPSTKMOU
 Header type:                    LX header with DOS stub (MZ)
@@ -16405,7 +16405,7 @@ exehdr.exe  c:\os2\dll\WPSTKMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPSTKMRI
 Header type:                    LX header with DOS stub (MZ)
@@ -16428,7 +16428,7 @@ exehdr.exe  c:\os2\dll\wpvidsys.dll
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         WPVIDSYS
 Header type:                    LX header with DOS stub (MZ)
@@ -16459,7 +16459,7 @@ exehdr.exe  c:\os2\dll\BACKUP\LXFOCDL2\PMCTLS.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         pmctls
 Header type:                    LX header with DOS stub (MZ)
@@ -16515,7 +16515,7 @@ exehdr.exe  c:\os2\dll\VGA\DSPIMRI.DLL
 
 Operating System/2 Executable File Header Utility (EXEHDR) Clone
 Version 1.00  Michael Greene <mikeos2@gmail.com>
-Compiled with Open Watcom 2.0  Nov  8 2023
+Compiled with Open Watcom 2.0  Nov  9 2023
 
 Module:                         dspimri
 Header type:                    LX header with DOS stub (MZ)
