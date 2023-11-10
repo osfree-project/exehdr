@@ -17,26 +17,32 @@ typedef unsigned short DWORD;
 #include "lxmisc.h"
 
 void processlx(EXEHDRINFO *exehdrinfo);
-int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo);
 
 extern void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
-extern void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo);
+extern void dumprawlx(EXEHDRINFO *exehdrinfo);
 extern int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
 
-/*
- * Notes: Sone LX offsets are referenced to start of LX. The exehdrinfo->exthdroffset
- * is processed in exehdr and either equals the MZ size + LX start or LX start with no
- * MZ (0).
- */
 
 /*************************************************************************
  * Function:  processlx( )
  *
- */
+ *
+ * Return:    returns error code or 0 for all good
+ *************************************************************************/
+
 void processlx(EXEHDRINFO *exehdrinfo)
 {
-    // structure to hold all the LX info
-    LXHDRINFO lxhdrinfo = {0};
+    // display dumped raw header
+    if (exehdrinfo->dumpraw)
+    {
+        dumprawlx(exehdrinfo);
+        return;
+    }
+
+    // *******************************************************************
+    // NOTE - once everything is loaded in LXHDRINFO, this needs to move
+    // to get getlxinfo
 
     // buffer to read in header memory block
     struct e32_exe *lxinfo = {0};
@@ -48,18 +54,18 @@ void processlx(EXEHDRINFO *exehdrinfo)
         exit(1);
     }
     lxinfo = (struct e32_exe *)lxheader;
+    // *******************************************************************
 
-    // read and process LX header info
-    getlxinfo(&lxhdrinfo, exehdrinfo, lxinfo);
+    // structure to hold all the LX info
+    LXHDRINFO lxhdrinfo = {0};
+    
+    // ** decouple from EXEHDRINFO stucture from getlxinfo **
+    lxhdrinfo.exthdroffset = exehdrinfo->exthdroffset; // set location of LX header from start of file
+    strcpy(lxhdrinfo.infile, exehdrinfo->infile);      // set inputfile
+    getlxinfo(&lxhdrinfo, lxinfo);                     // read and process LX header info
+    displaylx(&lxhdrinfo, exehdrinfo, lxinfo);         // display processed info or just raw header
 
-    // display processed info or just raw header
-    if (!exehdrinfo->dumpraw)
-        displaylx(&lxhdrinfo, exehdrinfo, lxinfo);
-    else
-        dumprawlx(exehdrinfo, lxinfo);
-
-    // need to do mem cleanup
-    free(lxheader);
+    free(lxheader); // need to do mem cleanup
 
     // return (0);
 }
@@ -67,55 +73,28 @@ void processlx(EXEHDRINFO *exehdrinfo)
 /*************************************************************************
  * Function:  getlxinfo( )
  *
- * Do a quick check of the input file to make sure it can be processed
- *
- * 1. Read in the file header
- * 2. Seek to correct header position
- * 3. Read LX header into buffer
+ * The is the main LX processing function.
+ * 
+ * So my intent here is to have a LXHDRINFO stucture passed with input
+ * file name and LX header offset then return with LXHDRINFO loaded
+ * with everything needed for display or whatever else needs to be done.
  *
  * Return:    returns error code or 0 for all good
  *************************************************************************/
 
-int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
+int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 {
     // open input file
-    FILE *fp = fopen(exehdrinfo->infile, "rb");
+    FILE *fp = fopen(lxhdrinfo->infile, "rb");
     if (fp == NULL)
         return (1);
 
     // seek to LX header offset at start or extended
-    if (exehdrinfo->LXOnly)
-        // seek for LX only
-        fseek(fp, 0L, SEEK_SET);
-    else
-        // seek for LX with MZ stub
-        fseek(fp, exehdrinfo->exthdroffset, SEEK_SET);
+    fseek(fp, lxhdrinfo->exthdroffset, SEEK_SET);
 
     // read in LX header
     fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
-/*
-    // this will go soon
-    exehdrinfo->noextfix =
-        (lxinfo->e32_mflags & E32NOEXTFIX) ? 1 : 0;
-    exehdrinfo->nointfix =
-        (lxinfo->e32_mflags & E32NOINTFIX) ? 1 : 0;
-    exehdrinfo->sysdll =
-        (lxinfo->e32_mflags & E32SYSDLL) ? 1 : 0;
-    exehdrinfo->procinit =
-        (lxinfo->e32_mflags & E32LIBINIT) ? 1 : 0;
-    exehdrinfo->procterm =
-        (lxinfo->e32_mflags & E32LIBTERM) ? 1 : 0;
-    exehdrinfo->noload =
-        (lxinfo->e32_mflags & E32NOLOAD) ? 1 : 0;
-    exehdrinfo->mpunsafe =
-        (lxinfo->e32_mflags & E32MPUNSAFE) ? 1 : 0;
 
-    unsigned long modtype = lxinfo->e32_mflags & E32MODMASK;
-    exehdrinfo->moduletype = (uint8_t)(modtype >> 15);
-
-    unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
-    exehdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
-*/
     lxhdrinfo->noextfix =
         (lxinfo->e32_mflags & E32NOEXTFIX) ? 1 : 0;
     lxhdrinfo->nointfix =
@@ -149,7 +128,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // The import module name table defines the module name strings
     // imported through dynamic link references. These strings are referenced
     // through the imported relocation fixups.
-    lxhdrinfo->importpos = lxinfo->e32_impmod + exehdrinfo->exthdroffset;
+    lxhdrinfo->importpos = lxinfo->e32_impmod + lxhdrinfo->exthdroffset;
     lxhdrinfo->importcount = lxinfo->e32_impmodcnt;
     lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
 
@@ -182,7 +161,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table
     // are numbered starting from one.
-    lxhdrinfo->objtabpos = lxinfo->e32_objtab + exehdrinfo->exthdroffset;
+    lxhdrinfo->objtabpos = lxinfo->e32_objtab + lxhdrinfo->exthdroffset;
     lxhdrinfo->objtabcount = lxinfo->e32_objcnt;
     lxhdrinfo->objtabsize = lxhdrinfo->objtabcount * sizeof(struct o32_obj);
     lxhdrinfo->objrec = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
@@ -234,7 +213,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
     struct ENTRYLIST *entrylist = NULL;
 
     // Entry Table actual offset
-    lxhdrinfo->entrytabpos = lxinfo->e32_enttab + exehdrinfo->exthdroffset;
+    lxhdrinfo->entrytabpos = lxinfo->e32_enttab + lxhdrinfo->exthdroffset;
 
     // seek to start of objects
     fseek(fp, lxhdrinfo->entrytabpos, SEEK_SET);
@@ -428,7 +407,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
         if (lxinfo->e32_restab != 0) // should always be true for first record, see above
         {
             // set position for res table read
-            uint32_t residentpos = lxinfo->e32_restab + exehdrinfo->exthdroffset;
+            uint32_t residentpos = lxinfo->e32_restab + lxhdrinfo->exthdroffset;
 
             // get the description from the res table
             fseek(fp, residentpos, SEEK_SET);                       // set postion

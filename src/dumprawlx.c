@@ -16,9 +16,20 @@ typedef unsigned short DWORD;
 #include "exeerr.h"
 #include "lxmisc.h"
 
-void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
+void dumprawlx(EXEHDRINFO *exehdrinfo)
 {
     /* Read in the LX header */
+
+    // buffer to read in header memory block
+    struct e32_exe *lxinfo = {0};
+
+    char *lxheader = (char *)calloc(sizeof(struct e32_exe), sizeof(char));
+/*    if (lxheader == NULL)
+    {
+        exehdrmsg(MEMALLOCERR, 1, 1, __LINE__);
+        exit(1);
+    } */
+    lxinfo = (struct e32_exe *)lxheader;
 
     // open input file
     FILE *fp = fopen(exehdrinfo->infile, "rb");
@@ -26,12 +37,7 @@ void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     //     return (1);
 
     // seek to LX header offset at start or extended
-    if (exehdrinfo->LXOnly)
-        // seek for LX only
-        fseek(fp, 0L, SEEK_SET);
-    else
-        // seek for LX with MZ stub
-        fseek(fp, exehdrinfo->exthdroffset, SEEK_SET);
+    fseek(fp, exehdrinfo->exthdroffset, SEEK_SET);
 
     // read in LX header
     fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
@@ -98,4 +104,7 @@ void dumprawlx(EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
     printf("EXE instance pages in demand (e32_instdemand)    %#010lx\n", lxinfo->e32_instdemand);
     printf("Size of heap - for 16-bit apps (e32_heapsize)    %#010lx (16-bit use only)\n", lxinfo->e32_heapsize);
     printf("Size of stack (e32_stacksize)                    %#010lx\n", lxinfo->e32_stacksize);
+
+    // need to do mem cleanup
+    free(lxheader);
 }

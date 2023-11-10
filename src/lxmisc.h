@@ -128,7 +128,22 @@ struct RESTABLE
 // Header of message file
 typedef struct _LXHDRINFO
 {
-    
+    char infile[CCHMAXPATH];
+    uint32_t exthdroffset; // location of LX header from file start
+
+    uint8_t magic[2]; // Magic number E32_MAGIC
+    uint8_t border;   // The byte ordering for the .EXE
+    uint8_t worder;   // The word ordering for the .EXE
+    uint32_t level;   // The EXE format level for now = 0
+    uint16_t e32_cpu; // The CPU type
+    uint16_t e32_os;  // The OS type
+    uint32_t ver;     // Module version
+    uint32_t mflags;  // Module flags
+    uint32_t mpages;  // Module # pages
+
+    uint32_t pagesize;
+    uint32_t pageshift;
+
     // MFlags
     uint8_t moduletype; // MFlags-Module
     uint8_t pmcompat;   // MFlags : PMtype
@@ -140,19 +155,14 @@ typedef struct _LXHDRINFO
     uint8_t noload;     // MFlags : Module not Loadable
     uint8_t mpunsafe;   // MFlags : Not safe multi processor
 
-
-
     uint32_t modulever;
-
-    uint32_t pagesize;
-    uint32_t pageshift;
 
     uint32_t autodata;
 
     uint32_t fixupsize;
     uint32_t fpagetab;
     uint32_t frectab;
-    
+
     uint32_t stacksize;
     uint32_t heapsize;
 
