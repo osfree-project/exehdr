@@ -19,6 +19,12 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
 void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
+/***********************************************************
+ * 
+ * Non verbose display
+ * 
+ ***********************************************************/
+
     printf("Module:                         %s\n", lxhdrinfo->desc1);
 
     printf("Header type:                    ");
@@ -31,9 +37,9 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     printf("Description:                    %s\n", lxhdrinfo->desc2);
 
     // printf("Header type:                    ");
-    printf("\nModule type: (%d)                ", exehdrinfo->moduletype);
+    printf("\nModule type: (%d)                ", lxhdrinfo->moduletype);
 
-    switch (exehdrinfo->moduletype)
+    switch (lxhdrinfo->moduletype)
     {
     // not sure about this one
     case LXPROT1:
@@ -69,19 +75,19 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Module type: something went wrong\n");
     }
 
-    if (exehdrinfo->noextfix)
+    if (lxhdrinfo->noextfix)
         printf("                                NO external fixups in executable image\n");
-    if (exehdrinfo->nointfix)
+    if (lxhdrinfo->nointfix)
         printf("                                NO internal fixups in executable image\n");
-    if (exehdrinfo->sysdll)
+    if (lxhdrinfo->sysdll)
         printf("                                System DLL, Internal Fixups discarded\n");
-    if (exehdrinfo->procinit)
+    if (lxhdrinfo->procinit)
         printf("                                Per-process initialization\n");
-    if (exehdrinfo->procterm)
+    if (lxhdrinfo->procterm)
         printf("                                Per-process termination\n");
-    if (exehdrinfo->noload)
+    if (lxhdrinfo->noload)
         printf("                                Module is not loadable\n");
-    if (exehdrinfo->mpunsafe)
+    if (lxhdrinfo->mpunsafe)
         printf("                                MP-unsafe\n");
 
     printf("Number of memory pages:         %#08lx (%lu)\n",
@@ -90,13 +96,15 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
            lxinfo->e32_startobj, lxinfo->e32_eip);
     printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
            lxinfo->e32_stackobj, lxinfo->e32_esp);
-    printf("Automatic data object:          %lu\n",
-           lxhdrinfo->autodata);
+    printf("Automatic data object:          %x (%lu)\n",
+           lxhdrinfo->autodata, lxhdrinfo->autodata);
+    if (lxinfo->e32_heapsize)
+        printf("Extra heap allocation:          %#08lx (%lu) bytes\n",
+               lxinfo->e32_heapsize, lxinfo->e32_heapsize);
     if (lxinfo->e32_stacksize)
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
                lxinfo->e32_stacksize, lxinfo->e32_stacksize);
 
-    // problem seems to be here
 
     if (!exehdrinfo->verbose & lxhdrinfo->objtabcount != 0)
     {
@@ -363,10 +371,10 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         // display PMTYPE - exe only? I am going to filter on
         // not being a dll to verify a PDD/VDD/DLD if I find one
-        if (exehdrinfo->moduletype != LXDLL)
+        if (lxhdrinfo->moduletype != LXDLL)
         {
             printf("PM Type:                        ");
-            switch (exehdrinfo->pmcompat)
+            switch (lxhdrinfo->pmcompat)
             {
             case PMNONE:
                 printf("Incompatible with PM windowing\n");

@@ -93,7 +93,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     // read in LX header
     fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
-
+/*
+    // this will go soon
     exehdrinfo->noextfix =
         (lxinfo->e32_mflags & E32NOEXTFIX) ? 1 : 0;
     exehdrinfo->nointfix =
@@ -114,6 +115,27 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxin
 
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     exehdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
+*/
+    lxhdrinfo->noextfix =
+        (lxinfo->e32_mflags & E32NOEXTFIX) ? 1 : 0;
+    lxhdrinfo->nointfix =
+        (lxinfo->e32_mflags & E32NOINTFIX) ? 1 : 0;
+    lxhdrinfo->sysdll =
+        (lxinfo->e32_mflags & E32SYSDLL) ? 1 : 0;
+    lxhdrinfo->procinit =
+        (lxinfo->e32_mflags & E32LIBINIT) ? 1 : 0;
+    lxhdrinfo->procterm =
+        (lxinfo->e32_mflags & E32LIBTERM) ? 1 : 0;
+    lxhdrinfo->noload =
+        (lxinfo->e32_mflags & E32NOLOAD) ? 1 : 0;
+    lxhdrinfo->mpunsafe =
+        (lxinfo->e32_mflags & E32MPUNSAFE) ? 1 : 0;
+
+    unsigned long modtype = lxinfo->e32_mflags & E32MODMASK;
+    lxhdrinfo->moduletype = (uint8_t)(modtype >> 15);
+
+    unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
+    lxhdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
 
     lxhdrinfo->modulever = lxinfo->e32_ver;
     lxhdrinfo->pagesize = lxinfo->e32_pagesize;

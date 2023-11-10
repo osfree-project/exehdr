@@ -137,9 +137,9 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0001  FW   R   000  00000350  ANSIINJECT                 exported
- 0002  FW   R   000  00000351  ANSIKEYDEF                 exported
- 0003  FW   R   000  00000352  ANSIINTERP                 exported
+ 0001  FW   R   000  00000000  ANSIINJECT                 forwarded to DOSCALLS.848
+ 0002  FW   R   000  00000000  ANSIKEYDEF                 forwarded to DOSCALLS.849
+ 0003  FW   R   000  00000000  ANSIINTERP                 forwarded to DOSCALLS.850
 
 Done
 ******************  c:\os2\dll\ASIACOL.DLL
@@ -497,7 +497,7 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0001  FW   R   000  00000353  BKSMAIN                    exported
+ 0001  FW   R   000  00000000  BKSMAIN                    forwarded to DOSCALLS.851
 
 Done
 ******************  c:\os2\dll\BMSCALLS.DLL
@@ -519,7 +519,7 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0001  FW   R   000  00000354  BMSMAIN                    exported
+ 0001  FW   R   000  00000000  BMSMAIN                    forwarded to DOSCALLS.852
 
 Done
 ******************  c:\os2\dll\bvhefi.dll
@@ -749,9 +749,9 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0004  FW   R   000  0000034e  BVSREDRAWSIZE              exported
- 0001  FW   R   000  0000034f  BVSGETPTRDRAWNAME          exported
- 0003  FW   R   000  0000034d  BVSMAIN                    exported
+ 0004  FW   R   000  00000000  BVSREDRAWSIZE              forwarded to DOSCALLS.846
+ 0001  FW   R   000  00000000  BVSGETPTRDRAWNAME          forwarded to DOSCALLS.847
+ 0003  FW   R   000  00000000  BVSMAIN                    forwarded to DOSCALLS.845
 
 Done
 ******************  c:\os2\dll\CDTBL.DLL
@@ -770,6 +770,7 @@ Number of memory pages:         0x00000b (11)
 Initial CS:EIP:                 object 1  offset 0x001f58
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          2
+Extra heap allocation:          0x007d00 (32000) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -976,6 +977,7 @@ Number of memory pages:         0x000013 (19)
 Initial CS:EIP:                 object 4  offset 00000000
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          1
+Extra heap allocation:          0x002710 (10000) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -1343,6 +1345,7 @@ Number of memory pages:         0x000004 (4)
 Initial CS:EIP:                 object 1  offset 0x000344
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          2
+Extra heap allocation:          0x00e460 (58464) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -2415,29 +2418,29 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0008  FW   R   000  000002f0  KBDREGISTER                exported
- 0009  FW   R   000  000002f1  KBDSTRINGIN                exported
- 0012  FW   R   000  000002f4  KBDGETFOCUS                exported
- 0016  FW   R   000  000002f8  KBDSHELLINIT               exported
- 0018  FW   R   000  000002fa  KBDFREEFOCUS               exported
- 0001  FW   R   000  000002e9  KBDSETCUSTXT               exported
- 0010  FW   R   000  000002f2  KBDGETSTATUS               exported
- 0011  FW   R   000  000002f3  KBDSETSTATUS               exported
- 0015  FW   R   000  000002f7  KBDSWITCHFGND              exported
- 0020  FW   R   000  000002fc  KBDDEREGISTER              exported
- 0013  FW   R   000  000002f5  KBDFLUSHBUFFER             exported
- 0006  FW   R   000  000002ee  KBDLOADINSTANCE            exported
- 0019  FW   R   000  000002fb  KBDFREE                    exported
- 0022  FW   R   000  000002fe  KBDPEEK                    exported
- 0023  FW   R   000  000002ff  KBDOPEN                    exported
- 0003  FW   R   000  000002eb  KBDGETCP                   exported
- 0005  FW   R   000  000002ed  KBDSETCP                   exported
- 0007  FW   R   000  000002ef  KBDSYNCH                   exported
- 0014  FW   R   000  000002f6  KBDXLATE                   exported
- 0017  FW   R   000  000002f9  KBDCLOSE                   exported
- 0004  FW   R   000  000002ec  KBDCHARIN                  exported
- 0021  FW   R   000  000002fd  KBDSETFGND                 exported
- 0024  FW   R   000  00000300  KBDGETHWID                 exported
+ 0008  FW   R   000  00000000  KBDREGISTER                forwarded to DOSCALLS.752
+ 0009  FW   R   000  00000000  KBDSTRINGIN                forwarded to DOSCALLS.753
+ 0012  FW   R   000  00000000  KBDGETFOCUS                forwarded to DOSCALLS.756
+ 0016  FW   R   000  00000000  KBDSHELLINIT               forwarded to DOSCALLS.760
+ 0018  FW   R   000  00000000  KBDFREEFOCUS               forwarded to DOSCALLS.762
+ 0001  FW   R   000  00000000  KBDSETCUSTXT               forwarded to DOSCALLS.745
+ 0010  FW   R   000  00000000  KBDGETSTATUS               forwarded to DOSCALLS.754
+ 0011  FW   R   000  00000000  KBDSETSTATUS               forwarded to DOSCALLS.755
+ 0015  FW   R   000  00000000  KBDSWITCHFGND              forwarded to DOSCALLS.759
+ 0020  FW   R   000  00000000  KBDDEREGISTER              forwarded to DOSCALLS.764
+ 0013  FW   R   000  00000000  KBDFLUSHBUFFER             forwarded to DOSCALLS.757
+ 0006  FW   R   000  00000000  KBDLOADINSTANCE            forwarded to DOSCALLS.750
+ 0019  FW   R   000  00000000  KBDFREE                    forwarded to DOSCALLS.763
+ 0022  FW   R   000  00000000  KBDPEEK                    forwarded to DOSCALLS.766
+ 0023  FW   R   000  00000000  KBDOPEN                    forwarded to DOSCALLS.767
+ 0003  FW   R   000  00000000  KBDGETCP                   forwarded to DOSCALLS.747
+ 0005  FW   R   000  00000000  KBDSETCP                   forwarded to DOSCALLS.749
+ 0007  FW   R   000  00000000  KBDSYNCH                   forwarded to DOSCALLS.751
+ 0014  FW   R   000  00000000  KBDXLATE                   forwarded to DOSCALLS.758
+ 0017  FW   R   000  00000000  KBDCLOSE                   forwarded to DOSCALLS.761
+ 0004  FW   R   000  00000000  KBDCHARIN                  forwarded to DOSCALLS.748
+ 0021  FW   R   000  00000000  KBDSETFGND                 forwarded to DOSCALLS.765
+ 0024  FW   R   000  00000000  KBDGETHWID                 forwarded to DOSCALLS.768
 
 Done
 ******************  c:\os2\dll\LFAPI.DLL
@@ -5028,112 +5031,112 @@ no.  virtual  virtual  map      map      flags
 
 Exports:
  ord  type res  obj   offset   name
- 0001  FW   N   000  00000001  Get_Partition_Handle       exported
- 0002  FW   N   000  00000002  Remove_Boot_Manager        exported
- 0003  FW   N   000  00000003  Get_Boot_Manager_Menu      exported
- 0004  FW   N   000  00000004  Assign_Drive_Letter        exported
- 0005  FW   N   000  00000005  ADD_TO_BOOT_MANAGER16      exported
- 0006  FW   N   000  00000006  REMOVE_BOOT_MANAGER16      exported
- 0007  FW   N   000  00000007  Set_Min_Install_Size       exported
+ 0001  FW   N   000  00000000  Get_Partition_Handle       forwarded to IVM.1
+ 0002  FW   N   000  00000000  Remove_Boot_Manager        forwarded to IVM.2
+ 0003  FW   N   000  00000000  Get_Boot_Manager_Menu      forwarded to IVM.3
+ 0004  FW   N   000  00000000  Assign_Drive_Letter        forwarded to IVM.4
+ 0005  FW   N   000  00000000  ADD_TO_BOOT_MANAGER16      forwarded to IVM.5
+ 0006  FW   N   000  00000000  REMOVE_BOOT_MANAGER16      forwarded to IVM.6
+ 0007  FW   N   000  00000000  Set_Min_Install_Size       forwarded to IVM.7
  0008  16   N   002  00000038  INSTALL_BOOT_MANAGER16     exported, shared data
- 0009  FW   N   000  00000009  Export_Configuration       exported
- 0010  FW   N   000  0000000a  ASSIGN_DRIVE_LETTER16      exported
- 0011  FW   N   000  0000000b  GET_PARTITION_HANDLE16     exported
- 0012  FW   N   000  0000000c  SET_MIN_INSTALL_SIZE16     exported
- 0013  FW   N   000  0000000d  EXPORT_CONFIGURATION16     exported
- 0014  FW   N   000  0000000e  Get_Installable_Volume     exported
- 0015  FW   N   000  0000000f  Hide_Volume                exported
- 0016  FW   N   000  00000010  Get_Drive_Control_Data     exported
- 0017  FW   N   000  00000011  GET_BOOT_MANAGER_MENU16    exported
- 0018  FW   N   000  00000012  Read_Sectors               exported
- 0019  FW   N   000  00000013  HIDE_VOLUME16              exported
+ 0009  FW   N   000  00000000  Export_Configuration       forwarded to IVM.9
+ 0010  FW   N   000  00000000  ASSIGN_DRIVE_LETTER16      forwarded to IVM.10
+ 0011  FW   N   000  00000000  GET_PARTITION_HANDLE16     forwarded to IVM.11
+ 0012  FW   N   000  00000000  SET_MIN_INSTALL_SIZE16     forwarded to IVM.12
+ 0013  FW   N   000  00000000  EXPORT_CONFIGURATION16     forwarded to IVM.13
+ 0014  FW   N   000  00000000  Get_Installable_Volume     forwarded to IVM.14
+ 0015  FW   N   000  00000000  Hide_Volume                forwarded to IVM.15
+ 0016  FW   N   000  00000000  Get_Drive_Control_Data     forwarded to IVM.16
+ 0017  FW   N   000  00000000  GET_BOOT_MANAGER_MENU16    forwarded to IVM.17
+ 0018  FW   N   000  00000000  Read_Sectors               forwarded to IVM.18
+ 0019  FW   N   000  00000000  HIDE_VOLUME16              forwarded to IVM.19
  0020  32   N   001  00000304  Get_Volume_Information     exported, shared data
- 0021  FW   N   000  00000015  Set_OS_Flag                exported
- 0022  FW   N   000  00000016  Get_LVM_View               exported
+ 0021  FW   N   000  00000000  Set_OS_Flag                forwarded to IVM.21
+ 0022  FW   N   000  00000000  Get_LVM_View               forwarded to IVM.22
  0023  32   N   001  00000bf0  Stop_Logging               exported, shared data
- 0024  FW   N   000  00000018  Set_Startable              exported
+ 0024  FW   N   000  00000000  Set_Startable              forwarded to IVM.24
  0025  32   N   001  00000a68  Start_Logging              exported, shared data
- 0026  FW   N   000  0000001a  SET_OS_FLAG16              exported
- 0027  FW   N   000  0000001b  GET_INSTALLABLE_VOLUME16   exported
- 0028  FW   N   000  0000001c  READ_SECTORS16             exported
- 0029  FW   N   000  0000001d  GET_DRIVE_CONTROL_DATA16   exported
- 0030  FW   N   000  0000001e  Create_Volume              exported
- 0031  FW   N   000  0000001f  Delete_Volume              exported
- 0032  FW   N   000  00000020  GET_LVM_VIEW16             exported
- 0033  FW   N   000  00000021  Write_Sectors              exported
+ 0026  FW   N   000  00000000  SET_OS_FLAG16              forwarded to IVM.26
+ 0027  FW   N   000  00000000  GET_INSTALLABLE_VOLUME16   forwarded to IVM.27
+ 0028  FW   N   000  00000000  READ_SECTORS16             forwarded to IVM.28
+ 0029  FW   N   000  00000000  GET_DRIVE_CONTROL_DATA16   forwarded to IVM.29
+ 0030  FW   N   000  00000000  Create_Volume              forwarded to IVM.30
+ 0031  FW   N   000  00000000  Delete_Volume              forwarded to IVM.31
+ 0032  FW   N   000  00000000  GET_LVM_VIEW16             forwarded to IVM.32
+ 0033  FW   N   000  00000000  Write_Sectors              forwarded to IVM.33
  0034  16   N   002  00000028  STOP_LOGGING16             exported, shared data
- 0035  FW   N   000  00000023  Get_Boot_Manager_Handle    exported
- 0036  FW   N   000  00000024  Expand_Volume              exported
+ 0035  FW   N   000  00000000  Get_Boot_Manager_Handle    forwarded to IVM.35
+ 0036  FW   N   000  00000000  Expand_Volume              forwarded to IVM.36
  0037  16   N   002  00000008  GET_VOLUME_INFORMATION16   exported, shared data
- 0038  FW   N   000  00000026  GET_BOOT_MANAGER_HANDLE16  exported
- 0039  FW   N   000  00000027  Get_Partitions             exported
- 0040  FW   N   000  00000028  SET_STARTABLE16            exported
+ 0038  FW   N   000  00000000  GET_BOOT_MANAGER_HANDLE16  forwarded to IVM.38
+ 0039  FW   N   000  00000000  Get_Partitions             forwarded to IVM.39
+ 0040  FW   N   000  00000000  SET_STARTABLE16            forwarded to IVM.40
  0041  32   N   001  000008f0  Commit_Changes             exported, shared data
- 0042  FW   N   000  0000002a  Get_Boot_Manager_Options   exported
+ 0042  FW   N   000  00000000  Get_Boot_Manager_Options   forwarded to IVM.42
  0043  16   N   002  00000020  START_LOGGING16            exported, shared data
- 0044  FW   N   000  0000002c  Remove_From_Boot_Manager   exported
- 0045  FW   N   000  0000002d  Set_Boot_Manager_Options   exported
- 0046  FW   N   000  0000002e  Set_Free_Space_Threshold   exported
- 0047  FW   N   000  0000002f  CREATE_VOLUME16            exported
- 0048  FW   N   000  00000030  Boot_Manager_Is_Installed  exported
- 0049  FW   N   000  00000031  DELETE_VOLUME16            exported
- 0050  FW   N   000  00000032  Get_Volume_Control_Data    exported
- 0051  FW   N   000  00000033  WRITE_SECTORS16            exported
- 0052  FW   N   000  00000034  EXPAND_VOLUME16            exported
- 0053  FW   N   000  00000035  GET_BOOT_MANAGER_OPTIONS16  exported
- 0054  FW   N   000  00000036  Get_Partition_Information  exported
- 0055  FW   N   000  00000037  REMOVE_FROM_BOOT_MANAGER16  exported
- 0056  FW   N   000  00000038  SET_BOOT_MANAGER_OPTIONS16  exported
- 0057  FW   N   000  00000039  GET_VOLUME_CONTROL_DATA16  exported
- 0058  FW   N   000  0000003a  GET_PARTITIONS16           exported
+ 0044  FW   N   000  00000000  Remove_From_Boot_Manager   forwarded to IVM.44
+ 0045  FW   N   000  00000000  Set_Boot_Manager_Options   forwarded to IVM.45
+ 0046  FW   N   000  00000000  Set_Free_Space_Threshold   forwarded to IVM.46
+ 0047  FW   N   000  00000000  CREATE_VOLUME16            forwarded to IVM.47
+ 0048  FW   N   000  00000000  Boot_Manager_Is_Installed  forwarded to IVM.48
+ 0049  FW   N   000  00000000  DELETE_VOLUME16            forwarded to IVM.49
+ 0050  FW   N   000  00000000  Get_Volume_Control_Data    forwarded to IVM.50
+ 0051  FW   N   000  00000000  WRITE_SECTORS16            forwarded to IVM.51
+ 0052  FW   N   000  00000000  EXPAND_VOLUME16            forwarded to IVM.52
+ 0053  FW   N   000  00000000  GET_BOOT_MANAGER_OPTIONS16  forwarded to IVM.53
+ 0054  FW   N   000  00000000  Get_Partition_Information  forwarded to IVM.54
+ 0055  FW   N   000  00000000  REMOVE_FROM_BOOT_MANAGER16  forwarded to IVM.55
+ 0056  FW   N   000  00000000  SET_BOOT_MANAGER_OPTIONS16  forwarded to IVM.56
+ 0057  FW   N   000  00000000  GET_VOLUME_CONTROL_DATA16  forwarded to IVM.57
+ 0058  FW   N   000  00000000  GET_PARTITIONS16           forwarded to IVM.58
  0059  16   N   002  00000018  COMMIT_CHANGES16           exported, shared data
- 0060  FW   N   000  0000003c  SET_FREE_SPACE_THRESHOLD16  exported
- 0061  FW   N   000  0000003d  Changes_Pending            exported
- 0062  FW   N   000  0000003e  CHANGES_PENDING16          exported
- 0063  FW   N   000  0000003f  Set_Installable            exported
- 0064  FW   N   000  00000040  Get_Reboot_Flag            exported
+ 0060  FW   N   000  00000000  SET_FREE_SPACE_THRESHOLD16  forwarded to IVM.60
+ 0061  FW   N   000  00000000  Changes_Pending            forwarded to IVM.61
+ 0062  FW   N   000  00000000  CHANGES_PENDING16          forwarded to IVM.62
+ 0063  FW   N   000  00000000  Set_Installable            forwarded to IVM.63
+ 0064  FW   N   000  00000000  Get_Reboot_Flag            forwarded to IVM.64
  0065  32   N   001  00000000  Open_LVM_Engine            exported, shared data
- 0066  FW   N   000  00000042  Set_Reboot_Flag            exported
- 0067  FW   N   000  00000043  Reboot_Required            exported
- 0068  FW   N   000  00000044  BOOT_MANAGER_IS_INSTALLED16  exported
- 0069  FW   N   000  00000045  Set_Active_Flag            exported
- 0070  FW   N   000  00000046  Rediscover_PRMs            exported
- 0071  FW   N   000  00000047  SET_INSTALLABLE16          exported
- 0072  FW   N   000  00000048  Close_LVM_Engine           exported
- 0073  FW   N   000  00000049  GET_REBOOT_FLAG16          exported
+ 0066  FW   N   000  00000000  Set_Reboot_Flag            forwarded to IVM.66
+ 0067  FW   N   000  00000000  Reboot_Required            forwarded to IVM.67
+ 0068  FW   N   000  00000000  BOOT_MANAGER_IS_INSTALLED16  forwarded to IVM.68
+ 0069  FW   N   000  00000000  Set_Active_Flag            forwarded to IVM.69
+ 0070  FW   N   000  00000000  Rediscover_PRMs            forwarded to IVM.70
+ 0071  FW   N   000  00000000  SET_INSTALLABLE16          forwarded to IVM.71
+ 0072  FW   N   000  00000000  Close_LVM_Engine           forwarded to IVM.72
+ 0073  FW   N   000  00000000  GET_REBOOT_FLAG16          forwarded to IVM.73
  0074  16   N   002  00000000  OPEN_LVM_ENGINE16          exported, shared data
- 0075  FW   N   000  0000004b  SET_REBOOT_FLAG16          exported
- 0076  FW   N   000  0000004c  REBOOT_REQUIRED16          exported
- 0077  FW   N   000  0000004d  GET_PARTITION_INFORMATION16  exported
- 0078  FW   N   000  0000004e  SET_ACTIVE_FLAG16          exported
- 0079  FW   N   000  0000004f  Create_Partition           exported
- 0080  FW   N   000  00000050  Get_Reserved_Drive_Letters  exported
- 0081  FW   N   000  00000051  Delete_Partition           exported
- 0082  FW   N   000  00000052  REDISCOVER_PRMS16          exported
- 0083  FW   N   000  00000053  Get_Install_Flags          exported
- 0084  FW   N   000  00000054  Get_Drive_Status           exported
- 0085  FW   N   000  00000055  Set_Install_Flags          exported
- 0086  FW   N   000  00000056  Get_Valid_Options          exported
- 0087  FW   N   000  00000057  CLOSE_LVM_ENGINE16         exported
- 0088  FW   N   000  00000058  CREATE_PARTITION16         exported
- 0089  FW   N   000  00000059  DELETE_PARTITION16         exported
- 0090  FW   N   000  0000005a  GET_DRIVE_STATUS16         exported
- 0091  FW   N   000  0000005b  Refresh_LVM_Engine         exported
- 0092  FW   N   000  0000005c  GET_RESERVED_DRIVE_LETTERS16  exported
- 0093  FW   N   000  0000005d  Get_Available_Drive_Letters  exported
- 0094  FW   N   000  0000005e  Free_Engine_Memory         exported
- 0095  FW   N   000  0000005f  GET_AVAILABLE_DRIVE_LETTERS16  exported
+ 0075  FW   N   000  00000000  SET_REBOOT_FLAG16          forwarded to IVM.75
+ 0076  FW   N   000  00000000  REBOOT_REQUIRED16          forwarded to IVM.76
+ 0077  FW   N   000  00000000  GET_PARTITION_INFORMATION16  forwarded to IVM.77
+ 0078  FW   N   000  00000000  SET_ACTIVE_FLAG16          forwarded to IVM.78
+ 0079  FW   N   000  00000000  Create_Partition           forwarded to IVM.79
+ 0080  FW   N   000  00000000  Get_Reserved_Drive_Letters  forwarded to IVM.80
+ 0081  FW   N   000  00000000  Delete_Partition           forwarded to IVM.81
+ 0082  FW   N   000  00000000  REDISCOVER_PRMS16          forwarded to IVM.82
+ 0083  FW   N   000  00000000  Get_Install_Flags          forwarded to IVM.83
+ 0084  FW   N   000  00000000  Get_Drive_Status           forwarded to IVM.84
+ 0085  FW   N   000  00000000  Set_Install_Flags          forwarded to IVM.85
+ 0086  FW   N   000  00000000  Get_Valid_Options          forwarded to IVM.86
+ 0087  FW   N   000  00000000  CLOSE_LVM_ENGINE16         forwarded to IVM.87
+ 0088  FW   N   000  00000000  CREATE_PARTITION16         forwarded to IVM.88
+ 0089  FW   N   000  00000000  DELETE_PARTITION16         forwarded to IVM.89
+ 0090  FW   N   000  00000000  GET_DRIVE_STATUS16         forwarded to IVM.90
+ 0091  FW   N   000  00000000  Refresh_LVM_Engine         forwarded to IVM.91
+ 0092  FW   N   000  00000000  GET_RESERVED_DRIVE_LETTERS16  forwarded to IVM.92
+ 0093  FW   N   000  00000000  Get_Available_Drive_Letters  forwarded to IVM.93
+ 0094  FW   N   000  00000000  Free_Engine_Memory         forwarded to IVM.94
+ 0095  FW   N   000  00000000  GET_AVAILABLE_DRIVE_LETTERS16  forwarded to IVM.95
  0096  32   N   001  00000d1c  New_MBR                    exported, shared data
- 0097  FW   N   000  00000061  GET_INSTALL_FLAGS16        exported
- 0098  FW   N   000  00000062  Set_Name                   exported
- 0099  FW   N   000  00000063  SET_INSTALL_FLAGS16        exported
+ 0097  FW   N   000  00000000  GET_INSTALL_FLAGS16        forwarded to IVM.97
+ 0098  FW   N   000  00000000  Set_Name                   forwarded to IVM.98
+ 0099  FW   N   000  00000000  SET_INSTALL_FLAGS16        forwarded to IVM.99
  0100  16   N   002  00000030  NEW_MBR16                  exported, shared data
  0101  16   N   002  00000010  GET_VALID_OPTIONS16        exported, shared data
- 0102  FW   N   000  00000066  REFRESH_LVM_ENGINE16       exported
- 0103  FW   N   000  00000067  FREE_ENGINE_MEMORY16       exported
- 0104  FW   N   000  00000068  SET_NAME16                 exported
+ 0102  FW   N   000  00000000  REFRESH_LVM_ENGINE16       forwarded to IVM.102
+ 0103  FW   N   000  00000000  FREE_ENGINE_MEMORY16       forwarded to IVM.103
+ 0104  FW   N   000  00000000  SET_NAME16                 forwarded to IVM.104
  0105  32   N   001  00000fc8  Install_Boot_Manager       exported, shared data
- 0106  FW   N   000  0000006a  Add_To_Boot_Manager        exported
+ 0106  FW   N   000  00000000  Add_To_Boot_Manager        forwarded to IVM.106
 
 Done
 ******************  c:\os2\dll\mdmi.dll
@@ -5163,24 +5166,24 @@ no.  virtual  virtual  map      map      flags
 
 Exports:
  ord  type res  obj   offset   name
- 0012  FW   N   000  0000000a  mciMakeGroup               exported
- 0022  FW   N   000  000000e1  mdmAPMEntry                exported
- 0002  FW   N   000  00000002  mciSendString              exported
- 0009  FW   N   000  00000007  mciConnection              exported
- 0016  FW   N   000  0000000c  mciGetDeviceID             exported
- 0001  FW   N   000  00000001  mciSendCommand             exported
- 0013  FW   N   000  0000000b  mciDeleteGroup             exported
- 0010  FW   N   000  00000008  mciSetSysValue             exported
- 0020  FW   N   000  000000d2  MCI16GETDEVICEID           exported
- 0019  FW   N   000  000000d1  MCI16SENDSTRING            exported
- 0006  FW   N   000  00000004  mciQueryDefaultConnections  exported
- 0017  FW   N   000  0000000d  mdmDriverNotify            exported
- 0021  FW   N   000  00000011  MM_DosLoadModule           exported
- 0011  FW   N   000  00000009  mciQuerySysValue           exported
- 0003  FW   N   000  00000003  mciGetErrorString          exported
- 0018  FW   N   000  000000d0  MCI16GETERRORSTRING        exported
- 0007  FW   N   000  00000005  mciDefaultConnection       exported
- 0008  FW   N   000  00000006  mciQueryConnections        exported
+ 0012  FW   N   000  00000000  mciMakeGroup               forwarded to MMPMINI.10
+ 0022  FW   N   000  00000000  mdmAPMEntry                forwarded to MMPMINI.225
+ 0002  FW   N   000  00000000  mciSendString              forwarded to MMPMINI.2
+ 0009  FW   N   000  00000000  mciConnection              forwarded to MMPMINI.7
+ 0016  FW   N   000  00000000  mciGetDeviceID             forwarded to MMPMINI.12
+ 0001  FW   N   000  00000000  mciSendCommand             forwarded to MMPMINI.1
+ 0013  FW   N   000  00000000  mciDeleteGroup             forwarded to MMPMINI.11
+ 0010  FW   N   000  00000000  mciSetSysValue             forwarded to MMPMINI.8
+ 0020  FW   N   000  00000000  MCI16GETDEVICEID           forwarded to MMPMINI.210
+ 0019  FW   N   000  00000000  MCI16SENDSTRING            forwarded to MMPMINI.209
+ 0006  FW   N   000  00000000  mciQueryDefaultConnections  forwarded to MMPMINI.4
+ 0017  FW   N   000  00000000  mdmDriverNotify            forwarded to MMPMINI.13
+ 0021  FW   N   000  00000000  MM_DosLoadModule           forwarded to MMPMINI.17
+ 0011  FW   N   000  00000000  mciQuerySysValue           forwarded to MMPMINI.9
+ 0003  FW   N   000  00000000  mciGetErrorString          forwarded to MMPMINI.3
+ 0018  FW   N   000  00000000  MCI16GETERRORSTRING        forwarded to MMPMINI.208
+ 0007  FW   N   000  00000000  mciDefaultConnection       forwarded to MMPMINI.5
+ 0008  FW   N   000  00000000  mciQueryConnections        forwarded to MMPMINI.6
 
 Done
 ******************  c:\os2\dll\MINXMRI.DLL
@@ -6071,111 +6074,111 @@ no.  virtual  virtual  map      map      flags
 
 Exports:
  ord  type res  obj   offset   name
- 0074  FW   R   000  00000057  mmioQueryFormatCount       exported
- 0076  FW   R   000  00000059  mmioQueryHeaderLength      exported
- 0019  FW   R   000  00000020  mmiohlpLoadDefIOProcs      exported
- 0089  FW   R   000  00000066  mmioDetermineFFIOProc      exported
- 0014  FW   R   000  0000001b  mmiohlpGrowHmmioTable      exported
- 0017  FW   R   000  0000001e  mmiohlpDiscardMmioSem      exported
- 0013  FW   R   000  0000001a  mmiohlpFreeHmmioEntry      exported
- 0096  FW   R   000  0000006d  mmiohlpLoadNextIOProc      exported
- 0088  FW   R   000  00000065  mmioDetermineSSIOProc      exported
- 0016  FW   R   000  0000001d  mmiohlpAcquireMmioSem      exported
- 0063  FW   R   000  0000004c  mmiohlpAddCtocInstance     exported
- 0002  FW   R   000  0000000f  mmiohlpCleanupInstance     exported
- 0086  FW   R   000  00000063  mmioIdentifyFileFormat     exported
- 0045  FW   R   000  0000003a  mmioCFClose                exported
- 0062  FW   R   000  0000004b  mmiohlpGetFullPathName     exported
- 0082  FW   R   000  0000005f  mmiohlpGetFormatString     exported
- 0042  FW   R   000  00000037  mmioAdvance                exported
- 0037  FW   R   000  00000032  mmioDescend                exported
- 0106  FW   R   000  00000077  mmioGetData                exported
- 0070  FW   R   000  00000053  mmiohlpAddSharingEntry     exported
- 0066  FW   R   000  0000004f  mmiohlpOpenTempElement     exported
- 0094  FW   R   000  0000006b  mmiohlpGetElementStart     exported
- 0039  FW   R   000  00000034  mmioGetInfo                exported
- 0040  FW   R   000  00000035  mmioSetInfo                exported
- 0100  FW   R   000  00000071  mmioCFCompact              exported
- 0077  FW   R   000  0000005a  mmioGetHeader              exported
- 0103  FW   R   000  00000074  mmiohlpCFName              exported
- 0078  FW   R   000  0000005b  mmioSetHeader              exported
- 0051  FW   R   000  00000040  mmioCFGetInfo              exported
- 0043  FW   R   000  00000038  mmioSetBuffer              exported
- 0052  FW   R   000  00000041  mmioCFSetInfo              exported
- 0071  FW   R   000  00000054  mmiohlpCheckSharingMode    exported
- 0058  FW   R   000  00000047  mmiohlpUpdateCtocHeader    exported
- 0092  FW   R   000  00000069  mmiohlpIsFccFF             exported
- 0046  FW   R   000  0000003b  mmioCFAddEntry             exported
- 0059  FW   R   000  00000048  mmiohlpChangeCtocHeader    exported
- 0090  FW   R   000  00000067  mmioDetermineLastIOProc    exported
- 0091  FW   R   000  00000068  mmiohlpIsFccSS             exported
- 0060  FW   R   000  00000049  mmiohlpGetRemainingSize    exported
- 0020  FW   R   000  00000021  mmiohlpUnloadDefIOProcs    exported
- 0004  FW   R   000  00000011  mmiohlpListAdd             exported
- 0073  FW   R   000  00000056  mmiohlpListTransferNode    exported
- 0067  FW   R   000  00000050  mmiohlpCloseTempElement    exported
- 0075  FW   R   000  00000058  mmioGetFormats             exported
- 0105  FW   R   000  00000076  mmioQueryCODECNameLength   exported
- 0021  FW   R   000  00000022  mmiohlpRestoreInfoState    exported
- 0005  FW   R   000  00000012  mmiohlpListGet             exported
- 0087  FW   R   000  00000064  mmioIdentifyStorageSystem  exported
- 0064  FW   R   000  0000004d  mmiohlpRemoveCtocInstance  exported
- 0095  FW   R   000  0000006c  mmiohlpChangeSharingEntry  exported
- 0069  FW   R   000  00000052  mmiohlpRemoveSharingEntry  exported
- 0038  FW   R   000  00000033  mmioCreateChunk            exported
- 0050  FW   R   000  0000003f  mmioCFAddElement           exported
- 0099  FW   R   000  00000070  mmioIniFileCODEC           exported
- 0041  FW   R   000  00000036  mmioSendMessage            exported
- 0079  FW   R   000  0000005c  mmioIdentifyFile           exported
- 0049  FW   R   000  0000003e  mmioCFFindEntry            exported
- 0068  FW   R   000  00000051  mmiohlpTempName            exported
- 0006  FW   R   000  00000013  mmiohlpListFind            exported
- 0054  FW   R   000  00000043  mmiohlpBuildCtoc           exported
- 0104  FW   R   000  00000075  mmioLoadCODECProc          exported
- 0048  FW   R   000  0000003d  mmioCFChangeEntry          exported
- 0055  FW   R   000  00000044  mmiohlpCreateCtoc          exported
- 0083  FW   R   000  00000060  mmiohlpGetNLSData          exported
- 0025  FW   R   000  00000026  mmioGetLastError           exported
- 0080  FW   R   000  0000005d  mmioGetFormatName          exported
- 0097  FW   R   000  0000006e  mmiohlpLoadIOProc          exported
- 0003  FW   R   000  00000010  mmiohlpListCreate          exported
- 0047  FW   R   000  0000003c  mmioCFDeleteEntry          exported
- 0009  FW   R   000  00000016  mmiohlpListDelete          exported
- 0008  FW   R   000  00000015  mmiohlpListChange          exported
- 0026  FW   R   000  00000027  mmioInstallIOProc          exported
- 0007  FW   R   000  00000014  mmiohlpListInsert          exported
- 0018  FW   R   000  0000001f  mmiohlpReadIniFile         exported
- 0098  FW   R   000  0000006f  mmioMigrateIniFile         exported
- 0085  FW   R   000  00000062  mmioIniFileHandler         exported
- 0093  FW   R   000  0000006a  mmioQueryIOProcModuleHandle  exported
- 0102  FW   R   000  00000073  mmioQueryCODECName         exported
- 0072  FW   R   000  00000055  mmiohlpCheckHmmcfSharingMode  exported
- 0056  FW   R   000  00000045  mmiohlpRewriteCtoc         exported
- 0028  FW   R   000  00000029  mmioRead                   exported
- 0065  FW   R   000  0000004e  mmiohlpLastModTime         exported
- 0030  FW   R   000  0000002b  mmioSeek                   exported
- 0101  FW   R   000  00000072  mmioSet                    exported
- 0081  FW   R   000  0000005e  mmiohlpGetFormatStringLength  exported
- 0027  FW   R   000  00000028  mmioOpen                   exported
- 0024  FW   R   000  00000025  mmioStringToFOURCC         exported
- 0011  FW   R   000  00000018  mmiohlpConvertAddressToHmmio  exported
- 0084  FW   R   000  00000061  CFIOProc                   exported
- 0012  FW   R   000  00000019  mmiohlpConvertHmmioToAddress  exported
- 0022  FW   R   000  00000023  mmiohlpAllocateInternalBuffer  exported
- 0035  FW   R   000  00000030  BNDIOProc                  exported
- 0032  FW   R   000  0000002d  mmioClose                  exported
- 0029  FW   R   000  0000002a  mmioWrite                  exported
- 0034  FW   R   000  0000002f  MEMIOProc                  exported
- 0031  FW   R   000  0000002c  mmioFlush                  exported
- 0033  FW   R   000  0000002e  DOSIOProc                  exported
- 0036  FW   R   000  00000031  mmioAscend                 exported
- 0061  FW   R   000  0000004a  mmiohlpFindOpenCtoc        exported
- 0053  FW   R   000  00000042  mmioCFCopy                 exported
- 0057  FW   R   000  00000046  mmiohlpGetHeaderInfo       exported
- 0044  FW   R   000  00000039  mmioCFOpen                 exported
- 0023  FW   R   000  00000024  mmiohlpExpandMemFile       exported
- 0015  FW   R   000  0000001c  mmiohlpGenerateHmmio       exported
- 0010  FW   R   000  00000017  mmiohlpListGetHeader       exported
+ 0074  FW   R   000  00000000  mmioQueryFormatCount       forwarded to MMPMINI.87
+ 0076  FW   R   000  00000000  mmioQueryHeaderLength      forwarded to MMPMINI.89
+ 0019  FW   R   000  00000000  mmiohlpLoadDefIOProcs      forwarded to MMPMINI.32
+ 0089  FW   R   000  00000000  mmioDetermineFFIOProc      forwarded to MMPMINI.102
+ 0014  FW   R   000  00000000  mmiohlpGrowHmmioTable      forwarded to MMPMINI.27
+ 0017  FW   R   000  00000000  mmiohlpDiscardMmioSem      forwarded to MMPMINI.30
+ 0013  FW   R   000  00000000  mmiohlpFreeHmmioEntry      forwarded to MMPMINI.26
+ 0096  FW   R   000  00000000  mmiohlpLoadNextIOProc      forwarded to MMPMINI.109
+ 0088  FW   R   000  00000000  mmioDetermineSSIOProc      forwarded to MMPMINI.101
+ 0016  FW   R   000  00000000  mmiohlpAcquireMmioSem      forwarded to MMPMINI.29
+ 0063  FW   R   000  00000000  mmiohlpAddCtocInstance     forwarded to MMPMINI.76
+ 0002  FW   R   000  00000000  mmiohlpCleanupInstance     forwarded to MMPMINI.15
+ 0086  FW   R   000  00000000  mmioIdentifyFileFormat     forwarded to MMPMINI.99
+ 0045  FW   R   000  00000000  mmioCFClose                forwarded to MMPMINI.58
+ 0062  FW   R   000  00000000  mmiohlpGetFullPathName     forwarded to MMPMINI.75
+ 0082  FW   R   000  00000000  mmiohlpGetFormatString     forwarded to MMPMINI.95
+ 0042  FW   R   000  00000000  mmioAdvance                forwarded to MMPMINI.55
+ 0037  FW   R   000  00000000  mmioDescend                forwarded to MMPMINI.50
+ 0106  FW   R   000  00000000  mmioGetData                forwarded to MMPMINI.119
+ 0070  FW   R   000  00000000  mmiohlpAddSharingEntry     forwarded to MMPMINI.83
+ 0066  FW   R   000  00000000  mmiohlpOpenTempElement     forwarded to MMPMINI.79
+ 0094  FW   R   000  00000000  mmiohlpGetElementStart     forwarded to MMPMINI.107
+ 0039  FW   R   000  00000000  mmioGetInfo                forwarded to MMPMINI.52
+ 0040  FW   R   000  00000000  mmioSetInfo                forwarded to MMPMINI.53
+ 0100  FW   R   000  00000000  mmioCFCompact              forwarded to MMPMINI.113
+ 0077  FW   R   000  00000000  mmioGetHeader              forwarded to MMPMINI.90
+ 0103  FW   R   000  00000000  mmiohlpCFName              forwarded to MMPMINI.116
+ 0078  FW   R   000  00000000  mmioSetHeader              forwarded to MMPMINI.91
+ 0051  FW   R   000  00000000  mmioCFGetInfo              forwarded to MMPMINI.64
+ 0043  FW   R   000  00000000  mmioSetBuffer              forwarded to MMPMINI.56
+ 0052  FW   R   000  00000000  mmioCFSetInfo              forwarded to MMPMINI.65
+ 0071  FW   R   000  00000000  mmiohlpCheckSharingMode    forwarded to MMPMINI.84
+ 0058  FW   R   000  00000000  mmiohlpUpdateCtocHeader    forwarded to MMPMINI.71
+ 0092  FW   R   000  00000000  mmiohlpIsFccFF             forwarded to MMPMINI.105
+ 0046  FW   R   000  00000000  mmioCFAddEntry             forwarded to MMPMINI.59
+ 0059  FW   R   000  00000000  mmiohlpChangeCtocHeader    forwarded to MMPMINI.72
+ 0090  FW   R   000  00000000  mmioDetermineLastIOProc    forwarded to MMPMINI.103
+ 0091  FW   R   000  00000000  mmiohlpIsFccSS             forwarded to MMPMINI.104
+ 0060  FW   R   000  00000000  mmiohlpGetRemainingSize    forwarded to MMPMINI.73
+ 0020  FW   R   000  00000000  mmiohlpUnloadDefIOProcs    forwarded to MMPMINI.33
+ 0004  FW   R   000  00000000  mmiohlpListAdd             forwarded to MMPMINI.17
+ 0073  FW   R   000  00000000  mmiohlpListTransferNode    forwarded to MMPMINI.86
+ 0067  FW   R   000  00000000  mmiohlpCloseTempElement    forwarded to MMPMINI.80
+ 0075  FW   R   000  00000000  mmioGetFormats             forwarded to MMPMINI.88
+ 0105  FW   R   000  00000000  mmioQueryCODECNameLength   forwarded to MMPMINI.118
+ 0021  FW   R   000  00000000  mmiohlpRestoreInfoState    forwarded to MMPMINI.34
+ 0005  FW   R   000  00000000  mmiohlpListGet             forwarded to MMPMINI.18
+ 0087  FW   R   000  00000000  mmioIdentifyStorageSystem  forwarded to MMPMINI.100
+ 0064  FW   R   000  00000000  mmiohlpRemoveCtocInstance  forwarded to MMPMINI.77
+ 0095  FW   R   000  00000000  mmiohlpChangeSharingEntry  forwarded to MMPMINI.108
+ 0069  FW   R   000  00000000  mmiohlpRemoveSharingEntry  forwarded to MMPMINI.82
+ 0038  FW   R   000  00000000  mmioCreateChunk            forwarded to MMPMINI.51
+ 0050  FW   R   000  00000000  mmioCFAddElement           forwarded to MMPMINI.63
+ 0099  FW   R   000  00000000  mmioIniFileCODEC           forwarded to MMPMINI.112
+ 0041  FW   R   000  00000000  mmioSendMessage            forwarded to MMPMINI.54
+ 0079  FW   R   000  00000000  mmioIdentifyFile           forwarded to MMPMINI.92
+ 0049  FW   R   000  00000000  mmioCFFindEntry            forwarded to MMPMINI.62
+ 0068  FW   R   000  00000000  mmiohlpTempName            forwarded to MMPMINI.81
+ 0006  FW   R   000  00000000  mmiohlpListFind            forwarded to MMPMINI.19
+ 0054  FW   R   000  00000000  mmiohlpBuildCtoc           forwarded to MMPMINI.67
+ 0104  FW   R   000  00000000  mmioLoadCODECProc          forwarded to MMPMINI.117
+ 0048  FW   R   000  00000000  mmioCFChangeEntry          forwarded to MMPMINI.61
+ 0055  FW   R   000  00000000  mmiohlpCreateCtoc          forwarded to MMPMINI.68
+ 0083  FW   R   000  00000000  mmiohlpGetNLSData          forwarded to MMPMINI.96
+ 0025  FW   R   000  00000000  mmioGetLastError           forwarded to MMPMINI.38
+ 0080  FW   R   000  00000000  mmioGetFormatName          forwarded to MMPMINI.93
+ 0097  FW   R   000  00000000  mmiohlpLoadIOProc          forwarded to MMPMINI.110
+ 0003  FW   R   000  00000000  mmiohlpListCreate          forwarded to MMPMINI.16
+ 0047  FW   R   000  00000000  mmioCFDeleteEntry          forwarded to MMPMINI.60
+ 0009  FW   R   000  00000000  mmiohlpListDelete          forwarded to MMPMINI.22
+ 0008  FW   R   000  00000000  mmiohlpListChange          forwarded to MMPMINI.21
+ 0026  FW   R   000  00000000  mmioInstallIOProc          forwarded to MMPMINI.39
+ 0007  FW   R   000  00000000  mmiohlpListInsert          forwarded to MMPMINI.20
+ 0018  FW   R   000  00000000  mmiohlpReadIniFile         forwarded to MMPMINI.31
+ 0098  FW   R   000  00000000  mmioMigrateIniFile         forwarded to MMPMINI.111
+ 0085  FW   R   000  00000000  mmioIniFileHandler         forwarded to MMPMINI.98
+ 0093  FW   R   000  00000000  mmioQueryIOProcModuleHandle  forwarded to MMPMINI.106
+ 0102  FW   R   000  00000000  mmioQueryCODECName         forwarded to MMPMINI.115
+ 0072  FW   R   000  00000000  mmiohlpCheckHmmcfSharingMode  forwarded to MMPMINI.85
+ 0056  FW   R   000  00000000  mmiohlpRewriteCtoc         forwarded to MMPMINI.69
+ 0028  FW   R   000  00000000  mmioRead                   forwarded to MMPMINI.41
+ 0065  FW   R   000  00000000  mmiohlpLastModTime         forwarded to MMPMINI.78
+ 0030  FW   R   000  00000000  mmioSeek                   forwarded to MMPMINI.43
+ 0101  FW   R   000  00000000  mmioSet                    forwarded to MMPMINI.114
+ 0081  FW   R   000  00000000  mmiohlpGetFormatStringLength  forwarded to MMPMINI.94
+ 0027  FW   R   000  00000000  mmioOpen                   forwarded to MMPMINI.40
+ 0024  FW   R   000  00000000  mmioStringToFOURCC         forwarded to MMPMINI.37
+ 0011  FW   R   000  00000000  mmiohlpConvertAddressToHmmio  forwarded to MMPMINI.24
+ 0084  FW   R   000  00000000  CFIOProc                   forwarded to MMPMINI.97
+ 0012  FW   R   000  00000000  mmiohlpConvertHmmioToAddress  forwarded to MMPMINI.25
+ 0022  FW   R   000  00000000  mmiohlpAllocateInternalBuffer  forwarded to MMPMINI.35
+ 0035  FW   R   000  00000000  BNDIOProc                  forwarded to MMPMINI.48
+ 0032  FW   R   000  00000000  mmioClose                  forwarded to MMPMINI.45
+ 0029  FW   R   000  00000000  mmioWrite                  forwarded to MMPMINI.42
+ 0034  FW   R   000  00000000  MEMIOProc                  forwarded to MMPMINI.47
+ 0031  FW   R   000  00000000  mmioFlush                  forwarded to MMPMINI.44
+ 0033  FW   R   000  00000000  DOSIOProc                  forwarded to MMPMINI.46
+ 0036  FW   R   000  00000000  mmioAscend                 forwarded to MMPMINI.49
+ 0061  FW   R   000  00000000  mmiohlpFindOpenCtoc        forwarded to MMPMINI.74
+ 0053  FW   R   000  00000000  mmioCFCopy                 forwarded to MMPMINI.66
+ 0057  FW   R   000  00000000  mmiohlpGetHeaderInfo       forwarded to MMPMINI.70
+ 0044  FW   R   000  00000000  mmioCFOpen                 forwarded to MMPMINI.57
+ 0023  FW   R   000  00000000  mmiohlpExpandMemFile       forwarded to MMPMINI.36
+ 0015  FW   R   000  00000000  mmiohlpGenerateHmmio       forwarded to MMPMINI.28
+ 0010  FW   R   000  00000000  mmiohlpListGetHeader       forwarded to MMPMINI.23
 
 Done
 ******************  c:\os2\dll\mmpmcrts.dll
@@ -6514,6 +6517,7 @@ Number of memory pages:         0x00004a (74)
 Initial CS:EIP:                 object 1  offset 00000000
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          5
+Extra heap allocation:          0x00ac58 (44120) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -6734,33 +6738,33 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0024  FW   R   000  000002e5  MOUREGISTER                exported
- 0027  FW   R   000  000002e8  MOUINITREAL                exported
- 0004  FW   R   000  00000355  MOUGETHOTKEY               exported
- 0007  FW   R   000  000002d5  MOUFLUSHQUE                exported
- 0010  FW   R   000  00000356  MOUSETHOTKEY               exported
- 0018  FW   R   000  000002df  MOUREMOVEPTR               exported
- 0019  FW   R   000  000002e0  MOUGETPTRPOS               exported
- 0021  FW   R   000  000002e2  MOUSETPTRPOS               exported
- 0014  FW   R   000  000002db  MOUDEREGISTER              exported
- 0001  FW   R   000  000002cf  MOUGETPTRSHAPE             exported
- 0002  FW   R   000  000002d0  MOUSETPTRSHAPE             exported
- 0013  FW   R   000  000002da  MOUGETNUMQUEEL             exported
- 0020  FW   R   000  000002e1  MOUREADEVENTQUE            exported
- 0006  FW   R   000  000002d4  MOUGETSCALEFACT            exported
- 0011  FW   R   000  000002d9  MOUSETSCALEFACT            exported
- 0015  FW   R   000  000002dc  MOUGETEVENTMASK            exported
- 0016  FW   R   000  000002dd  MOUSETEVENTMASK            exported
- 0029  FW   R   000  000002d2  MOUGETTHRESHOLD            exported
- 0030  FW   R   000  000002d8  MOUSETTHRESHOLD            exported
- 0022  FW   R   000  000002e3  MOUGETDEVSTATUS            exported
- 0025  FW   R   000  000002e6  MOUSETDEVSTATUS            exported
- 0003  FW   R   000  000002d1  MOUGETNUMMICKEYS           exported
- 0008  FW   R   000  000002d6  MOUGETNUMBUTTONS           exported
- 0017  FW   R   000  000002de  MOUOPEN                    exported
- 0023  FW   R   000  000002e4  MOUSYNCH                   exported
- 0009  FW   R   000  000002d7  MOUCLOSE                   exported
- 0026  FW   R   000  000002e7  MOUDRAWPTR                 exported
+ 0024  FW   R   000  00000000  MOUREGISTER                forwarded to DOSCALLS.741
+ 0027  FW   R   000  00000000  MOUINITREAL                forwarded to DOSCALLS.744
+ 0004  FW   R   000  00000000  MOUGETHOTKEY               forwarded to DOSCALLS.853
+ 0007  FW   R   000  00000000  MOUFLUSHQUE                forwarded to DOSCALLS.725
+ 0010  FW   R   000  00000000  MOUSETHOTKEY               forwarded to DOSCALLS.854
+ 0018  FW   R   000  00000000  MOUREMOVEPTR               forwarded to DOSCALLS.735
+ 0019  FW   R   000  00000000  MOUGETPTRPOS               forwarded to DOSCALLS.736
+ 0021  FW   R   000  00000000  MOUSETPTRPOS               forwarded to DOSCALLS.738
+ 0014  FW   R   000  00000000  MOUDEREGISTER              forwarded to DOSCALLS.731
+ 0001  FW   R   000  00000000  MOUGETPTRSHAPE             forwarded to DOSCALLS.719
+ 0002  FW   R   000  00000000  MOUSETPTRSHAPE             forwarded to DOSCALLS.720
+ 0013  FW   R   000  00000000  MOUGETNUMQUEEL             forwarded to DOSCALLS.730
+ 0020  FW   R   000  00000000  MOUREADEVENTQUE            forwarded to DOSCALLS.737
+ 0006  FW   R   000  00000000  MOUGETSCALEFACT            forwarded to DOSCALLS.724
+ 0011  FW   R   000  00000000  MOUSETSCALEFACT            forwarded to DOSCALLS.729
+ 0015  FW   R   000  00000000  MOUGETEVENTMASK            forwarded to DOSCALLS.732
+ 0016  FW   R   000  00000000  MOUSETEVENTMASK            forwarded to DOSCALLS.733
+ 0029  FW   R   000  00000000  MOUGETTHRESHOLD            forwarded to DOSCALLS.722
+ 0030  FW   R   000  00000000  MOUSETTHRESHOLD            forwarded to DOSCALLS.728
+ 0022  FW   R   000  00000000  MOUGETDEVSTATUS            forwarded to DOSCALLS.739
+ 0025  FW   R   000  00000000  MOUSETDEVSTATUS            forwarded to DOSCALLS.742
+ 0003  FW   R   000  00000000  MOUGETNUMMICKEYS           forwarded to DOSCALLS.721
+ 0008  FW   R   000  00000000  MOUGETNUMBUTTONS           forwarded to DOSCALLS.726
+ 0017  FW   R   000  00000000  MOUOPEN                    forwarded to DOSCALLS.734
+ 0023  FW   R   000  00000000  MOUSYNCH                   forwarded to DOSCALLS.740
+ 0009  FW   R   000  00000000  MOUCLOSE                   forwarded to DOSCALLS.727
+ 0026  FW   R   000  00000000  MOUDRAWPTR                 forwarded to DOSCALLS.743
 
 Done
 ******************  c:\os2\dll\MSG.DLL
@@ -6782,11 +6786,11 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0003  FW   R   000  00000181  DOSINSMESSAGE              exported
- 0001  FW   R   000  0000017f  DOSPUTMESSAGE              exported
- 0002  FW   R   000  00000180  DOSTRUEGETMESSAGE          exported
- 0007  FW   R   000  00000185  DOSIQUERYMESSAGECP         exported
- 0009  FW   R   000  00000289  DOSCLOSEMESSAGEFILE        exported
+ 0003  FW   R   000  00000000  DOSINSMESSAGE              forwarded to DOSCALLS.385
+ 0001  FW   R   000  00000000  DOSPUTMESSAGE              forwarded to DOSCALLS.383
+ 0002  FW   R   000  00000000  DOSTRUEGETMESSAGE          forwarded to DOSCALLS.384
+ 0007  FW   R   000  00000000  DOSIQUERYMESSAGECP         forwarded to DOSCALLS.389
+ 0009  FW   R   000  00000000  DOSCLOSEMESSAGEFILE        forwarded to DOSCALLS.649
 
 Done
 ******************  c:\os2\dll\NAMEDSP.DLL
@@ -6955,20 +6959,20 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0001  FW   R   000  0000018f  DOSMAKENMPIPE              exported
- 0007  FW   R   000  00000195  DOSPEEKNMPIPE              exported
- 0010  FW   R   000  00000198  DOSCALLNMPIPE              exported
- 0008  FW   R   000  00000196  DOSWAITNMPIPE              exported
- 0002  FW   R   000  00000190  DOSQNMPIPEINFO             exported
- 0013  FW   R   000  0000019b  DOSSETNMPIPESEM            exported
- 0005  FW   R   000  00000193  DOSQNMPHANDSTATE           exported
- 0011  FW   R   000  00000199  DOSRAWREADNMPIPE           exported
- 0003  FW   R   000  00000191  DOSCONNECTNMPIPE           exported
- 0009  FW   R   000  00000197  DOSTRANSACTNMPIPE          exported
- 0012  FW   R   000  0000019a  DOSRAWWRITENMPIPE          exported
- 0006  FW   R   000  00000194  DOSSETNMPHANDSTATE         exported
- 0014  FW   R   000  0000019c  DOSQNMPIPESEMSTATE         exported
- 0004  FW   R   000  00000192  DOSDISCONNECTNMPIPE        exported
+ 0001  FW   R   000  00000000  DOSMAKENMPIPE              forwarded to DOSCALLS.399
+ 0007  FW   R   000  00000000  DOSPEEKNMPIPE              forwarded to DOSCALLS.405
+ 0010  FW   R   000  00000000  DOSCALLNMPIPE              forwarded to DOSCALLS.408
+ 0008  FW   R   000  00000000  DOSWAITNMPIPE              forwarded to DOSCALLS.406
+ 0002  FW   R   000  00000000  DOSQNMPIPEINFO             forwarded to DOSCALLS.400
+ 0013  FW   R   000  00000000  DOSSETNMPIPESEM            forwarded to DOSCALLS.411
+ 0005  FW   R   000  00000000  DOSQNMPHANDSTATE           forwarded to DOSCALLS.403
+ 0011  FW   R   000  00000000  DOSRAWREADNMPIPE           forwarded to DOSCALLS.409
+ 0003  FW   R   000  00000000  DOSCONNECTNMPIPE           forwarded to DOSCALLS.401
+ 0009  FW   R   000  00000000  DOSTRANSACTNMPIPE          forwarded to DOSCALLS.407
+ 0012  FW   R   000  00000000  DOSRAWWRITENMPIPE          forwarded to DOSCALLS.410
+ 0006  FW   R   000  00000000  DOSSETNMPHANDSTATE         forwarded to DOSCALLS.404
+ 0014  FW   R   000  00000000  DOSQNMPIPESEMSTATE         forwarded to DOSCALLS.412
+ 0004  FW   R   000  00000000  DOSDISCONNECTNMPIPE        forwarded to DOSCALLS.402
 
 Done
 ******************  c:\os2\dll\NLS.DLL
@@ -6990,10 +6994,10 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0004  FW   R   000  0000018a  DOSGETDBCSEV               exported
- 0002  FW   R   000  00000188  DOSGETCOLLATE              exported
- 0003  FW   R   000  00000189  DOSGETCTRYINFO             exported
- 0001  FW   R   000  00000187  DOSCASEMAP                 exported
+ 0004  FW   R   000  00000000  DOSGETDBCSEV               forwarded to DOSCALLS.394
+ 0002  FW   R   000  00000000  DOSGETCOLLATE              forwarded to DOSCALLS.392
+ 0003  FW   R   000  00000000  DOSGETCTRYINFO             forwarded to DOSCALLS.393
+ 0001  FW   R   000  00000000  DOSCASEMAP                 forwarded to DOSCALLS.391
 
 Done
 ******************  c:\os2\dll\NPFIMRI.DLL
@@ -7160,6 +7164,7 @@ Number of memory pages:         0x00002d (45)
 Initial CS:EIP:                 object 4  offset 00000000
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          11
+Extra heap allocation:          0x002000 (8192) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -7723,6 +7728,7 @@ Number of memory pages:         0x000052 (82)
 Initial CS:EIP:                 object 1  offset 0x0380ac
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          5
+Extra heap allocation:          0x002000 (8192) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -8763,51 +8769,51 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0047  FW   N   000  00000c0d  WINCANTERMINATE            exported
- 0103  FW   N   000  0000183a  SHELLWINDOW                exported
- 0046  FW   N   000  00000bc4  STARTSTARTUPDOTCMD         exported
- 0045  FW   N   000  00000bbd  SHESTARTLONGPROGRAM        exported
- 0044  FW   N   000  00000c63  WINPMFILEREGISTER          exported
- 0043  FW   N   000  00000c12  WINCPLREGISTER             exported
- 0042  FW   N   000  00000cc7  WINSETTITLE                exported
- 0041  FW   N   000  000007ef  SHEINITIALIZEINIFILE       exported
- 0040  FW   N   000  00000c61  WINNOSHUTDOWN              exported
- 0039  FW   N   000  00000bc0  SHLLOADPUBLICFONTS         exported
- 0038  FW   N   000  00000bc5  STARTSYSTEMEXECUTABLES     exported
- 0037  FW   N   000  00000bbe  SHESYSTEMSHUTDOWN          exported
- 0036  FW   N   000  00000cb5  WINSETEXTIDFOCUS           exported
- 0035  FW   N   000  00000c74  WINQUERYEXTIDFOCUS         exported
- 0034  FW   N   000  00000cc3  WINSETSWENTRY              exported
- 0033  FW   N   000  00000c49  WININITSWENTRY             exported
- 0032  FW   N   000  00000c2d  WINENDSESSION              exported
- 0031  FW   N   000  00000c47  WININITSESSION             exported
- 0029  FW   N   000  0000152d  WINPROCESSHOTKEY           exported
- 0028  FW   N   000  00000cdb  WINSWITCHTOPROGRAM2        exported
- 0027  FW   N   000  00000bb9  FNBADAPPDLGPROC            exported
- 0026  FW   N   000  00000cdc  WINSWITCHTOTASKMANAGER     exported
- 0025  FW   N   000  00000bbb  LPFNICONWNDPROC            exported
- 0024  FW   N   000  00000bbc  LPFNSHELLWNDPROC           exported
- 0023  FW   N   000  00000c2e  WINENDWINDOWSESSION        exported
- 0022  FW   N   000  00000cd3  WINSTOPPROGRAM             exported
- 0021  FW   N   000  00000c2c  WINENDPROGRAM              exported
- 0018  FW   N   000  00000cd9  WINSWITCHPROGRAMREGISTER   exported
- 0017  FW   N   000  00000cdb  WINSWITCHTOPROGRAM         exported
- 0016  FW   N   000  00000ca0  WINREMOVESWITCHENTRY       exported
- 0015  FW   N   000  00000c86  WINQUERYSWITCHLIST         exported
- 0014  FW   N   000  00000c88  WINQUERYTASKSIZEPOS        exported
- 0013  FW   N   000  00000c89  WINQUERYTASKTITLE          exported
- 0012  FW   N   000  00000c85  WINQUERYSWITCHHANDLE       exported
- 0011  FW   N   000  00000c84  WINQUERYSWITCHENTRY        exported
- 0010  FW   N   000  00000c0f  WINCHANGESWITCHENTRY       exported
- 0009  FW   N   000  00000c08  WINADDSWITCHENTRY          exported
- 0008  FW   N   000  00000c82  WINQUERYSESSIONTITLE       exported
- 0007  FW   N   000  00000c18  WINCREATESWITCHENTRY       exported
- 0006  FW   N   000  00000cdf  WINTERMINATEAPP            exported
- 0005  FW   N   000  00000c4b  WININSTSTARTAPP            exported
- 0004  FW   N   000  00000cd5  WINSTPREGISTER             exported
- 0003  FW   N   000  00000bc1  SHLUNLOADPUBLICFONTS       exported
- 0002  FW   N   000  00000cb6  WINSETFGNDWINDOW           exported
- 0001  FW   N   000  00000c48  WININITSESSIONMGR          exported
+ 0047  FW   N   000  00000000  WINCANTERMINATE            forwarded to PMMERGE.3085
+ 0103  FW   N   000  00000000  SHELLWINDOW                forwarded to PMMERGE.6202
+ 0046  FW   N   000  00000000  STARTSTARTUPDOTCMD         forwarded to PMMERGE.3012
+ 0045  FW   N   000  00000000  SHESTARTLONGPROGRAM        forwarded to PMMERGE.3005
+ 0044  FW   N   000  00000000  WINPMFILEREGISTER          forwarded to PMMERGE.3171
+ 0043  FW   N   000  00000000  WINCPLREGISTER             forwarded to PMMERGE.3090
+ 0042  FW   N   000  00000000  WINSETTITLE                forwarded to PMMERGE.3271
+ 0041  FW   N   000  00000000  SHEINITIALIZEINIFILE       forwarded to PMMERGE.2031
+ 0040  FW   N   000  00000000  WINNOSHUTDOWN              forwarded to PMMERGE.3169
+ 0039  FW   N   000  00000000  SHLLOADPUBLICFONTS         forwarded to PMMERGE.3008
+ 0038  FW   N   000  00000000  STARTSYSTEMEXECUTABLES     forwarded to PMMERGE.3013
+ 0037  FW   N   000  00000000  SHESYSTEMSHUTDOWN          forwarded to PMMERGE.3006
+ 0036  FW   N   000  00000000  WINSETEXTIDFOCUS           forwarded to PMMERGE.3253
+ 0035  FW   N   000  00000000  WINQUERYEXTIDFOCUS         forwarded to PMMERGE.3188
+ 0034  FW   N   000  00000000  WINSETSWENTRY              forwarded to PMMERGE.3267
+ 0033  FW   N   000  00000000  WININITSWENTRY             forwarded to PMMERGE.3145
+ 0032  FW   N   000  00000000  WINENDSESSION              forwarded to PMMERGE.3117
+ 0031  FW   N   000  00000000  WININITSESSION             forwarded to PMMERGE.3143
+ 0029  FW   N   000  00000000  WINPROCESSHOTKEY           forwarded to PMMERGE.5421
+ 0028  FW   N   000  00000000  WINSWITCHTOPROGRAM2        forwarded to PMMERGE.3291
+ 0027  FW   N   000  00000000  FNBADAPPDLGPROC            forwarded to PMMERGE.3001
+ 0026  FW   N   000  00000000  WINSWITCHTOTASKMANAGER     forwarded to PMMERGE.3292
+ 0025  FW   N   000  00000000  LPFNICONWNDPROC            forwarded to PMMERGE.3003
+ 0024  FW   N   000  00000000  LPFNSHELLWNDPROC           forwarded to PMMERGE.3004
+ 0023  FW   N   000  00000000  WINENDWINDOWSESSION        forwarded to PMMERGE.3118
+ 0022  FW   N   000  00000000  WINSTOPPROGRAM             forwarded to PMMERGE.3283
+ 0021  FW   N   000  00000000  WINENDPROGRAM              forwarded to PMMERGE.3116
+ 0018  FW   N   000  00000000  WINSWITCHPROGRAMREGISTER   forwarded to PMMERGE.3289
+ 0017  FW   N   000  00000000  WINSWITCHTOPROGRAM         forwarded to PMMERGE.3291
+ 0016  FW   N   000  00000000  WINREMOVESWITCHENTRY       forwarded to PMMERGE.3232
+ 0015  FW   N   000  00000000  WINQUERYSWITCHLIST         forwarded to PMMERGE.3206
+ 0014  FW   N   000  00000000  WINQUERYTASKSIZEPOS        forwarded to PMMERGE.3208
+ 0013  FW   N   000  00000000  WINQUERYTASKTITLE          forwarded to PMMERGE.3209
+ 0012  FW   N   000  00000000  WINQUERYSWITCHHANDLE       forwarded to PMMERGE.3205
+ 0011  FW   N   000  00000000  WINQUERYSWITCHENTRY        forwarded to PMMERGE.3204
+ 0010  FW   N   000  00000000  WINCHANGESWITCHENTRY       forwarded to PMMERGE.3087
+ 0009  FW   N   000  00000000  WINADDSWITCHENTRY          forwarded to PMMERGE.3080
+ 0008  FW   N   000  00000000  WINQUERYSESSIONTITLE       forwarded to PMMERGE.3202
+ 0007  FW   N   000  00000000  WINCREATESWITCHENTRY       forwarded to PMMERGE.3096
+ 0006  FW   N   000  00000000  WINTERMINATEAPP            forwarded to PMMERGE.3295
+ 0005  FW   N   000  00000000  WININSTSTARTAPP            forwarded to PMMERGE.3147
+ 0004  FW   N   000  00000000  WINSTPREGISTER             forwarded to PMMERGE.3285
+ 0003  FW   N   000  00000000  SHLUNLOADPUBLICFONTS       forwarded to PMMERGE.3009
+ 0002  FW   N   000  00000000  WINSETFGNDWINDOW           forwarded to PMMERGE.3254
+ 0001  FW   N   000  00000000  WININITSESSIONMGR          forwarded to PMMERGE.3144
 
 Done
 ******************  c:\os2\dll\PANOGREX.DLL
@@ -8887,6 +8893,7 @@ Number of memory pages:         0x000007 (7)
 Initial CS:EIP:                 object 1  offset 0x000ccc
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          2
+Extra heap allocation:          0x001000 (4096) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -9076,6 +9083,7 @@ Number of memory pages:         0x000008 (8)
 Initial CS:EIP:                 object 0  offset 00000000
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          4
+Extra heap allocation:          0x004000 (16384) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -9135,13 +9143,13 @@ Exports:
  0024  32   N   002  0006e7d4  WINREGISTERCIRCULARSLIDER  exported, shared data
  0014  32   N   002  0004c52c  VALUESETWNDPROC            exported, shared data
  0008  32   N   002  0004c4d8  REGISTERVALUESET           exported, shared data
- 0005  FW   N   000  00000004  WINDEFFILEDLGPROC          exported
+ 0005  FW   N   000  00000000  WINDEFFILEDLGPROC          forwarded to PMEX.4
  0003  32   N   002  0005e0e4  WINDEFFONTDLGPROC          exported, shared data
  0016  32   N   002  0006b0bc  SPINBUTTONWNDPROC          exported, shared data
- 0006  FW   N   000  00000005  WINFREEFILEDLGLIST         exported
+ 0006  FW   N   000  00000000  WINFREEFILEDLGLIST         forwarded to PMEX.5
  0011  32   N   002  0006e4e0  REGISTERSPINBUTTON         exported, shared data
  0001  32   N   002  00000444  PMCTLSORD1                 exported, shared data
- 0004  FW   N   000  00000003  WINFILEDLG                 exported
+ 0004  FW   N   000  00000000  WINFILEDLG                 forwarded to PMEX.3
  0002  32   N   002  0005dcf0  WINFONTDLG                 exported, shared data
 
 Done
@@ -9161,6 +9169,7 @@ Number of memory pages:         0x00000c (12)
 Initial CS:EIP:                 object 0  offset 00000000
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          4
+Extra heap allocation:          0x004000 (16384) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -9275,39 +9284,39 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0009  FW   N   000  00000031  DRG16FREEDRAGTRANSFER      exported
- 0015  FW   N   000  00000037  DRG16QUERYDRAGITEMPTR      exported
- 0021  FW   N   000  0000003d  DRG16QUERYTRUETYPELEN      exported
- 0004  FW   N   000  0000002c  DRG16ALLOCDRAGTRANSFER     exported
- 0017  FW   N   000  00000039  DRG16QUERYNATIVERMFLEN     exported
- 0064  FW   N   000  00000049  DRG16ACCEPTDROPPEDFILES    exported
- 0063  FW   N   000  00000048  DRG16DRAGFILES             exported
- 0022  FW   N   000  0000003e  DRG16RELEASEPS             exported
- 0028  FW   N   000  00000044  DRG16VERIFYRMF             exported
- 0014  FW   N   000  00000036  DRG16QUERYDRAGITEMCOUNT    exported
- 0026  FW   N   000  00000042  DRG16SETDRAGITEM           exported
- 0030  FW   N   000  00000046  DRG16VERIFYTYPE            exported
- 0025  FW   N   000  00000041  DRG16SETDRAGIMAGE          exported
- 0002  FW   N   000  0000002a  DRG16ADDSTRHANDLE          exported
- 0008  FW   N   000  00000030  DRG16FREEDRAGINFO          exported
- 0012  FW   N   000  00000034  DRG16PUSHDRAGINFO          exported
- 0018  FW   N   000  0000003a  DRG16QUERYSTRNAME          exported
- 0003  FW   N   000  0000002b  DRG16ALLOCDRAGINFO         exported
- 0013  FW   N   000  00000035  DRG16QUERYDRAGITEM         exported
- 0031  FW   N   000  00000047  DRG16VERIFYTYPESET         exported
- 0005  FW   N   000  0000002d  DRG16DELETEDRAGINFOSTRHANDLES  exported
- 0020  FW   N   000  0000003c  DRG16QUERYTRUETYPE         exported
- 0007  FW   N   000  0000002f  DRG16DRAG                  exported
- 0001  FW   N   000  00000029  DRG16ACCESSDRAGINFO        exported
- 0024  FW   N   000  00000040  DRG16SETDRAGPOINTER        exported
- 0010  FW   N   000  00000032  DRG16GETPS                 exported
- 0006  FW   N   000  0000002e  DRG16DELETESTRHANDLE       exported
- 0029  FW   N   000  00000045  DRG16VERIFYTRUETYPE        exported
- 0023  FW   N   000  0000003f  DRG16SENDTRANSFERMSG       exported
- 0027  FW   N   000  00000043  DRG16VERIFYNATIVERMF       exported
- 0019  FW   N   000  0000003b  DRG16QUERYSTRNAMELEN       exported
- 0016  FW   N   000  00000038  DRG16QUERYNATIVERMF        exported
- 0011  FW   N   000  00000033  DRG16POSTTRANSFERMSG       exported
+ 0009  FW   N   000  00000000  DRG16FREEDRAGTRANSFER      forwarded to PMCTLS.49
+ 0015  FW   N   000  00000000  DRG16QUERYDRAGITEMPTR      forwarded to PMCTLS.55
+ 0021  FW   N   000  00000000  DRG16QUERYTRUETYPELEN      forwarded to PMCTLS.61
+ 0004  FW   N   000  00000000  DRG16ALLOCDRAGTRANSFER     forwarded to PMCTLS.44
+ 0017  FW   N   000  00000000  DRG16QUERYNATIVERMFLEN     forwarded to PMCTLS.57
+ 0064  FW   N   000  00000000  DRG16ACCEPTDROPPEDFILES    forwarded to PMCTLS.73
+ 0063  FW   N   000  00000000  DRG16DRAGFILES             forwarded to PMCTLS.72
+ 0022  FW   N   000  00000000  DRG16RELEASEPS             forwarded to PMCTLS.62
+ 0028  FW   N   000  00000000  DRG16VERIFYRMF             forwarded to PMCTLS.68
+ 0014  FW   N   000  00000000  DRG16QUERYDRAGITEMCOUNT    forwarded to PMCTLS.54
+ 0026  FW   N   000  00000000  DRG16SETDRAGITEM           forwarded to PMCTLS.66
+ 0030  FW   N   000  00000000  DRG16VERIFYTYPE            forwarded to PMCTLS.70
+ 0025  FW   N   000  00000000  DRG16SETDRAGIMAGE          forwarded to PMCTLS.65
+ 0002  FW   N   000  00000000  DRG16ADDSTRHANDLE          forwarded to PMCTLS.42
+ 0008  FW   N   000  00000000  DRG16FREEDRAGINFO          forwarded to PMCTLS.48
+ 0012  FW   N   000  00000000  DRG16PUSHDRAGINFO          forwarded to PMCTLS.52
+ 0018  FW   N   000  00000000  DRG16QUERYSTRNAME          forwarded to PMCTLS.58
+ 0003  FW   N   000  00000000  DRG16ALLOCDRAGINFO         forwarded to PMCTLS.43
+ 0013  FW   N   000  00000000  DRG16QUERYDRAGITEM         forwarded to PMCTLS.53
+ 0031  FW   N   000  00000000  DRG16VERIFYTYPESET         forwarded to PMCTLS.71
+ 0005  FW   N   000  00000000  DRG16DELETEDRAGINFOSTRHANDLES  forwarded to PMCTLS.45
+ 0020  FW   N   000  00000000  DRG16QUERYTRUETYPE         forwarded to PMCTLS.60
+ 0007  FW   N   000  00000000  DRG16DRAG                  forwarded to PMCTLS.47
+ 0001  FW   N   000  00000000  DRG16ACCESSDRAGINFO        forwarded to PMCTLS.41
+ 0024  FW   N   000  00000000  DRG16SETDRAGPOINTER        forwarded to PMCTLS.64
+ 0010  FW   N   000  00000000  DRG16GETPS                 forwarded to PMCTLS.50
+ 0006  FW   N   000  00000000  DRG16DELETESTRHANDLE       forwarded to PMCTLS.46
+ 0029  FW   N   000  00000000  DRG16VERIFYTRUETYPE        forwarded to PMCTLS.69
+ 0023  FW   N   000  00000000  DRG16SENDTRANSFERMSG       forwarded to PMCTLS.63
+ 0027  FW   N   000  00000000  DRG16VERIFYNATIVERMF       forwarded to PMCTLS.67
+ 0019  FW   N   000  00000000  DRG16QUERYSTRNAMELEN       forwarded to PMCTLS.59
+ 0016  FW   N   000  00000000  DRG16QUERYNATIVERMF        forwarded to PMCTLS.56
+ 0011  FW   N   000  00000000  DRG16POSTTRANSFERMSG       forwarded to PMCTLS.51
 
 Done
 ******************  c:\os2\dll\PMEX.DLL
@@ -9707,84 +9716,84 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0062  FW   N   000  000013b9  GRE32ENTRY2                exported
- 0063  FW   N   000  000013ba  GRE32ENTRY3                exported
- 0064  FW   N   000  000013bb  GRE32ENTRY4                exported
- 0065  FW   N   000  000013bc  GRE32ENTRY5                exported
- 0066  FW   N   000  000013bd  GRE32ENTRY6                exported
- 0067  FW   N   000  000013be  GRE32ENTRY7                exported
- 0070  FW   N   000  000013b8  GRE32ENTRY10               exported
- 0068  FW   N   000  000013bf  GRE32ENTRY8                exported
- 0069  FW   N   000  000013c0  GRE32ENTRY9                exported
- 0041  FW   N   000  00001554  POSTESCAPE32               exported
- 0101  FW   N   000  0000080c  SSALLOCHUGE                exported
- 0103  FW   N   000  0000080e  SSFLUSHSEGS                exported
- 0401  FW   N   000  000013e8  RAMSEMCLEAR32              exported
- 0403  FW   N   000  00000810  RAMSEMCLEAR16              exported
- 0004  FW   N   000  000007f4  GREINITIALIZE              exported
- 0200  FW   N   000  00000faa  ENABLE_CALL_16             exported
- 0030  FW   N   000  000007fe  GETDRIVERINFO              exported
- 0031  FW   N   000  000007ff  SETDRIVERINFO              exported
- 0003  FW   N   000  000007f3  INNERGREENTRY              exported
- 0213  FW   N   000  00000fa3  DISPATCH16GATE3            exported
- 0042  FW   N   000  00000802  PMWINGREENTRY2             exported
- 0043  FW   N   000  00000803  PMWINGREENTRY3             exported
- 0214  FW   N   000  00000fa4  DISPATCH16GATE4            exported
- 0044  FW   N   000  00000804  PMWINGREENTRY4             exported
- 0045  FW   N   000  00000805  PMWINGREENTRY5             exported
- 0215  FW   N   000  00000fa5  DISPATCH16GATE5            exported
- 0046  FW   N   000  00000806  PMWINGREENTRY6             exported
- 0047  FW   N   000  00000807  PMWINGREENTRY7             exported
- 0216  FW   N   000  00000fa6  DISPATCH16GATE6            exported
- 0048  FW   N   000  00000808  PMWINGREENTRY8             exported
- 0049  FW   N   000  00000809  PMWINGREENTRY9             exported
- 0217  FW   N   000  00000fa7  DISPATCH16GATE7            exported
- 0220  FW   N   000  00000fa2  DISPATCH16GATE10           exported
- 0218  FW   N   000  00000fa8  DISPATCH16GATE8            exported
- 0219  FW   N   000  00000fa9  DISPATCH16GATE9            exported
- 0201  FW   N   000  00000fa0  DEVMODE_CALL_16            exported
- 0210  FW   N   000  00000fa1  DEVNAME_CALL_16            exported
- 0400  FW   N   000  000013e9  RAMSEMREQUEST32            exported
- 0402  FW   N   000  0000080f  RAMSEMREQUEST16            exported
- 0037  FW   N   000  000013b6  GETDRIVERINFO32            exported
- 0038  FW   N   000  000013ea  SETDRIVERINFO32            exported
- 0050  FW   N   000  0000080a  PMWINGREENTRY10            exported
- 0203  FW   N   000  00000faf  PFN4R2                     exported
- 0204  FW   N   000  00000fb0  PFN5R2                     exported
- 0205  FW   N   000  00000fb1  PFN6R2                     exported
- 0206  FW   N   000  00000fb2  PFN7R2                     exported
- 0207  FW   N   000  00000fb3  PFN8R2                     exported
- 0208  FW   N   000  00000fb4  PFN9R2                     exported
- 0072  FW   N   000  000013c4  INNERGRE32ENTRY2           exported
- 0073  FW   N   000  000013c5  INNERGRE32ENTRY3           exported
- 0074  FW   N   000  000013c6  INNERGRE32ENTRY4           exported
- 0075  FW   N   000  000013c7  INNERGRE32ENTRY5           exported
- 0076  FW   N   000  000013c8  INNERGRE32ENTRY6           exported
- 0077  FW   N   000  000013c9  INNERGRE32ENTRY7           exported
- 0078  FW   N   000  000013ca  INNERGRE32ENTRY8           exported
- 0079  FW   N   000  000013cb  INNERGRE32ENTRY9           exported
- 0080  FW   N   000  000013c3  INNERGRE32ENTRY10          exported
- 0501  FW   N   000  000017d4  GRENLS                     exported
- 0032  FW   N   000  00000800  POSTDEVICEMODES            exported
- 0510  FW   N   000  000013f4  SETDEVICESURFACE           exported
- 0202  FW   N   000  00000fb5  DELETEBITMAP16CALL         exported
- 0209  FW   N   000  00000fae  PFN10R2                    exported
- 0039  FW   N   000  000013d1  POSTDEVICEMODES32          exported
- 0034  FW   N   000  00000801  BITMAPLIMITWARNING         exported
- 0012  FW   N   000  000007f5  GREENTRY2                  exported
- 0013  FW   N   000  000007f6  GREENTRY3                  exported
- 0014  FW   N   000  000007f7  GREENTRY4                  exported
- 0015  FW   N   000  000007f8  GREENTRY5                  exported
- 0016  FW   N   000  000007f9  GREENTRY6                  exported
- 0017  FW   N   000  000007fa  GREENTRY7                  exported
- 0018  FW   N   000  000007fb  GREENTRY8                  exported
- 0019  FW   N   000  000007fc  GREENTRY9                  exported
- 0107  FW   N   000  000013f1  SSFREEMEM                  exported
- 0102  FW   N   000  0000080d  SSFREESEG                  exported
- 0020  FW   N   000  000007fd  GREENTRY10                 exported
- 0100  FW   N   000  0000080b  SSALLOCSEG                 exported
- 0106  FW   N   000  000013f0  SSALLOCMEM                 exported
- 0500  FW   N   000  00001838  GREMEMPTRS                 exported
+ 0062  FW   N   000  00000000  GRE32ENTRY2                forwarded to PMMERGE.5049
+ 0063  FW   N   000  00000000  GRE32ENTRY3                forwarded to PMMERGE.5050
+ 0064  FW   N   000  00000000  GRE32ENTRY4                forwarded to PMMERGE.5051
+ 0065  FW   N   000  00000000  GRE32ENTRY5                forwarded to PMMERGE.5052
+ 0066  FW   N   000  00000000  GRE32ENTRY6                forwarded to PMMERGE.5053
+ 0067  FW   N   000  00000000  GRE32ENTRY7                forwarded to PMMERGE.5054
+ 0070  FW   N   000  00000000  GRE32ENTRY10               forwarded to PMMERGE.5048
+ 0068  FW   N   000  00000000  GRE32ENTRY8                forwarded to PMMERGE.5055
+ 0069  FW   N   000  00000000  GRE32ENTRY9                forwarded to PMMERGE.5056
+ 0041  FW   N   000  00000000  POSTESCAPE32               forwarded to PMMERGE.5460
+ 0101  FW   N   000  00000000  SSALLOCHUGE                forwarded to PMMERGE.2060
+ 0103  FW   N   000  00000000  SSFLUSHSEGS                forwarded to PMMERGE.2062
+ 0401  FW   N   000  00000000  RAMSEMCLEAR32              forwarded to PMMERGE.5096
+ 0403  FW   N   000  00000000  RAMSEMCLEAR16              forwarded to PMMERGE.2064
+ 0004  FW   N   000  00000000  GREINITIALIZE              forwarded to PMMERGE.2036
+ 0200  FW   N   000  00000000  ENABLE_CALL_16             forwarded to PMMERGE.4010
+ 0030  FW   N   000  00000000  GETDRIVERINFO              forwarded to PMMERGE.2046
+ 0031  FW   N   000  00000000  SETDRIVERINFO              forwarded to PMMERGE.2047
+ 0003  FW   N   000  00000000  INNERGREENTRY              forwarded to PMMERGE.2035
+ 0213  FW   N   000  00000000  DISPATCH16GATE3            forwarded to PMMERGE.4003
+ 0042  FW   N   000  00000000  PMWINGREENTRY2             forwarded to PMMERGE.2050
+ 0043  FW   N   000  00000000  PMWINGREENTRY3             forwarded to PMMERGE.2051
+ 0214  FW   N   000  00000000  DISPATCH16GATE4            forwarded to PMMERGE.4004
+ 0044  FW   N   000  00000000  PMWINGREENTRY4             forwarded to PMMERGE.2052
+ 0045  FW   N   000  00000000  PMWINGREENTRY5             forwarded to PMMERGE.2053
+ 0215  FW   N   000  00000000  DISPATCH16GATE5            forwarded to PMMERGE.4005
+ 0046  FW   N   000  00000000  PMWINGREENTRY6             forwarded to PMMERGE.2054
+ 0047  FW   N   000  00000000  PMWINGREENTRY7             forwarded to PMMERGE.2055
+ 0216  FW   N   000  00000000  DISPATCH16GATE6            forwarded to PMMERGE.4006
+ 0048  FW   N   000  00000000  PMWINGREENTRY8             forwarded to PMMERGE.2056
+ 0049  FW   N   000  00000000  PMWINGREENTRY9             forwarded to PMMERGE.2057
+ 0217  FW   N   000  00000000  DISPATCH16GATE7            forwarded to PMMERGE.4007
+ 0220  FW   N   000  00000000  DISPATCH16GATE10           forwarded to PMMERGE.4002
+ 0218  FW   N   000  00000000  DISPATCH16GATE8            forwarded to PMMERGE.4008
+ 0219  FW   N   000  00000000  DISPATCH16GATE9            forwarded to PMMERGE.4009
+ 0201  FW   N   000  00000000  DEVMODE_CALL_16            forwarded to PMMERGE.4000
+ 0210  FW   N   000  00000000  DEVNAME_CALL_16            forwarded to PMMERGE.4001
+ 0400  FW   N   000  00000000  RAMSEMREQUEST32            forwarded to PMMERGE.5097
+ 0402  FW   N   000  00000000  RAMSEMREQUEST16            forwarded to PMMERGE.2063
+ 0037  FW   N   000  00000000  GETDRIVERINFO32            forwarded to PMMERGE.5046
+ 0038  FW   N   000  00000000  SETDRIVERINFO32            forwarded to PMMERGE.5098
+ 0050  FW   N   000  00000000  PMWINGREENTRY10            forwarded to PMMERGE.2058
+ 0203  FW   N   000  00000000  PFN4R2                     forwarded to PMMERGE.4015
+ 0204  FW   N   000  00000000  PFN5R2                     forwarded to PMMERGE.4016
+ 0205  FW   N   000  00000000  PFN6R2                     forwarded to PMMERGE.4017
+ 0206  FW   N   000  00000000  PFN7R2                     forwarded to PMMERGE.4018
+ 0207  FW   N   000  00000000  PFN8R2                     forwarded to PMMERGE.4019
+ 0208  FW   N   000  00000000  PFN9R2                     forwarded to PMMERGE.4020
+ 0072  FW   N   000  00000000  INNERGRE32ENTRY2           forwarded to PMMERGE.5060
+ 0073  FW   N   000  00000000  INNERGRE32ENTRY3           forwarded to PMMERGE.5061
+ 0074  FW   N   000  00000000  INNERGRE32ENTRY4           forwarded to PMMERGE.5062
+ 0075  FW   N   000  00000000  INNERGRE32ENTRY5           forwarded to PMMERGE.5063
+ 0076  FW   N   000  00000000  INNERGRE32ENTRY6           forwarded to PMMERGE.5064
+ 0077  FW   N   000  00000000  INNERGRE32ENTRY7           forwarded to PMMERGE.5065
+ 0078  FW   N   000  00000000  INNERGRE32ENTRY8           forwarded to PMMERGE.5066
+ 0079  FW   N   000  00000000  INNERGRE32ENTRY9           forwarded to PMMERGE.5067
+ 0080  FW   N   000  00000000  INNERGRE32ENTRY10          forwarded to PMMERGE.5059
+ 0501  FW   N   000  00000000  GRENLS                     forwarded to PMMERGE.6100
+ 0032  FW   N   000  00000000  POSTDEVICEMODES            forwarded to PMMERGE.2048
+ 0510  FW   N   000  00000000  SETDEVICESURFACE           forwarded to PMMERGE.5108
+ 0202  FW   N   000  00000000  DELETEBITMAP16CALL         forwarded to PMMERGE.4021
+ 0209  FW   N   000  00000000  PFN10R2                    forwarded to PMMERGE.4014
+ 0039  FW   N   000  00000000  POSTDEVICEMODES32          forwarded to PMMERGE.5073
+ 0034  FW   N   000  00000000  BITMAPLIMITWARNING         forwarded to PMMERGE.2049
+ 0012  FW   N   000  00000000  GREENTRY2                  forwarded to PMMERGE.2037
+ 0013  FW   N   000  00000000  GREENTRY3                  forwarded to PMMERGE.2038
+ 0014  FW   N   000  00000000  GREENTRY4                  forwarded to PMMERGE.2039
+ 0015  FW   N   000  00000000  GREENTRY5                  forwarded to PMMERGE.2040
+ 0016  FW   N   000  00000000  GREENTRY6                  forwarded to PMMERGE.2041
+ 0017  FW   N   000  00000000  GREENTRY7                  forwarded to PMMERGE.2042
+ 0018  FW   N   000  00000000  GREENTRY8                  forwarded to PMMERGE.2043
+ 0019  FW   N   000  00000000  GREENTRY9                  forwarded to PMMERGE.2044
+ 0107  FW   N   000  00000000  SSFREEMEM                  forwarded to PMMERGE.5105
+ 0102  FW   N   000  00000000  SSFREESEG                  forwarded to PMMERGE.2061
+ 0020  FW   N   000  00000000  GREENTRY10                 forwarded to PMMERGE.2045
+ 0100  FW   N   000  00000000  SSALLOCSEG                 forwarded to PMMERGE.2059
+ 0106  FW   N   000  00000000  SSALLOCMEM                 forwarded to PMMERGE.5104
+ 0500  FW   N   000  00000000  GREMEMPTRS                 forwarded to PMMERGE.6200
 
 Done
 ******************  c:\os2\dll\pmi1002.dll
@@ -9983,6 +9992,7 @@ Number of memory pages:         0x0001a8 (424)
 Initial CS:EIP:                 object 4  offset 0x003e7c
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          12
+Extra heap allocation:          0x000024 (36) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -10519,9 +10529,9 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0001  FW   N   000  0000001f  MLE_INITIALIZE             exported
- 0002  FW   N   000  00000020  MULTILINEEDITPROC          exported
- 0003  FW   N   000  00000021  BDMULTILINEEDITPROC        exported
+ 0001  FW   N   000  00000000  MLE_INITIALIZE             forwarded to PMCTLS.31
+ 0002  FW   N   000  00000000  MULTILINEEDITPROC          forwarded to PMCTLS.32
+ 0003  FW   N   000  00000000  BDMULTILINEEDITPROC        forwarded to PMCTLS.33
 
 Done
 ******************  c:\os2\dll\PMMRGRES.DLL
@@ -10604,6 +10614,7 @@ Number of memory pages:         0x000013 (19)
 Initial CS:EIP:                 object 4  offset 00000000
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          1
+Extra heap allocation:          0x002710 (10000) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -10640,6 +10651,7 @@ Number of memory pages:         0x00000d (13)
 Initial CS:EIP:                 object 1  offset 0x0061ec
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          3
+Extra heap allocation:          0x002000 (8192) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -10696,151 +10708,151 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0010  FW   N   000  00000bc1  SHLUNLOADPUBLICFONTS       exported
- 0064  FW   N   000  00000bc3  SHPUNLOCKPROGRAMLIST       exported
- 0049  FW   N   000  00000c0f  WINCHANGESWITCHENTRY       exported
- 0024  FW   N   000  00000c75  WINQUERYFILEEXTOPTS        exported
- 0101  FW   N   000  000013dd  PRF32QUERYPROFILESIZE      exported
- 0047  FW   N   000  00000c82  WINQUERYSESSIONTITLE       exported
- 0066  FW   N   000  00000c88  WINQUERYTASKSIZEPOS        exported
- 0058  FW   N   000  000007eb  PRFQUERYPROGRAMHANDLE      exported
- 0068  FW   N   000  00000ca0  WINREMOVESWITCHENTRY       exported
- 0033  FW   N   000  000007dc  PRFQUERYPROFILESTRING      exported
- 0034  FW   N   000  000007dd  PRFWRITEPROFILESTRING      exported
- 0003  FW   N   000  000007d2  WINQUERYPROFILESTRING      exported
- 0004  FW   N   000  000007d3  WINWRITEPROFILESTRING      exported
- 0054  FW   N   000  000007e9  PRFQUERYPROGRAMTITLES      exported
- 0124  FW   N   000  000014a6  WIN32QUERYSWITCHENTRY      exported
- 0016  FW   N   000  00000c7d  WINQUERYPROGRAMTITLES      exported
- 0127  FW   N   000  000014af  WIN32QUERYTASKSIZEPOS      exported
- 0123  FW   N   000  00001402  WIN32CHANGESWITCHENTRY     exported
- 0129  FW   N   000  000014cc  WIN32REMOVESWITCHENTRY     exported
- 0121  FW   N   000  00001414  WIN32CREATESWITCHENTRY     exported
- 0125  FW   N   000  000014a7  WIN32QUERYSWITCHHANDLE     exported
- 0089  FW   N   000  00000bc5  STARTSYSTEMEXECUTABLES     exported
- 0099  FW   N   000  00000ced  WINSETTITLEANDHWNDICON     exported
- 0078  FW   N   000  00000cdc  WINSWITCHTOTASKMANAGER     exported
- 0122  FW   N   000  000014a5  WIN32QUERYSESSIONTITLE     exported
- 0100  FW   N   000  0000183a  SHELLWINDOW                exported
- 0093  FW   N   000  00000cc7  WINSETTITLE                exported
- 0201  FW   N   000  00000cd1  WINSTARTAPP                exported
- 0119  FW   N   000  00001509  WIN32STARTAPP              exported
- 0050  FW   N   000  000007e5  PRFADDPROGRAM              exported
- 0152  FW   N   000  000013f2  START32SYSTEMEXECUTABLES   exported
- 0012  FW   N   000  00000c07  WINADDPROGRAM              exported
- 0073  FW   N   000  00000c2c  WINENDPROGRAM              exported
- 0212  FW   N   000  000013ee  SHPPISHUTDOWN              exported
- 0091  FW   N   000  00000c61  WINNOSHUTDOWN              exported
- 0083  FW   N   000  00000c2d  WINENDSESSION              exported
- 0019  FW   N   000  00000c09  WINADDTOGROUP              exported
- 0085  FW   N   000  00000cc3  WINSETSWENTRY              exported
- 0062  FW   N   000  000007ee  SHEPROFILEHOOK             exported
- 0112  FW   N   000  000013e0  PRF32QUERYPROGRAMHANDLE    exported
- 0055  FW   N   000  000007ea  PRFCREATEGROUP             exported
- 0038  FW   N   000  000007e1  PRFOPENPROFILE             exported
- 0116  FW   N   000  000013e5  PRF32WRITEPROFILESTRING    exported
- 0017  FW   N   000  00000c16  WINCREATEGROUP             exported
- 0028  FW   N   000  000007d8  PMEXECREGISTER             exported
- 0115  FW   N   000  000013de  PRF32QUERYPROFILESTRING    exported
- 0208  FW   N   000  00000c44  WINHAPPFROMPID             exported
- 0074  FW   N   000  00000cd3  WINSTOPPROGRAM             exported
- 0113  FW   N   000  000013e1  PRF32QUERYPROGRAMTITLES    exported
- 0094  FW   N   000  00000c12  WINCPLREGISTER             exported
- 0070  FW   N   000  00000cd9  WINSWITCHPROGRAMREGISTER   exported
- 0059  FW   N   000  000007ec  PRFQUERYPROGRAMCATEGORY    exported
- 0011  FW   N   000  00000cd5  WINSTPREGISTER             exported
- 0082  FW   N   000  00000c47  WININITSESSION             exported
- 0084  FW   N   000  00000c49  WININITSWENTRY             exported
- 0132  FW   N   000  000013df  PRF32QUERYPROGRAMCATEGORY  exported
- 0153  FW   N   000  000013cd  PM32EXECREGISTER           exported
- 0213  FW   N   000  000007f1  SHPPI16SHUTDOWN            exported
- 0109  FW   N   000  000013d2  PRF32ADDPROGRAM            exported
- 0079  FW   N   000  00000bb9  FNBADAPPDLGPROC            exported
- 0001  FW   N   000  000007d0  SHEPIINITIALISE            exported
- 0157  FW   N   000  00001432  WIN32ENDPROGRAM            exported
- 0077  FW   N   000  00000bbb  LPFNICONWNDPROC            exported
- 0154  FW   N   000  0000144e  WIN32HAPPFROMPID           exported
- 0156  FW   N   000  00001510  WIN32SWITCHPROGRAMREGISTER  exported
- 0030  FW   N   000  00000bbf  SHEUPDATEINIFILE           exported
- 0031  FW   N   000  000007da  SHECONVERT190PROGRAMLISTTO300  exported
- 0105  FW   N   000  000013d6  PRF32CREATEGROUP           exported
- 0211  FW   N   000  000007f0  SHPPI16LOCKINIFILE         exported
- 0102  FW   N   000  000013d8  PRF32OPENPROFILE           exported
- 0160  FW   N   000  00000c0d  WINCANTERMINATE            exported
- 0052  FW   N   000  000007e7  PRFCHANGEPROGRAM           exported
- 0039  FW   N   000  000007e2  PRFCLOSEPROFILE            exported
- 0043  FW   N   000  000007e4  PRFQUERYPROFILE            exported
- 0098  FW   N   000  00001537  WIN32NOSHUTDOWN            exported
- 0018  FW   N   000  00000c46  WININITIALIZEPL            exported
- 0014  FW   N   000  00000c0e  WINCHANGEPROGRAM           exported
- 0081  FW   N   000  0000152d  WINPROCESSHOTKEY           exported
- 0130  FW   N   000  00001515  WIN32TERMINATEAPP          exported
- 0103  FW   N   000  000013d5  PRF32CLOSEPROFILE          exported
- 0045  FW   N   000  00000cdf  WINTERMINATEAPP            exported
- 0087  FW   N   000  00000cb5  WINSETEXTIDFOCUS           exported
- 0051  FW   N   000  000007e6  PRFREMOVEPROGRAM           exported
- 0210  FW   N   000  000013ed  SHPPILOCKINIFILE           exported
- 0076  FW   N   000  00000bbc  LPFNSHELLWNDPROC           exported
- 0013  FW   N   000  00000c9f  WINREMOVEPROGRAM           exported
- 0060  FW   N   000  000007ed  PRFDESTROYGROUP            exported
- 0009  FW   N   000  00000cb6  WINSETFGNDWINDOW           exported
- 0044  FW   N   000  00000c4b  WININSTSTARTAPP            exported
- 0106  FW   N   000  000013d7  PRF32DESTROYGROUP          exported
- 0023  FW   N   000  00000c21  WINDESTROYGROUP            exported
- 0029  FW   N   000  000007d9  SHEPIINITINIFILES          exported
- 0107  FW   N   000  000013da  PRF32QUERYPROFILE          exported
- 0025  FW   N   000  00000cb7  WINSETFILEEXTOPTS          exported
- 0095  FW   N   000  00000c63  WINPMFILEREGISTER          exported
- 0110  FW   N   000  000013d3  PRF32CHANGEPROGRAM         exported
- 0048  FW   N   000  00000c08  WINADDSWITCHENTRY          exported
- 0088  FW   N   000  00000bbe  SHESYSTEMSHUTDOWN          exported
- 0065  FW   N   000  00000c89  WINQUERYTASKTITLE          exported
- 0104  FW   N   000  000013e2  PRF32REMOVEPROGRAM         exported
- 0008  FW   N   000  00000c48  WININITSESSIONMGR          exported
- 0090  FW   N   000  00000bc0  SHLLOADPUBLICFONTS         exported
- 0209  FW   N   000  00000c45  WINHSWITCHFROMHAPP         exported
- 0063  FW   N   000  00000bc2  SHPLOCKPROGRAMLIST         exported
- 0053  FW   N   000  000007e8  PRFQUERYDEFINITION         exported
- 0097  FW   N   000  00000cc8  WINSETTITLEANDICON         exported
- 0015  FW   N   000  00000c6f  WINQUERYDEFINITION         exported
- 0032  FW   N   000  000007db  PRFQUERYPROFILEINT         exported
- 0002  FW   N   000  000007d1  WINQUERYPROFILEINT         exported
- 0020  FW   N   000  00000c7f  WINQUERYPROGRAMUSE         exported
- 0027  FW   N   000  000007d7  PRFCHANGEWRITETHRU         exported
- 0069  FW   N   000  00000cdb  WINSWITCHTOPROGRAM         exported
- 0067  FW   N   000  00000c86  WINQUERYSWITCHLIST         exported
- 0021  FW   N   000  00000c9d  WINREMOVEFROMGROUP         exported
- 0042  FW   N   000  000007e3  PRFRESET                   exported
- 0086  FW   N   000  00000c74  WINQUERYEXTIDFOCUS         exported
- 0022  FW   N   000  00000bc4  STARTSTARTUPDOTCMD         exported
- 0080  FW   N   000  00000cda  WINSWITCHTOPROGRAM2        exported
- 0134  FW   N   000  000013eb  SHE32PIINITINIFILES        exported
- 0108  FW   N   000  000013e3  PRF32RESET                 exported
- 0120  FW   N   000  000013f8  WIN32ADDSWITCHENTRY        exported
- 0133  FW   N   000  000013d4  PRF32CHANGEWRITETHRU       exported
- 0036  FW   N   000  000007df  PRFQUERYPROFILEDATA        exported
- 0037  FW   N   000  000007e0  PRFWRITEPROFILEDATA        exported
- 0155  FW   N   000  0000144f  WIN32HSWITCHFROMHAPP       exported
- 0006  FW   N   000  000007d5  WINQUERYPROFILEDATA        exported
- 0007  FW   N   000  000007d6  WINWRITEPROFILEDATA        exported
- 0111  FW   N   000  000013d9  PRF32QUERYDEFINITION       exported
- 0092  FW   N   000  000007ef  SHEINITIALIZEINIFILE       exported
- 0096  FW   N   000  00000bbd  SHESTARTLONGPROGRAM        exported
- 0035  FW   N   000  000007de  PRFQUERYPROFILESIZE        exported
- 0131  FW   N   000  00001511  WIN32SWITCHTOPROGRAM       exported
- 0151  FW   N   000  000013ec  SHE32SYSTEMSHUTDOWN        exported
- 0118  FW   N   000  000013e4  PRF32WRITEPROFILEDATA      exported
- 0114  FW   N   000  000013dc  PRF32QUERYPROFILEINT       exported
- 0005  FW   N   000  000007d4  WINQUERYPROFILESIZE        exported
- 0128  FW   N   000  000014b0  WIN32QUERYTASKTITLE        exported
- 0026  FW   N   000  00000c7e  WINQUERYPROGRAMTYPE        exported
- 0057  FW   N   000  00000c85  WINQUERYSWITCHHANDLE       exported
- 0158  FW   N   000  00001512  WIN32SWITCHTOPROGRAM2      exported
- 0117  FW   N   000  000013db  PRF32QUERYPROFILEDATA      exported
- 0075  FW   N   000  00000c2e  WINENDWINDOWSESSION        exported
- 0046  FW   N   000  00000c18  WINCREATESWITCHENTRY       exported
- 0126  FW   N   000  000014a8  WIN32QUERYSWITCHLIST       exported
- 0056  FW   N   000  00000c84  WINQUERYSWITCHENTRY        exported
+ 0010  FW   N   000  00000000  SHLUNLOADPUBLICFONTS       forwarded to PMMERGE.3009
+ 0064  FW   N   000  00000000  SHPUNLOCKPROGRAMLIST       forwarded to PMMERGE.3011
+ 0049  FW   N   000  00000000  WINCHANGESWITCHENTRY       forwarded to PMMERGE.3087
+ 0024  FW   N   000  00000000  WINQUERYFILEEXTOPTS        forwarded to PMMERGE.3189
+ 0101  FW   N   000  00000000  PRF32QUERYPROFILESIZE      forwarded to PMMERGE.5085
+ 0047  FW   N   000  00000000  WINQUERYSESSIONTITLE       forwarded to PMMERGE.3202
+ 0066  FW   N   000  00000000  WINQUERYTASKSIZEPOS        forwarded to PMMERGE.3208
+ 0058  FW   N   000  00000000  PRFQUERYPROGRAMHANDLE      forwarded to PMMERGE.2027
+ 0068  FW   N   000  00000000  WINREMOVESWITCHENTRY       forwarded to PMMERGE.3232
+ 0033  FW   N   000  00000000  PRFQUERYPROFILESTRING      forwarded to PMMERGE.2012
+ 0034  FW   N   000  00000000  PRFWRITEPROFILESTRING      forwarded to PMMERGE.2013
+ 0003  FW   N   000  00000000  WINQUERYPROFILESTRING      forwarded to PMMERGE.2002
+ 0004  FW   N   000  00000000  WINWRITEPROFILESTRING      forwarded to PMMERGE.2003
+ 0054  FW   N   000  00000000  PRFQUERYPROGRAMTITLES      forwarded to PMMERGE.2025
+ 0124  FW   N   000  00000000  WIN32QUERYSWITCHENTRY      forwarded to PMMERGE.5286
+ 0016  FW   N   000  00000000  WINQUERYPROGRAMTITLES      forwarded to PMMERGE.3197
+ 0127  FW   N   000  00000000  WIN32QUERYTASKSIZEPOS      forwarded to PMMERGE.5295
+ 0123  FW   N   000  00000000  WIN32CHANGESWITCHENTRY     forwarded to PMMERGE.5122
+ 0129  FW   N   000  00000000  WIN32REMOVESWITCHENTRY     forwarded to PMMERGE.5324
+ 0121  FW   N   000  00000000  WIN32CREATESWITCHENTRY     forwarded to PMMERGE.5140
+ 0125  FW   N   000  00000000  WIN32QUERYSWITCHHANDLE     forwarded to PMMERGE.5287
+ 0089  FW   N   000  00000000  STARTSYSTEMEXECUTABLES     forwarded to PMMERGE.3013
+ 0099  FW   N   000  00000000  WINSETTITLEANDHWNDICON     forwarded to PMMERGE.3309
+ 0078  FW   N   000  00000000  WINSWITCHTOTASKMANAGER     forwarded to PMMERGE.3292
+ 0122  FW   N   000  00000000  WIN32QUERYSESSIONTITLE     forwarded to PMMERGE.5285
+ 0100  FW   N   000  00000000  SHELLWINDOW                forwarded to PMMERGE.6202
+ 0093  FW   N   000  00000000  WINSETTITLE                forwarded to PMMERGE.3271
+ 0201  FW   N   000  00000000  WINSTARTAPP                forwarded to PMMERGE.3281
+ 0119  FW   N   000  00000000  WIN32STARTAPP              forwarded to PMMERGE.5385
+ 0050  FW   N   000  00000000  PRFADDPROGRAM              forwarded to PMMERGE.2021
+ 0152  FW   N   000  00000000  START32SYSTEMEXECUTABLES   forwarded to PMMERGE.5106
+ 0012  FW   N   000  00000000  WINADDPROGRAM              forwarded to PMMERGE.3079
+ 0073  FW   N   000  00000000  WINENDPROGRAM              forwarded to PMMERGE.3116
+ 0212  FW   N   000  00000000  SHPPISHUTDOWN              forwarded to PMMERGE.5102
+ 0091  FW   N   000  00000000  WINNOSHUTDOWN              forwarded to PMMERGE.3169
+ 0083  FW   N   000  00000000  WINENDSESSION              forwarded to PMMERGE.3117
+ 0019  FW   N   000  00000000  WINADDTOGROUP              forwarded to PMMERGE.3081
+ 0085  FW   N   000  00000000  WINSETSWENTRY              forwarded to PMMERGE.3267
+ 0062  FW   N   000  00000000  SHEPROFILEHOOK             forwarded to PMMERGE.2030
+ 0112  FW   N   000  00000000  PRF32QUERYPROGRAMHANDLE    forwarded to PMMERGE.5088
+ 0055  FW   N   000  00000000  PRFCREATEGROUP             forwarded to PMMERGE.2026
+ 0038  FW   N   000  00000000  PRFOPENPROFILE             forwarded to PMMERGE.2017
+ 0116  FW   N   000  00000000  PRF32WRITEPROFILESTRING    forwarded to PMMERGE.5093
+ 0017  FW   N   000  00000000  WINCREATEGROUP             forwarded to PMMERGE.3094
+ 0028  FW   N   000  00000000  PMEXECREGISTER             forwarded to PMMERGE.2008
+ 0115  FW   N   000  00000000  PRF32QUERYPROFILESTRING    forwarded to PMMERGE.5086
+ 0208  FW   N   000  00000000  WINHAPPFROMPID             forwarded to PMMERGE.3140
+ 0074  FW   N   000  00000000  WINSTOPPROGRAM             forwarded to PMMERGE.3283
+ 0113  FW   N   000  00000000  PRF32QUERYPROGRAMTITLES    forwarded to PMMERGE.5089
+ 0094  FW   N   000  00000000  WINCPLREGISTER             forwarded to PMMERGE.3090
+ 0070  FW   N   000  00000000  WINSWITCHPROGRAMREGISTER   forwarded to PMMERGE.3289
+ 0059  FW   N   000  00000000  PRFQUERYPROGRAMCATEGORY    forwarded to PMMERGE.2028
+ 0011  FW   N   000  00000000  WINSTPREGISTER             forwarded to PMMERGE.3285
+ 0082  FW   N   000  00000000  WININITSESSION             forwarded to PMMERGE.3143
+ 0084  FW   N   000  00000000  WININITSWENTRY             forwarded to PMMERGE.3145
+ 0132  FW   N   000  00000000  PRF32QUERYPROGRAMCATEGORY  forwarded to PMMERGE.5087
+ 0153  FW   N   000  00000000  PM32EXECREGISTER           forwarded to PMMERGE.5069
+ 0213  FW   N   000  00000000  SHPPI16SHUTDOWN            forwarded to PMMERGE.2033
+ 0109  FW   N   000  00000000  PRF32ADDPROGRAM            forwarded to PMMERGE.5074
+ 0079  FW   N   000  00000000  FNBADAPPDLGPROC            forwarded to PMMERGE.3001
+ 0001  FW   N   000  00000000  SHEPIINITIALISE            forwarded to PMMERGE.2000
+ 0157  FW   N   000  00000000  WIN32ENDPROGRAM            forwarded to PMMERGE.5170
+ 0077  FW   N   000  00000000  LPFNICONWNDPROC            forwarded to PMMERGE.3003
+ 0154  FW   N   000  00000000  WIN32HAPPFROMPID           forwarded to PMMERGE.5198
+ 0156  FW   N   000  00000000  WIN32SWITCHPROGRAMREGISTER  forwarded to PMMERGE.5392
+ 0030  FW   N   000  00000000  SHEUPDATEINIFILE           forwarded to PMMERGE.3007
+ 0031  FW   N   000  00000000  SHECONVERT190PROGRAMLISTTO300  forwarded to PMMERGE.2010
+ 0105  FW   N   000  00000000  PRF32CREATEGROUP           forwarded to PMMERGE.5078
+ 0211  FW   N   000  00000000  SHPPI16LOCKINIFILE         forwarded to PMMERGE.2032
+ 0102  FW   N   000  00000000  PRF32OPENPROFILE           forwarded to PMMERGE.5080
+ 0160  FW   N   000  00000000  WINCANTERMINATE            forwarded to PMMERGE.3085
+ 0052  FW   N   000  00000000  PRFCHANGEPROGRAM           forwarded to PMMERGE.2023
+ 0039  FW   N   000  00000000  PRFCLOSEPROFILE            forwarded to PMMERGE.2018
+ 0043  FW   N   000  00000000  PRFQUERYPROFILE            forwarded to PMMERGE.2020
+ 0098  FW   N   000  00000000  WIN32NOSHUTDOWN            forwarded to PMMERGE.5431
+ 0018  FW   N   000  00000000  WININITIALIZEPL            forwarded to PMMERGE.3142
+ 0014  FW   N   000  00000000  WINCHANGEPROGRAM           forwarded to PMMERGE.3086
+ 0081  FW   N   000  00000000  WINPROCESSHOTKEY           forwarded to PMMERGE.5421
+ 0130  FW   N   000  00000000  WIN32TERMINATEAPP          forwarded to PMMERGE.5397
+ 0103  FW   N   000  00000000  PRF32CLOSEPROFILE          forwarded to PMMERGE.5077
+ 0045  FW   N   000  00000000  WINTERMINATEAPP            forwarded to PMMERGE.3295
+ 0087  FW   N   000  00000000  WINSETEXTIDFOCUS           forwarded to PMMERGE.3253
+ 0051  FW   N   000  00000000  PRFREMOVEPROGRAM           forwarded to PMMERGE.2022
+ 0210  FW   N   000  00000000  SHPPILOCKINIFILE           forwarded to PMMERGE.5101
+ 0076  FW   N   000  00000000  LPFNSHELLWNDPROC           forwarded to PMMERGE.3004
+ 0013  FW   N   000  00000000  WINREMOVEPROGRAM           forwarded to PMMERGE.3231
+ 0060  FW   N   000  00000000  PRFDESTROYGROUP            forwarded to PMMERGE.2029
+ 0009  FW   N   000  00000000  WINSETFGNDWINDOW           forwarded to PMMERGE.3254
+ 0044  FW   N   000  00000000  WININSTSTARTAPP            forwarded to PMMERGE.3147
+ 0106  FW   N   000  00000000  PRF32DESTROYGROUP          forwarded to PMMERGE.5079
+ 0023  FW   N   000  00000000  WINDESTROYGROUP            forwarded to PMMERGE.3105
+ 0029  FW   N   000  00000000  SHEPIINITINIFILES          forwarded to PMMERGE.2009
+ 0107  FW   N   000  00000000  PRF32QUERYPROFILE          forwarded to PMMERGE.5082
+ 0025  FW   N   000  00000000  WINSETFILEEXTOPTS          forwarded to PMMERGE.3255
+ 0095  FW   N   000  00000000  WINPMFILEREGISTER          forwarded to PMMERGE.3171
+ 0110  FW   N   000  00000000  PRF32CHANGEPROGRAM         forwarded to PMMERGE.5075
+ 0048  FW   N   000  00000000  WINADDSWITCHENTRY          forwarded to PMMERGE.3080
+ 0088  FW   N   000  00000000  SHESYSTEMSHUTDOWN          forwarded to PMMERGE.3006
+ 0065  FW   N   000  00000000  WINQUERYTASKTITLE          forwarded to PMMERGE.3209
+ 0104  FW   N   000  00000000  PRF32REMOVEPROGRAM         forwarded to PMMERGE.5090
+ 0008  FW   N   000  00000000  WININITSESSIONMGR          forwarded to PMMERGE.3144
+ 0090  FW   N   000  00000000  SHLLOADPUBLICFONTS         forwarded to PMMERGE.3008
+ 0209  FW   N   000  00000000  WINHSWITCHFROMHAPP         forwarded to PMMERGE.3141
+ 0063  FW   N   000  00000000  SHPLOCKPROGRAMLIST         forwarded to PMMERGE.3010
+ 0053  FW   N   000  00000000  PRFQUERYDEFINITION         forwarded to PMMERGE.2024
+ 0097  FW   N   000  00000000  WINSETTITLEANDICON         forwarded to PMMERGE.3272
+ 0015  FW   N   000  00000000  WINQUERYDEFINITION         forwarded to PMMERGE.3183
+ 0032  FW   N   000  00000000  PRFQUERYPROFILEINT         forwarded to PMMERGE.2011
+ 0002  FW   N   000  00000000  WINQUERYPROFILEINT         forwarded to PMMERGE.2001
+ 0020  FW   N   000  00000000  WINQUERYPROGRAMUSE         forwarded to PMMERGE.3199
+ 0027  FW   N   000  00000000  PRFCHANGEWRITETHRU         forwarded to PMMERGE.2007
+ 0069  FW   N   000  00000000  WINSWITCHTOPROGRAM         forwarded to PMMERGE.3291
+ 0067  FW   N   000  00000000  WINQUERYSWITCHLIST         forwarded to PMMERGE.3206
+ 0021  FW   N   000  00000000  WINREMOVEFROMGROUP         forwarded to PMMERGE.3229
+ 0042  FW   N   000  00000000  PRFRESET                   forwarded to PMMERGE.2019
+ 0086  FW   N   000  00000000  WINQUERYEXTIDFOCUS         forwarded to PMMERGE.3188
+ 0022  FW   N   000  00000000  STARTSTARTUPDOTCMD         forwarded to PMMERGE.3012
+ 0080  FW   N   000  00000000  WINSWITCHTOPROGRAM2        forwarded to PMMERGE.3290
+ 0134  FW   N   000  00000000  SHE32PIINITINIFILES        forwarded to PMMERGE.5099
+ 0108  FW   N   000  00000000  PRF32RESET                 forwarded to PMMERGE.5091
+ 0120  FW   N   000  00000000  WIN32ADDSWITCHENTRY        forwarded to PMMERGE.5112
+ 0133  FW   N   000  00000000  PRF32CHANGEWRITETHRU       forwarded to PMMERGE.5076
+ 0036  FW   N   000  00000000  PRFQUERYPROFILEDATA        forwarded to PMMERGE.2015
+ 0037  FW   N   000  00000000  PRFWRITEPROFILEDATA        forwarded to PMMERGE.2016
+ 0155  FW   N   000  00000000  WIN32HSWITCHFROMHAPP       forwarded to PMMERGE.5199
+ 0006  FW   N   000  00000000  WINQUERYPROFILEDATA        forwarded to PMMERGE.2005
+ 0007  FW   N   000  00000000  WINWRITEPROFILEDATA        forwarded to PMMERGE.2006
+ 0111  FW   N   000  00000000  PRF32QUERYDEFINITION       forwarded to PMMERGE.5081
+ 0092  FW   N   000  00000000  SHEINITIALIZEINIFILE       forwarded to PMMERGE.2031
+ 0096  FW   N   000  00000000  SHESTARTLONGPROGRAM        forwarded to PMMERGE.3005
+ 0035  FW   N   000  00000000  PRFQUERYPROFILESIZE        forwarded to PMMERGE.2014
+ 0131  FW   N   000  00000000  WIN32SWITCHTOPROGRAM       forwarded to PMMERGE.5393
+ 0151  FW   N   000  00000000  SHE32SYSTEMSHUTDOWN        forwarded to PMMERGE.5100
+ 0118  FW   N   000  00000000  PRF32WRITEPROFILEDATA      forwarded to PMMERGE.5092
+ 0114  FW   N   000  00000000  PRF32QUERYPROFILEINT       forwarded to PMMERGE.5084
+ 0005  FW   N   000  00000000  WINQUERYPROFILESIZE        forwarded to PMMERGE.2004
+ 0128  FW   N   000  00000000  WIN32QUERYTASKTITLE        forwarded to PMMERGE.5296
+ 0026  FW   N   000  00000000  WINQUERYPROGRAMTYPE        forwarded to PMMERGE.3198
+ 0057  FW   N   000  00000000  WINQUERYSWITCHHANDLE       forwarded to PMMERGE.3205
+ 0158  FW   N   000  00000000  WIN32SWITCHTOPROGRAM2      forwarded to PMMERGE.5394
+ 0117  FW   N   000  00000000  PRF32QUERYPROFILEDATA      forwarded to PMMERGE.5083
+ 0075  FW   N   000  00000000  WINENDWINDOWSESSION        forwarded to PMMERGE.3118
+ 0046  FW   N   000  00000000  WINCREATESWITCHENTRY       forwarded to PMMERGE.3096
+ 0126  FW   N   000  00000000  WIN32QUERYSWITCHLIST       forwarded to PMMERGE.5288
+ 0056  FW   N   000  00000000  WINQUERYSWITCHENTRY        forwarded to PMMERGE.3204
 
 Done
 ******************  c:\os2\dll\PMSHLTKT.DLL
@@ -10943,6 +10955,7 @@ Number of memory pages:         0x000052 (82)
 Initial CS:EIP:                 object 3  offset 0x000350
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          6
+Extra heap allocation:          0x004000 (16384) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -11265,6 +11278,7 @@ Number of memory pages:         0x000009 (9)
 Initial CS:EIP:                 object 1  offset 0x000340
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          6
+Extra heap allocation:          0x002000 (8192) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -11312,6 +11326,7 @@ Number of memory pages:         0x000012 (18)
 Initial CS:EIP:                 object 1  offset 00000000
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          4
+Extra heap allocation:          0x002000 (8192) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -11358,6 +11373,7 @@ Number of memory pages:         0x00001b (27)
 Initial CS:EIP:                 object 1  offset 0x000084
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          4
+Extra heap allocation:          0x002000 (8192) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -11458,284 +11474,284 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0052  FW   R   000  00000c8b  WINQUERYUPDATEREGION       exported
- 0129  FW   R   000  00000c71  WINQUERYDLGITEMSHORT       exported
- 0031  FW   R   000  00000bf0  WINQUERYWINDOWULONG        exported
- 0639  FW   R   000  00000c5a  WINLOCKPOINTERUPDATE       exported
- 0014  FW   R   000  00000c2a  WINENABLEWINDOWUPDATE      exported
- 0319  FW   R   000  00000c70  WINQUERYDESKTOPBKGND       exported
- 0002  FW   R   000  00000c79  WINQUERYOBJECTWINDOW       exported
- 1059  FW   R   000  00001550  WINSETCLASSPROPERTY        exported
- 0959  FW   R   000  00000cb0  WINSETCLASSTHUNKPROC       exported
- 0060  FW   R   000  00000c80  WINQUERYQUEUESTATUS        exported
- 0009  FW   R   000  00000bfa  WINSETMULTWINDOWPOS        exported
- 0080  FW   R   000  00000be5  WINQUERYACTIVEWINDOW       exported
- 0218  FW   R   000  0000083c  WINCPTRANSLATESTRING       exported
- 0264  FW   R   000  00000c4f  WINISPHYSINPUTENABLED      exported
- 0081  FW   R   000  00000bfd  WINSETSYSMODALWINDOW       exported
- 0132  FW   R   000  00000cd7  WINSUBSTITUTESTRINGS       exported
- 0121  FW   R   000  00000c6e  WINQUERYCLIPBRDVIEWER      exported
- 0029  FW   R   000  00000bf1  WINQUERYWINDOWUSHORT       exported
- 0027  FW   R   000  00000bee  WINQUERYWINDOWPROCESS      exported
- 1057  FW   R   000  0000154e  WINQUERYCLASSPROPERTY      exported
- 0001  FW   R   000  00000be7  WINQUERYDESKTOPWINDOW      exported
- 0961  FW   R   000  00000ccb  WINSETWINDOWTHUNKPROC      exported
- 0141  FW   R   000  00000c15  WINCREATEFRAMECONTROLS     exported
- 0119  FW   R   000  00000821  WINQUERYCLIPBRDFMTINFO     exported
- 0054  FW   R   000  00000c32  WINEXCLUDEUPDATEREGION     exported
- 0960  FW   R   000  00000c6b  WINQUERYCLASSTHUNKPROC     exported
- 0227  FW   R   000  00000845  WINAVAILMEM                exported
- 0231  FW   R   000  00000849  WINLOCKHEAP                exported
- 0154  FW   R   000  00000c05  WINTRACKRECT               exported
- 0170  FW   R   000  0000082c  WINMAKERECT                exported
- 0123  FW   R   000  00000c14  WINCREATEDLG               exported
- 0236  FW   R   000  0000084d  WINFINDATOM                exported
- 0136  FW   R   000  00000c57  WINLOADMENU                exported
- 0292  FW   R   000  00000caf  WINSETCLASSMSGINTEREST     exported
- 0222  FW   R   000  00000840  WINUPPERCHAR               exported
- 0163  FW   R   000  00000c31  WINEQUALRECT               exported
- 0228  FW   R   000  00000846  WINALLOCMEM                exported
- 1058  FW   R   000  0000154f  WINREMOVECLASSPROPERTY     exported
- 0173  FW   R   000  00000bd4  WINFILLRECT                exported
- 0164  FW   R   000  00000829  WINPTINRECT                exported
- 0082  FW   R   000  00000bea  WINQUERYSYSMODALWINDOW     exported
- 0046  FW   R   000  00000bd3  WINENDPAINT                exported
- 0077  FW   R   000  00000bf9  WINSETFOCUS                exported
- 0224  FW   R   000  00000842  WINPREVCHAR                exported
- 0168  FW   R   000  00000ce4  WINUNIONRECT               exported
- 0044  FW   R   000  00000c9c  WINRELEASEPS               exported
- 0024  FW   R   000  00000cbe  WINSETOWNER                exported
- 0223  FW   R   000  00000841  WINNEXTCHAR                exported
- 0279  FW   R   000  00000c38  WINGETCLIPPS               exported
- 0607  FW   R   000  00000c3a  WINGETDLGMSG               exported
- 1056  FW   R   000  0000154d  WINENUMCLASSPROPERTIES     exported
- 0021  FW   R   000  00000bdb  WINISWINDOW                exported
- 0064  FW   R   000  00000c4a  WININSENDMSG               exported
- 0225  FW   R   000  00000843  WINCREATEHEAP              exported
- 0085  FW   R   000  00000cd4  WINSTOPTIMER               exported
- 0161  FW   R   000  00000827  WINCOPYRECT                exported
- 0247  FW   R   000  00000858  WINTERMINATE               exported
- 0267  FW   R   000  00000bd2  WINDRAWTEXT                exported
- 0023  FW   R   000  00000bfb  WINSETPARENT               exported
- 0137  FW   R   000  00000c17  WINCREATEMENU              exported
- 0156  FW   R   000  00000822  GPILOADBITMAP              exported
- 0320  FW   R   000  00000c64  WINPOPUPMENU               exported
- 1600  FW   R   000  00000e10  WINPOUREVENT               exported
- 0045  FW   R   000  00000bc8  WINBEGINPAINT              exported
- 0157  FW   R   000  00000823  WINLOADSTRING              exported
- 0124  FW   R   000  00000be4  WINPROCESSDLG              exported
- 0229  FW   R   000  00000847  WINREALLOCMEM              exported
- 0179  FW   R   000  0000082f  WINDEFDLGPROC              exported
- 0624  FW   R   000  00000c3b  WINGETERASEPS              exported
- 0038  FW   R   000  00000813  WINLOCKWINDOW              exported
- 0640  FW   R   000  00000c10  WINCHECKINPUT              exported
- 0237  FW   R   000  0000084e  WINDELETEATOM              exported
- 0171  FW   R   000  0000082d  WINMAKEPOINTS              exported
- 0139  FW   R   000  00000bdf  WINMESSAGEBOX              exported
- 0172  FW   R   000  00000c4e  WININVERTRECT              exported
- 0126  FW   R   000  00000c22  WINDISMISSDLG              exported
- 0246  FW   R   000  00000857  WININITIALIZE              exported
- 0165  FW   R   000  0000082a  WINOFFSETRECT              exported
- 0078  FW   R   000  00000be8  WINQUERYFOCUS              exported
- 0266  FW   R   000  00000c25  WINDRAWBORDER              exported
- 0274  FW   R   000  00000be0  WINMSGSEMWAIT              exported
- 0298  FW   R   000  00000c1b  WINDDERESPOND              exported
- 0299  FW   R   000  00000c1a  WINDDEPOSTMSG              exported
- 0605  FW   R   000  00000cbd  WINSETMSGMODE              exported
- 0075  FW   R   000  00000cad  WINSETCAPTURE              exported
- 0084  FW   R   000  00000cd2  WINSTARTTIMER              exported
- 0268  FW   R   000  00000c24  WINDRAWBITMAP              exported
- 0013  FW   R   000  00000c02  WINSHOWWINDOW              exported
- 0092  FW   R   000  00000cbf  WINSETPOINTER              exported
- 0100  FW   R   000  00000cce  WINSHOWCURSOR              exported
- 0110  FW   R   000  00000c9b  WINRELEASEHOOK             exported
- 0616  FW   R   000  0000087f  WINCREATEPOINTERINDIRECT   exported
- 0286  FW   R   000  00000c35  WINFOCUSCHANGE             exported
- 0297  FW   R   000  00000c19  WINDDEINITIATE             exported
- 0158  FW   R   000  00000824  WINLOADMESSAGE             exported
- 1502  FW   R   000  00000dae  WINSETKBDLAYER             exported
- 0087  FW   R   000  00000815  WINLOADPOINTER             exported
- 0615  FW   R   000  00000c56  WINLOADLIBRARY             exported
- 0612  FW   R   000  00000c97  WINREGISTERUSERDATATYPE    exported
- 1500  FW   R   000  00000dac  WINSETLANGINFO             exported
- 0068  FW   R   000  00000bd1  WINDISPATCHMSG             exported
- 0111  FW   R   000  00000c62  WINOPENCLIPBRD             exported
- 0133  FW   R   000  00000c30  WINENUMDLGITEM             exported
- 0166  FW   R   000  0000082b  WININFLATERECT             exported
- 0042  FW   R   000  00000c43  WINGETSCREENPS             exported
- 0162  FW   R   000  00000828  WINISRECTEMPTY             exported
- 0150  FW   R   000  00000bfe  WINSETSYSVALUE             exported
- 0144  FW   R   000  00000c34  WINFLASHWINDOW             exported
- 0213  FW   R   000  00000cba  WINSETKEYBOARDSTATETABLE   exported
- 0177  FW   R   000  00000c26  WINDRAWPOINTER             exported
- 0071  FW   R   000  00000c77  WINQUERYMSGPOS             exported
- 0040  FW   R   000  00000c99  WINREGISTERWINDOWDESTROY   exported
- 0226  FW   R   000  00000844  WINDESTROYHEAP             exported
- 0211  FW   R   000  00000838  WINGETKEYSTATE             exported
- 0217  FW   R   000  0000083b  WINQUERYCPLIST             exported
- 0241  FW   R   000  00000852  WINQUERYSYSTEMATOMTABLE    exported
- 1055  FW   R   000  0000154c  WINSETPROPERTY             exported
- 0025  FW   R   000  00000bec  WINQUERYWINDOW             exported
- 0094  FW   R   000  00000ccf  WINSHOWPOINTER             exported
- 0039  FW   R   000  00000814  WINQUERYWINDOWLOCKCOUNT    exported
- 0962  FW   R   000  00000c92  WINQUERYWINDOWTHUNKPROC    exported
- 0294  FW   R   000  00000c73  WINQUERYDLGITEMTEXTLENGTH  exported
- 0018  FW   R   000  00000c91  WINQUERYWINDOWTEXTLENGTH   exported
- 0041  FW   R   000  00000be1  WINOPENWINDOWDC            exported
- 0143  FW   R   000  00000c0a  WINCALCFRAMERECT           exported
- 0057  FW   R   000  00000ceb  WINWINDOWFROMDC            exported
- 0063  FW   R   000  00000bc9  WINBROADCASTMSG            exported
- 0019  FW   R   000  00000c06  WINWINDOWFROMID            exported
- 0106  FW   R   000  00000ca9  WINSETACCELTABLE           exported
- 0049  FW   R   000  00000ce6  WINVALIDATERECT            exported
- 0167  FW   R   000  00000c4c  WININTERSECTRECT           exported
- 0112  FW   R   000  00000c11  WINCLOSECLIPBRD            exported
- 0011  FW   R   000  00000c29  WINENABLEWINDOW            exported
- 0102  FW   R   000  0000081c  WINLOADACCELTABLE          exported
- 0006  FW   R   000  00000bce  WINCREATEWINDOW            exported
- 0113  FW   R   000  00000c27  WINEMPTYCLIPBRD            exported
- 0072  FW   R   000  00000c78  WINQUERYMSGTIME            exported
- 0098  FW   R   000  00000c13  WINCREATECURSOR            exported
- 0053  FW   R   000  00000ce5  WINUPDATEWINDOW            exported
- 0073  FW   R   000  00000c0c  WINCALLMSGFILTER           exported
- 0088  FW   R   000  00000816  WINCREATEPOINTER           exported
- 0603  FW   R   000  00000c58  WINLOADPROCEDURE           exported
- 0602  FW   R   000  00000c1d  WINDELETELIBRARY           exported
- 0076  FW   R   000  00000c68  WINQUERYCAPTURE            exported
- 0097  FW   R   000  0000081a  WINGETSYSBITMAP            exported
- 0155  FW   R   000  00000cd0  WINSHOWTRACKRECT           exported
- 0244  FW   R   000  00000855  WINGETERRORINFO            exported
- 1503  FW   R   000  00000daf  WINQUERYKBDLAYER           exported
- 0245  FW   R   000  00000856  WINFREEERRORINFO           exported
- 0130  FW   R   000  00000c5d  WINMAPDLGPOINTS            exported
- 0116  FW   R   000  00000820  WINSETCLIPBRDDATA          exported
- 0243  FW   R   000  00000854  WINGETLASTERROR            exported
- 0301  FW   R   000  00000bfc  WINSETPRESPARAM            exported
- 0275  FW   R   000  00000c60  WINMSGMUXSEMWAIT           exported
- 0169  FW   R   000  00000cd8  WINSUBTRACTRECT            exported
- 1501  FW   R   000  00000dad  WINQUERYLANGINFO           exported
- 0093  FW   R   000  00000c7a  WINQUERYPOINTER            exported
- 1601  FW   R   000  00000e11  WINSETMSGQIMINFO           exported
- 0285  FW   R   000  00000ca2  WINSAVEWINDOWPOS           exported
- 0003  FW   R   000  00000bf2  WINREGISTERCLASS           exported
- 0047  FW   R   000  00000bd9  WININVALIDATERECT          exported
- 0250  FW   R   000  0000085b  WINQUERYVERSION            exported
- 0153  FW   R   000  00000ca3  WINSCROLLWINDOW            exported
- 0070  FW   R   000  00000c65  WINPOSTQUEUEMSG            exported
- 0625  FW   R   000  00000c9a  WINRELEASEERASEPS          exported
- 0265  FW   R   000  00000c8c  WINQUERYWINDOWDC           exported
- 0240  FW   R   000  00000851  WINQUERYATOMNAME           exported
- 1504  FW   R   000  00000db0  WINSETLANGVIEWER           exported
- 0159  FW   R   000  00000825  WINSETRECTEMPTY            exported
- 0151  FW   R   000  00000cc6  WINSETSYSCOLORS            exported
- 0050  FW   R   000  00000ce7  WINVALIDATEREGION          exported
- 0008  FW   R   000  00000c00  WINSETWINDOWPOS            exported
- 0083  FW   R   000  00000c51  WINISTHREADACTIVE          exported
- 0108  FW   R   000  0000081f  WINCOPYACCELTABLE          exported
- 0105  FW   R   000  00000ce2  WINTRANSLATEACCEL          exported
- 0178  FW   R   000  0000082e  WINDEFWINDOWPROC           exported
- 0004  FW   R   000  00000c6a  WINQUERYCLASSNAME          exported
- 0270  FW   R   000  00000cca  WINSETWINDOWPTR            exported
- 0127  FW   R   000  00000bf5  WINSENDDLGITEMMSG          exported
- 0058  FW   R   000  00000bcc  WINCREATEMSGQUEUE          exported
- 0099  FW   R   000  00000c20  WINDESTROYCURSOR           exported
- 0277  FW   R   000  00000bcb  WINCANCELSHUTDOWN          exported
- 0278  FW   R   000  00000bff  WINSETWINDOWBITS           exported
- 0086  FW   R   000  00000c39  WINGETCURRENTTIME          exported
- 0037  FW   R   000  00000c03  WINSUBCLASSWINDOW          exported
- 0033  FW   R   000  00000bd7  WINGETNEXTWINDOW           exported
- 0095  FW   R   000  00000cc1  WINSETPOINTERPOS           exported
- 0005  FW   R   000  00000811  WINQUERYCLASSINFO          exported
- 0310  FW   R   000  0000086a  WINBUILDPTRHANDLE          exported
- 1053  FW   R   000  0000154a  WINQUERYPROPERTY           exported
- 0152  FW   R   000  00000c87  WINQUERYSYSCOLOR           exported
- 0016  FW   R   000  00000c01  WINSETWINDOWTEXT           exported
- 0321  FW   R   000  00000c95  WINREALIZEPALETTE          exported
- 0134  FW   R   000  00000bf8  WINSETDLGITEMTEXT          exported
- 0007  FW   R   000  00000bd0  WINDESTROYWINDOW           exported
- 0149  FW   R   000  00000beb  WINQUERYSYSVALUE           exported
- 0074  FW   R   000  00000cbc  WINSETMSGINTEREST          exported
- 0238  FW   R   000  0000084f  WINQUERYATOMUSAGE          exported
- 0034  FW   R   000  00000c2b  WINENDENUMWINDOWS          exported
- 0302  FW   R   000  00000c7c  WINQUERYPRESPARAM          exported
- 0287  FW   R   000  00000be9  WINQUERYQUEUEINFO          exported
- 0606  FW   R   000  00000cc4  WINSETSYNCHROMODE          exported
- 0056  FW   R   000  00000c5b  WINLOCKVISREGIONS          exported
- 0632  FW   R   000  00000cd6  WINSTRETCHPOINTER          exported
- 0146  FW   R   000  00000c3f  WINGETMINPOSITION          exported
- 0147  FW   R   000  00000c3e  WINGETMAXPOSITION          exported
- 0220  FW   R   000  0000083e  WINCOMPARESTRINGS          exported
- 1052  FW   R   000  00001549  WINENUMPROPERTIES          exported
- 1054  FW   R   000  0000154b  WINREMOVEPROPERTY          exported
- 0030  FW   R   000  00000ccc  WINSETWINDOWULONG          exported
- 0010  FW   R   000  00000bed  WINQUERYWINDOWPOS          exported
- 0269  FW   R   000  00000c8e  WINQUERYWINDOWPTR          exported
- 0089  FW   R   000  00000817  WINDESTROYPOINTER          exported
- 0233  FW   R   000  0000084a  WINCREATEATOMTABLE         exported
- 0107  FW   R   000  00000c66  WINQUERYACCELTABLE         exported
- 0604  FW   R   000  00000c1e  WINDELETEPROCEDURE         exported
- 0214  FW   R   000  00000c28  WINENABLEPHYSINPUT         exported
- 0012  FW   R   000  00000c52  WINISWINDOWENABLED         exported
- 0318  FW   R   000  00000cb3  WINSETDESKTOPBKGND         exported
- 0114  FW   R   000  00000cb1  WINSETCLIPBRDOWNER         exported
- 1505  FW   R   000  00000db1  WINQUERYLANGVIEWER         exported
- 0303  FW   R   000  00000c9e  WINREMOVEPRESPARAM         exported
- 0219  FW   R   000  0000083d  WINCPTRANSLATECHAR         exported
- 0118  FW   R   000  00000c2f  WINENUMCLIPBRDFMTS         exported
- 1602  FW   R   000  00000e12  WINQUERYMSGQIMINFO         exported
- 0608  FW   R   000  00000c98  WINREGISTERUSERMSG         exported
- 0140  FW   R   000  00000bcd  WINCREATESTDWINDOW         exported
- 0128  FW   R   000  00000cb4  WINSETDLGITEMSHORT         exported
- 0051  FW   R   000  00000c8a  WINQUERYUPDATERECT         exported
- 0079  FW   R   000  00000bf7  WINSETACTIVEWINDOW         exported
- 0239  FW   R   000  00000850  WINQUERYATOMLENGTH         exported
- 0035  FW   R   000  00000cec  WINWINDOWFROMPOINT         exported
- 0015  FW   R   000  00000bdc  WINISWINDOWVISIBLE         exported
- 0248  FW   R   000  00000859  WINCATCH                   exported
- 0096  FW   R   000  00000c7b  WINQUERYPOINTERPOS         exported
- 0036  FW   R   000  00000c5e  WINMAPWINDOWPOINTS         exported
- 0101  FW   R   000  0000081b  WINQUERYCURSORINFO         exported
- 0215  FW   R   000  00000839  WINSETCP                   exported
- 0212  FW   R   000  00000c40  WINGETPHYSKEYSTATE         exported
- 0028  FW   R   000  00000ccd  WINSETWINDOWUSHORT         exported
- 0026  FW   R   000  00000bef  WINQUERYWINDOWRECT         exported
- 0221  FW   R   000  0000083f  WINUPPER                   exported
- 0138  FW   R   000  00000bc6  WINALARM                   exported
- 0614  FW   R   000  00000c53  WINISWINDOWSHOWING         exported
- 0091  FW   R   000  00000819  WINQUERYSYSPOINTER         exported
- 0059  FW   R   000  00000bcf  WINDESTROYMSGQUEUE         exported
- 0174  FW   R   000  00001770  KBDPACKET                  exported
- 0017  FW   R   000  00000c90  WINQUERYWINDOWTEXT         exported
- 0633  FW   R   000  00000cc0  WINSETPOINTEROWNER         exported
- 0043  FW   R   000  00000c41  WINGETPS                   exported
- 0249  FW   R   000  0000085a  WINTHROW                   exported
- 0125  FW   R   000  00000c23  WINDLGBOX                  exported
- 0065  FW   R   000  00000bd6  WINGETMSG                  exported
- 0103  FW   R   000  0000081d  WINCREATEACCELTABLE        exported
- 0048  FW   R   000  00000c4d  WININVALIDATEREGION        exported
- 0122  FW   R   000  00000bdd  WINLOADDLG                 exported
- 0235  FW   R   000  0000084c  WINADDATOM                 exported
- 0117  FW   R   000  00000c6c  WINQUERYCLIPBRDDATA        exported
- 0609  FW   R   000  00000be6  WINQUERYANCHORBLOCK        exported
- 0022  FW   R   000  00000bda  WINISCHILD                 exported
- 0230  FW   R   000  00000848  WINFREEMEM                 exported
- 0061  FW   R   000  00000bf6  WINSENDMSG                 exported
- 0120  FW   R   000  00000cb2  WINSETCLIPBRDVIEWER        exported
- 0066  FW   R   000  00000be2  WINPEEKMSG                 exported
- 0055  FW   R   000  00000c5c  WINLOCKWINDOWUPDATE        exported
- 0109  FW   R   000  00000cb9  WINSETHOOK                 exported
- 0067  FW   R   000  00000ce9  WINWAITMSG                 exported
- 0216  FW   R   000  0000083a  WINQUERYCP                 exported
- 0104  FW   R   000  0000081e  WINDESTROYACCELTABLE       exported
- 0234  FW   R   000  0000084b  WINDESTROYATOMTABLE        exported
- 0115  FW   R   000  00000c6d  WINQUERYCLIPBRDOWNER       exported
- 0160  FW   R   000  00000826  WINSETRECT                 exported
- 0069  FW   R   000  00000be3  WINPOSTMSG                 exported
- 0617  FW   R   000  00000880  WINQUERYPOINTERINFO        exported
- 0317  FW   R   000  00000c8d  WINQUERYWINDOWMODEL        exported
- 0135  FW   R   000  00000c72  WINQUERYDLGITEMTEXT        exported
- 0032  FW   R   000  00000bc7  WINBEGINENUMWINDOWS        exported
- 0020  FW   R   000  00000812  WINMULTWINDOWFROMIDS       exported
+ 0052  FW   R   000  00000000  WINQUERYUPDATEREGION       forwarded to PMMERGE.3211
+ 0129  FW   R   000  00000000  WINQUERYDLGITEMSHORT       forwarded to PMMERGE.3185
+ 0031  FW   R   000  00000000  WINQUERYWINDOWULONG        forwarded to PMMERGE.3056
+ 0639  FW   R   000  00000000  WINLOCKPOINTERUPDATE       forwarded to PMMERGE.3162
+ 0014  FW   R   000  00000000  WINENABLEWINDOWUPDATE      forwarded to PMMERGE.3114
+ 0319  FW   R   000  00000000  WINQUERYDESKTOPBKGND       forwarded to PMMERGE.3184
+ 0002  FW   R   000  00000000  WINQUERYOBJECTWINDOW       forwarded to PMMERGE.3193
+ 1059  FW   R   000  00000000  WINSETCLASSPROPERTY        forwarded to PMMERGE.5456
+ 0959  FW   R   000  00000000  WINSETCLASSTHUNKPROC       forwarded to PMMERGE.3248
+ 0060  FW   R   000  00000000  WINQUERYQUEUESTATUS        forwarded to PMMERGE.3200
+ 0009  FW   R   000  00000000  WINSETMULTWINDOWPOS        forwarded to PMMERGE.3066
+ 0080  FW   R   000  00000000  WINQUERYACTIVEWINDOW       forwarded to PMMERGE.3045
+ 0218  FW   R   000  00000000  WINCPTRANSLATESTRING       forwarded to PMMERGE.2108
+ 0264  FW   R   000  00000000  WINISPHYSINPUTENABLED      forwarded to PMMERGE.3151
+ 0081  FW   R   000  00000000  WINSETSYSMODALWINDOW       forwarded to PMMERGE.3069
+ 0132  FW   R   000  00000000  WINSUBSTITUTESTRINGS       forwarded to PMMERGE.3287
+ 0121  FW   R   000  00000000  WINQUERYCLIPBRDVIEWER      forwarded to PMMERGE.3182
+ 0029  FW   R   000  00000000  WINQUERYWINDOWUSHORT       forwarded to PMMERGE.3057
+ 0027  FW   R   000  00000000  WINQUERYWINDOWPROCESS      forwarded to PMMERGE.3054
+ 1057  FW   R   000  00000000  WINQUERYCLASSPROPERTY      forwarded to PMMERGE.5454
+ 0001  FW   R   000  00000000  WINQUERYDESKTOPWINDOW      forwarded to PMMERGE.3047
+ 0961  FW   R   000  00000000  WINSETWINDOWTHUNKPROC      forwarded to PMMERGE.3275
+ 0141  FW   R   000  00000000  WINCREATEFRAMECONTROLS     forwarded to PMMERGE.3093
+ 0119  FW   R   000  00000000  WINQUERYCLIPBRDFMTINFO     forwarded to PMMERGE.2081
+ 0054  FW   R   000  00000000  WINEXCLUDEUPDATEREGION     forwarded to PMMERGE.3122
+ 0960  FW   R   000  00000000  WINQUERYCLASSTHUNKPROC     forwarded to PMMERGE.3179
+ 0227  FW   R   000  00000000  WINAVAILMEM                forwarded to PMMERGE.2117
+ 0231  FW   R   000  00000000  WINLOCKHEAP                forwarded to PMMERGE.2121
+ 0154  FW   R   000  00000000  WINTRACKRECT               forwarded to PMMERGE.3077
+ 0170  FW   R   000  00000000  WINMAKERECT                forwarded to PMMERGE.2092
+ 0123  FW   R   000  00000000  WINCREATEDLG               forwarded to PMMERGE.3092
+ 0236  FW   R   000  00000000  WINFINDATOM                forwarded to PMMERGE.2125
+ 0136  FW   R   000  00000000  WINLOADMENU                forwarded to PMMERGE.3159
+ 0292  FW   R   000  00000000  WINSETCLASSMSGINTEREST     forwarded to PMMERGE.3247
+ 0222  FW   R   000  00000000  WINUPPERCHAR               forwarded to PMMERGE.2112
+ 0163  FW   R   000  00000000  WINEQUALRECT               forwarded to PMMERGE.3121
+ 0228  FW   R   000  00000000  WINALLOCMEM                forwarded to PMMERGE.2118
+ 1058  FW   R   000  00000000  WINREMOVECLASSPROPERTY     forwarded to PMMERGE.5455
+ 0173  FW   R   000  00000000  WINFILLRECT                forwarded to PMMERGE.3028
+ 0164  FW   R   000  00000000  WINPTINRECT                forwarded to PMMERGE.2089
+ 0082  FW   R   000  00000000  WINQUERYSYSMODALWINDOW     forwarded to PMMERGE.3050
+ 0046  FW   R   000  00000000  WINENDPAINT                forwarded to PMMERGE.3027
+ 0077  FW   R   000  00000000  WINSETFOCUS                forwarded to PMMERGE.3065
+ 0224  FW   R   000  00000000  WINPREVCHAR                forwarded to PMMERGE.2114
+ 0168  FW   R   000  00000000  WINUNIONRECT               forwarded to PMMERGE.3300
+ 0044  FW   R   000  00000000  WINRELEASEPS               forwarded to PMMERGE.3228
+ 0024  FW   R   000  00000000  WINSETOWNER                forwarded to PMMERGE.3262
+ 0223  FW   R   000  00000000  WINNEXTCHAR                forwarded to PMMERGE.2113
+ 0279  FW   R   000  00000000  WINGETCLIPPS               forwarded to PMMERGE.3128
+ 0607  FW   R   000  00000000  WINGETDLGMSG               forwarded to PMMERGE.3130
+ 1056  FW   R   000  00000000  WINENUMCLASSPROPERTIES     forwarded to PMMERGE.5453
+ 0021  FW   R   000  00000000  WINISWINDOW                forwarded to PMMERGE.3035
+ 0064  FW   R   000  00000000  WININSENDMSG               forwarded to PMMERGE.3146
+ 0225  FW   R   000  00000000  WINCREATEHEAP              forwarded to PMMERGE.2115
+ 0085  FW   R   000  00000000  WINSTOPTIMER               forwarded to PMMERGE.3284
+ 0161  FW   R   000  00000000  WINCOPYRECT                forwarded to PMMERGE.2087
+ 0247  FW   R   000  00000000  WINTERMINATE               forwarded to PMMERGE.2136
+ 0267  FW   R   000  00000000  WINDRAWTEXT                forwarded to PMMERGE.3026
+ 0023  FW   R   000  00000000  WINSETPARENT               forwarded to PMMERGE.3067
+ 0137  FW   R   000  00000000  WINCREATEMENU              forwarded to PMMERGE.3095
+ 0156  FW   R   000  00000000  GPILOADBITMAP              forwarded to PMMERGE.2082
+ 0320  FW   R   000  00000000  WINPOPUPMENU               forwarded to PMMERGE.3172
+ 1600  FW   R   000  00000000  WINPOUREVENT               forwarded to PMMERGE.3600
+ 0045  FW   R   000  00000000  WINBEGINPAINT              forwarded to PMMERGE.3016
+ 0157  FW   R   000  00000000  WINLOADSTRING              forwarded to PMMERGE.2083
+ 0124  FW   R   000  00000000  WINPROCESSDLG              forwarded to PMMERGE.3044
+ 0229  FW   R   000  00000000  WINREALLOCMEM              forwarded to PMMERGE.2119
+ 0179  FW   R   000  00000000  WINDEFDLGPROC              forwarded to PMMERGE.2095
+ 0624  FW   R   000  00000000  WINGETERASEPS              forwarded to PMMERGE.3131
+ 0038  FW   R   000  00000000  WINLOCKWINDOW              forwarded to PMMERGE.2067
+ 0640  FW   R   000  00000000  WINCHECKINPUT              forwarded to PMMERGE.3088
+ 0237  FW   R   000  00000000  WINDELETEATOM              forwarded to PMMERGE.2126
+ 0171  FW   R   000  00000000  WINMAKEPOINTS              forwarded to PMMERGE.2093
+ 0139  FW   R   000  00000000  WINMESSAGEBOX              forwarded to PMMERGE.3039
+ 0172  FW   R   000  00000000  WININVERTRECT              forwarded to PMMERGE.3150
+ 0126  FW   R   000  00000000  WINDISMISSDLG              forwarded to PMMERGE.3106
+ 0246  FW   R   000  00000000  WININITIALIZE              forwarded to PMMERGE.2135
+ 0165  FW   R   000  00000000  WINOFFSETRECT              forwarded to PMMERGE.2090
+ 0078  FW   R   000  00000000  WINQUERYFOCUS              forwarded to PMMERGE.3048
+ 0266  FW   R   000  00000000  WINDRAWBORDER              forwarded to PMMERGE.3109
+ 0274  FW   R   000  00000000  WINMSGSEMWAIT              forwarded to PMMERGE.3040
+ 0298  FW   R   000  00000000  WINDDERESPOND              forwarded to PMMERGE.3099
+ 0299  FW   R   000  00000000  WINDDEPOSTMSG              forwarded to PMMERGE.3098
+ 0605  FW   R   000  00000000  WINSETMSGMODE              forwarded to PMMERGE.3261
+ 0075  FW   R   000  00000000  WINSETCAPTURE              forwarded to PMMERGE.3245
+ 0084  FW   R   000  00000000  WINSTARTTIMER              forwarded to PMMERGE.3282
+ 0268  FW   R   000  00000000  WINDRAWBITMAP              forwarded to PMMERGE.3108
+ 0013  FW   R   000  00000000  WINSHOWWINDOW              forwarded to PMMERGE.3074
+ 0092  FW   R   000  00000000  WINSETPOINTER              forwarded to PMMERGE.3263
+ 0100  FW   R   000  00000000  WINSHOWCURSOR              forwarded to PMMERGE.3278
+ 0110  FW   R   000  00000000  WINRELEASEHOOK             forwarded to PMMERGE.3227
+ 0616  FW   R   000  00000000  WINCREATEPOINTERINDIRECT   forwarded to PMMERGE.2175
+ 0286  FW   R   000  00000000  WINFOCUSCHANGE             forwarded to PMMERGE.3125
+ 0297  FW   R   000  00000000  WINDDEINITIATE             forwarded to PMMERGE.3097
+ 0158  FW   R   000  00000000  WINLOADMESSAGE             forwarded to PMMERGE.2084
+ 1502  FW   R   000  00000000  WINSETKBDLAYER             forwarded to PMMERGE.3502
+ 0087  FW   R   000  00000000  WINLOADPOINTER             forwarded to PMMERGE.2069
+ 0615  FW   R   000  00000000  WINLOADLIBRARY             forwarded to PMMERGE.3158
+ 0612  FW   R   000  00000000  WINREGISTERUSERDATATYPE    forwarded to PMMERGE.3223
+ 1500  FW   R   000  00000000  WINSETLANGINFO             forwarded to PMMERGE.3500
+ 0068  FW   R   000  00000000  WINDISPATCHMSG             forwarded to PMMERGE.3025
+ 0111  FW   R   000  00000000  WINOPENCLIPBRD             forwarded to PMMERGE.3170
+ 0133  FW   R   000  00000000  WINENUMDLGITEM             forwarded to PMMERGE.3120
+ 0166  FW   R   000  00000000  WININFLATERECT             forwarded to PMMERGE.2091
+ 0042  FW   R   000  00000000  WINGETSCREENPS             forwarded to PMMERGE.3139
+ 0162  FW   R   000  00000000  WINISRECTEMPTY             forwarded to PMMERGE.2088
+ 0150  FW   R   000  00000000  WINSETSYSVALUE             forwarded to PMMERGE.3070
+ 0144  FW   R   000  00000000  WINFLASHWINDOW             forwarded to PMMERGE.3124
+ 0213  FW   R   000  00000000  WINSETKEYBOARDSTATETABLE   forwarded to PMMERGE.3258
+ 0177  FW   R   000  00000000  WINDRAWPOINTER             forwarded to PMMERGE.3110
+ 0071  FW   R   000  00000000  WINQUERYMSGPOS             forwarded to PMMERGE.3191
+ 0040  FW   R   000  00000000  WINREGISTERWINDOWDESTROY   forwarded to PMMERGE.3225
+ 0226  FW   R   000  00000000  WINDESTROYHEAP             forwarded to PMMERGE.2116
+ 0211  FW   R   000  00000000  WINGETKEYSTATE             forwarded to PMMERGE.2104
+ 0217  FW   R   000  00000000  WINQUERYCPLIST             forwarded to PMMERGE.2107
+ 0241  FW   R   000  00000000  WINQUERYSYSTEMATOMTABLE    forwarded to PMMERGE.2130
+ 1055  FW   R   000  00000000  WINSETPROPERTY             forwarded to PMMERGE.5452
+ 0025  FW   R   000  00000000  WINQUERYWINDOW             forwarded to PMMERGE.3052
+ 0094  FW   R   000  00000000  WINSHOWPOINTER             forwarded to PMMERGE.3279
+ 0039  FW   R   000  00000000  WINQUERYWINDOWLOCKCOUNT    forwarded to PMMERGE.2068
+ 0962  FW   R   000  00000000  WINQUERYWINDOWTHUNKPROC    forwarded to PMMERGE.3218
+ 0294  FW   R   000  00000000  WINQUERYDLGITEMTEXTLENGTH  forwarded to PMMERGE.3187
+ 0018  FW   R   000  00000000  WINQUERYWINDOWTEXTLENGTH   forwarded to PMMERGE.3217
+ 0041  FW   R   000  00000000  WINOPENWINDOWDC            forwarded to PMMERGE.3041
+ 0143  FW   R   000  00000000  WINCALCFRAMERECT           forwarded to PMMERGE.3082
+ 0057  FW   R   000  00000000  WINWINDOWFROMDC            forwarded to PMMERGE.3307
+ 0063  FW   R   000  00000000  WINBROADCASTMSG            forwarded to PMMERGE.3017
+ 0019  FW   R   000  00000000  WINWINDOWFROMID            forwarded to PMMERGE.3078
+ 0106  FW   R   000  00000000  WINSETACCELTABLE           forwarded to PMMERGE.3241
+ 0049  FW   R   000  00000000  WINVALIDATERECT            forwarded to PMMERGE.3302
+ 0167  FW   R   000  00000000  WININTERSECTRECT           forwarded to PMMERGE.3148
+ 0112  FW   R   000  00000000  WINCLOSECLIPBRD            forwarded to PMMERGE.3089
+ 0011  FW   R   000  00000000  WINENABLEWINDOW            forwarded to PMMERGE.3113
+ 0102  FW   R   000  00000000  WINLOADACCELTABLE          forwarded to PMMERGE.2076
+ 0006  FW   R   000  00000000  WINCREATEWINDOW            forwarded to PMMERGE.3022
+ 0113  FW   R   000  00000000  WINEMPTYCLIPBRD            forwarded to PMMERGE.3111
+ 0072  FW   R   000  00000000  WINQUERYMSGTIME            forwarded to PMMERGE.3192
+ 0098  FW   R   000  00000000  WINCREATECURSOR            forwarded to PMMERGE.3091
+ 0053  FW   R   000  00000000  WINUPDATEWINDOW            forwarded to PMMERGE.3301
+ 0073  FW   R   000  00000000  WINCALLMSGFILTER           forwarded to PMMERGE.3084
+ 0088  FW   R   000  00000000  WINCREATEPOINTER           forwarded to PMMERGE.2070
+ 0603  FW   R   000  00000000  WINLOADPROCEDURE           forwarded to PMMERGE.3160
+ 0602  FW   R   000  00000000  WINDELETELIBRARY           forwarded to PMMERGE.3101
+ 0076  FW   R   000  00000000  WINQUERYCAPTURE            forwarded to PMMERGE.3176
+ 0097  FW   R   000  00000000  WINGETSYSBITMAP            forwarded to PMMERGE.2074
+ 0155  FW   R   000  00000000  WINSHOWTRACKRECT           forwarded to PMMERGE.3280
+ 0244  FW   R   000  00000000  WINGETERRORINFO            forwarded to PMMERGE.2133
+ 1503  FW   R   000  00000000  WINQUERYKBDLAYER           forwarded to PMMERGE.3503
+ 0245  FW   R   000  00000000  WINFREEERRORINFO           forwarded to PMMERGE.2134
+ 0130  FW   R   000  00000000  WINMAPDLGPOINTS            forwarded to PMMERGE.3165
+ 0116  FW   R   000  00000000  WINSETCLIPBRDDATA          forwarded to PMMERGE.2080
+ 0243  FW   R   000  00000000  WINGETLASTERROR            forwarded to PMMERGE.2132
+ 0301  FW   R   000  00000000  WINSETPRESPARAM            forwarded to PMMERGE.3068
+ 0275  FW   R   000  00000000  WINMSGMUXSEMWAIT           forwarded to PMMERGE.3168
+ 0169  FW   R   000  00000000  WINSUBTRACTRECT            forwarded to PMMERGE.3288
+ 1501  FW   R   000  00000000  WINQUERYLANGINFO           forwarded to PMMERGE.3501
+ 0093  FW   R   000  00000000  WINQUERYPOINTER            forwarded to PMMERGE.3194
+ 1601  FW   R   000  00000000  WINSETMSGQIMINFO           forwarded to PMMERGE.3601
+ 0285  FW   R   000  00000000  WINSAVEWINDOWPOS           forwarded to PMMERGE.3234
+ 0003  FW   R   000  00000000  WINREGISTERCLASS           forwarded to PMMERGE.3058
+ 0047  FW   R   000  00000000  WININVALIDATERECT          forwarded to PMMERGE.3033
+ 0250  FW   R   000  00000000  WINQUERYVERSION            forwarded to PMMERGE.2139
+ 0153  FW   R   000  00000000  WINSCROLLWINDOW            forwarded to PMMERGE.3235
+ 0070  FW   R   000  00000000  WINPOSTQUEUEMSG            forwarded to PMMERGE.3173
+ 0625  FW   R   000  00000000  WINRELEASEERASEPS          forwarded to PMMERGE.3226
+ 0265  FW   R   000  00000000  WINQUERYWINDOWDC           forwarded to PMMERGE.3212
+ 0240  FW   R   000  00000000  WINQUERYATOMNAME           forwarded to PMMERGE.2129
+ 1504  FW   R   000  00000000  WINSETLANGVIEWER           forwarded to PMMERGE.3504
+ 0159  FW   R   000  00000000  WINSETRECTEMPTY            forwarded to PMMERGE.2085
+ 0151  FW   R   000  00000000  WINSETSYSCOLORS            forwarded to PMMERGE.3270
+ 0050  FW   R   000  00000000  WINVALIDATEREGION          forwarded to PMMERGE.3303
+ 0008  FW   R   000  00000000  WINSETWINDOWPOS            forwarded to PMMERGE.3072
+ 0083  FW   R   000  00000000  WINISTHREADACTIVE          forwarded to PMMERGE.3153
+ 0108  FW   R   000  00000000  WINCOPYACCELTABLE          forwarded to PMMERGE.2079
+ 0105  FW   R   000  00000000  WINTRANSLATEACCEL          forwarded to PMMERGE.3298
+ 0178  FW   R   000  00000000  WINDEFWINDOWPROC           forwarded to PMMERGE.2094
+ 0004  FW   R   000  00000000  WINQUERYCLASSNAME          forwarded to PMMERGE.3178
+ 0270  FW   R   000  00000000  WINSETWINDOWPTR            forwarded to PMMERGE.3274
+ 0127  FW   R   000  00000000  WINSENDDLGITEMMSG          forwarded to PMMERGE.3061
+ 0058  FW   R   000  00000000  WINCREATEMSGQUEUE          forwarded to PMMERGE.3020
+ 0099  FW   R   000  00000000  WINDESTROYCURSOR           forwarded to PMMERGE.3104
+ 0277  FW   R   000  00000000  WINCANCELSHUTDOWN          forwarded to PMMERGE.3019
+ 0278  FW   R   000  00000000  WINSETWINDOWBITS           forwarded to PMMERGE.3071
+ 0086  FW   R   000  00000000  WINGETCURRENTTIME          forwarded to PMMERGE.3129
+ 0037  FW   R   000  00000000  WINSUBCLASSWINDOW          forwarded to PMMERGE.3075
+ 0033  FW   R   000  00000000  WINGETNEXTWINDOW           forwarded to PMMERGE.3031
+ 0095  FW   R   000  00000000  WINSETPOINTERPOS           forwarded to PMMERGE.3265
+ 0005  FW   R   000  00000000  WINQUERYCLASSINFO          forwarded to PMMERGE.2065
+ 0310  FW   R   000  00000000  WINBUILDPTRHANDLE          forwarded to PMMERGE.2154
+ 1053  FW   R   000  00000000  WINQUERYPROPERTY           forwarded to PMMERGE.5450
+ 0152  FW   R   000  00000000  WINQUERYSYSCOLOR           forwarded to PMMERGE.3207
+ 0016  FW   R   000  00000000  WINSETWINDOWTEXT           forwarded to PMMERGE.3073
+ 0321  FW   R   000  00000000  WINREALIZEPALETTE          forwarded to PMMERGE.3221
+ 0134  FW   R   000  00000000  WINSETDLGITEMTEXT          forwarded to PMMERGE.3064
+ 0007  FW   R   000  00000000  WINDESTROYWINDOW           forwarded to PMMERGE.3024
+ 0149  FW   R   000  00000000  WINQUERYSYSVALUE           forwarded to PMMERGE.3051
+ 0074  FW   R   000  00000000  WINSETMSGINTEREST          forwarded to PMMERGE.3260
+ 0238  FW   R   000  00000000  WINQUERYATOMUSAGE          forwarded to PMMERGE.2127
+ 0034  FW   R   000  00000000  WINENDENUMWINDOWS          forwarded to PMMERGE.3115
+ 0302  FW   R   000  00000000  WINQUERYPRESPARAM          forwarded to PMMERGE.3196
+ 0287  FW   R   000  00000000  WINQUERYQUEUEINFO          forwarded to PMMERGE.3049
+ 0606  FW   R   000  00000000  WINSETSYNCHROMODE          forwarded to PMMERGE.3268
+ 0056  FW   R   000  00000000  WINLOCKVISREGIONS          forwarded to PMMERGE.3163
+ 0632  FW   R   000  00000000  WINSTRETCHPOINTER          forwarded to PMMERGE.3286
+ 0146  FW   R   000  00000000  WINGETMINPOSITION          forwarded to PMMERGE.3135
+ 0147  FW   R   000  00000000  WINGETMAXPOSITION          forwarded to PMMERGE.3134
+ 0220  FW   R   000  00000000  WINCOMPARESTRINGS          forwarded to PMMERGE.2110
+ 1052  FW   R   000  00000000  WINENUMPROPERTIES          forwarded to PMMERGE.5449
+ 1054  FW   R   000  00000000  WINREMOVEPROPERTY          forwarded to PMMERGE.5451
+ 0030  FW   R   000  00000000  WINSETWINDOWULONG          forwarded to PMMERGE.3276
+ 0010  FW   R   000  00000000  WINQUERYWINDOWPOS          forwarded to PMMERGE.3053
+ 0269  FW   R   000  00000000  WINQUERYWINDOWPTR          forwarded to PMMERGE.3214
+ 0089  FW   R   000  00000000  WINDESTROYPOINTER          forwarded to PMMERGE.2071
+ 0233  FW   R   000  00000000  WINCREATEATOMTABLE         forwarded to PMMERGE.2122
+ 0107  FW   R   000  00000000  WINQUERYACCELTABLE         forwarded to PMMERGE.3174
+ 0604  FW   R   000  00000000  WINDELETEPROCEDURE         forwarded to PMMERGE.3102
+ 0214  FW   R   000  00000000  WINENABLEPHYSINPUT         forwarded to PMMERGE.3112
+ 0012  FW   R   000  00000000  WINISWINDOWENABLED         forwarded to PMMERGE.3154
+ 0318  FW   R   000  00000000  WINSETDESKTOPBKGND         forwarded to PMMERGE.3251
+ 0114  FW   R   000  00000000  WINSETCLIPBRDOWNER         forwarded to PMMERGE.3249
+ 1505  FW   R   000  00000000  WINQUERYLANGVIEWER         forwarded to PMMERGE.3505
+ 0303  FW   R   000  00000000  WINREMOVEPRESPARAM         forwarded to PMMERGE.3230
+ 0219  FW   R   000  00000000  WINCPTRANSLATECHAR         forwarded to PMMERGE.2109
+ 0118  FW   R   000  00000000  WINENUMCLIPBRDFMTS         forwarded to PMMERGE.3119
+ 1602  FW   R   000  00000000  WINQUERYMSGQIMINFO         forwarded to PMMERGE.3602
+ 0608  FW   R   000  00000000  WINREGISTERUSERMSG         forwarded to PMMERGE.3224
+ 0140  FW   R   000  00000000  WINCREATESTDWINDOW         forwarded to PMMERGE.3021
+ 0128  FW   R   000  00000000  WINSETDLGITEMSHORT         forwarded to PMMERGE.3252
+ 0051  FW   R   000  00000000  WINQUERYUPDATERECT         forwarded to PMMERGE.3210
+ 0079  FW   R   000  00000000  WINSETACTIVEWINDOW         forwarded to PMMERGE.3063
+ 0239  FW   R   000  00000000  WINQUERYATOMLENGTH         forwarded to PMMERGE.2128
+ 0035  FW   R   000  00000000  WINWINDOWFROMPOINT         forwarded to PMMERGE.3308
+ 0015  FW   R   000  00000000  WINISWINDOWVISIBLE         forwarded to PMMERGE.3036
+ 0248  FW   R   000  00000000  WINCATCH                   forwarded to PMMERGE.2137
+ 0096  FW   R   000  00000000  WINQUERYPOINTERPOS         forwarded to PMMERGE.3195
+ 0036  FW   R   000  00000000  WINMAPWINDOWPOINTS         forwarded to PMMERGE.3166
+ 0101  FW   R   000  00000000  WINQUERYCURSORINFO         forwarded to PMMERGE.2075
+ 0215  FW   R   000  00000000  WINSETCP                   forwarded to PMMERGE.2105
+ 0212  FW   R   000  00000000  WINGETPHYSKEYSTATE         forwarded to PMMERGE.3136
+ 0028  FW   R   000  00000000  WINSETWINDOWUSHORT         forwarded to PMMERGE.3277
+ 0026  FW   R   000  00000000  WINQUERYWINDOWRECT         forwarded to PMMERGE.3055
+ 0221  FW   R   000  00000000  WINUPPER                   forwarded to PMMERGE.2111
+ 0138  FW   R   000  00000000  WINALARM                   forwarded to PMMERGE.3014
+ 0614  FW   R   000  00000000  WINISWINDOWSHOWING         forwarded to PMMERGE.3155
+ 0091  FW   R   000  00000000  WINQUERYSYSPOINTER         forwarded to PMMERGE.2073
+ 0059  FW   R   000  00000000  WINDESTROYMSGQUEUE         forwarded to PMMERGE.3023
+ 0174  FW   R   000  00000000  KBDPACKET                  forwarded to PMMERGE.6000
+ 0017  FW   R   000  00000000  WINQUERYWINDOWTEXT         forwarded to PMMERGE.3216
+ 0633  FW   R   000  00000000  WINSETPOINTEROWNER         forwarded to PMMERGE.3264
+ 0043  FW   R   000  00000000  WINGETPS                   forwarded to PMMERGE.3137
+ 0249  FW   R   000  00000000  WINTHROW                   forwarded to PMMERGE.2138
+ 0125  FW   R   000  00000000  WINDLGBOX                  forwarded to PMMERGE.3107
+ 0065  FW   R   000  00000000  WINGETMSG                  forwarded to PMMERGE.3030
+ 0103  FW   R   000  00000000  WINCREATEACCELTABLE        forwarded to PMMERGE.2077
+ 0048  FW   R   000  00000000  WININVALIDATEREGION        forwarded to PMMERGE.3149
+ 0122  FW   R   000  00000000  WINLOADDLG                 forwarded to PMMERGE.3037
+ 0235  FW   R   000  00000000  WINADDATOM                 forwarded to PMMERGE.2124
+ 0117  FW   R   000  00000000  WINQUERYCLIPBRDDATA        forwarded to PMMERGE.3180
+ 0609  FW   R   000  00000000  WINQUERYANCHORBLOCK        forwarded to PMMERGE.3046
+ 0022  FW   R   000  00000000  WINISCHILD                 forwarded to PMMERGE.3034
+ 0230  FW   R   000  00000000  WINFREEMEM                 forwarded to PMMERGE.2120
+ 0061  FW   R   000  00000000  WINSENDMSG                 forwarded to PMMERGE.3062
+ 0120  FW   R   000  00000000  WINSETCLIPBRDVIEWER        forwarded to PMMERGE.3250
+ 0066  FW   R   000  00000000  WINPEEKMSG                 forwarded to PMMERGE.3042
+ 0055  FW   R   000  00000000  WINLOCKWINDOWUPDATE        forwarded to PMMERGE.3164
+ 0109  FW   R   000  00000000  WINSETHOOK                 forwarded to PMMERGE.3257
+ 0067  FW   R   000  00000000  WINWAITMSG                 forwarded to PMMERGE.3305
+ 0216  FW   R   000  00000000  WINQUERYCP                 forwarded to PMMERGE.2106
+ 0104  FW   R   000  00000000  WINDESTROYACCELTABLE       forwarded to PMMERGE.2078
+ 0234  FW   R   000  00000000  WINDESTROYATOMTABLE        forwarded to PMMERGE.2123
+ 0115  FW   R   000  00000000  WINQUERYCLIPBRDOWNER       forwarded to PMMERGE.3181
+ 0160  FW   R   000  00000000  WINSETRECT                 forwarded to PMMERGE.2086
+ 0069  FW   R   000  00000000  WINPOSTMSG                 forwarded to PMMERGE.3043
+ 0617  FW   R   000  00000000  WINQUERYPOINTERINFO        forwarded to PMMERGE.2176
+ 0317  FW   R   000  00000000  WINQUERYWINDOWMODEL        forwarded to PMMERGE.3213
+ 0135  FW   R   000  00000000  WINQUERYDLGITEMTEXT        forwarded to PMMERGE.3186
+ 0032  FW   R   000  00000000  WINBEGINENUMWINDOWS        forwarded to PMMERGE.3015
+ 0020  FW   R   000  00000000  WINMULTWINDOWFROMIDS       forwarded to PMMERGE.2066
 
 Done
 ******************  c:\os2\dll\pmwinx.dll
@@ -11813,7 +11829,7 @@ Exports:
  0152  32   R   001  0005c0ac  DLGDIRSELECTCOMBOBOXEX     exported, shared data
  0513  32   R   001  000909a4  PEEKMESSAGE                exported, shared data
  0080  32   R   001  0006db50  CREATEICONFROMRESOURCE     exported, shared data
- 0542  FW   R   000  00000003  REGCREATEKEY               exported
+ 0542  FW   R   000  00000000  REGCREATEKEY               forwarded to REGISTRY.3
  0315  32   R   001  00066c24  GETMETAFILE                exported, shared data
  0058  32   R   001  00069170  CREATEBITMAP               exported, shared data
  0060  32   R   001  0006abfc  CREATECARET                exported, shared data
@@ -11828,7 +11844,7 @@ Exports:
  0680  32   R   001  00078548  SUBTRACTRECT               exported, shared data
  0161  32   R   001  00091a44  DRAWMENUBAR                exported, shared data
  0486  32   R   001  000615a0  MESSAGEBEEP                exported, shared data
- 0544  FW   R   000  00000007  REGDELETEKEY               exported
+ 0544  FW   R   000  00000000  REGDELETEKEY               forwarded to REGISTRY.7
  0652  32   R   001  0008cd1c  SETTIMEZONEINFORMATION     exported, shared data
  0417  32   R   001  000786a8  INFLATERECT                exported, shared data
  0619  32   R   001  0008e804  SETFILETIME                exported, shared data
@@ -11864,7 +11880,7 @@ Exports:
  0377  32   R   001  00078d40  GETUPDATERGN               exported, shared data
  0370  32   R   001  00076618  GETTEXTFACE                exported, shared data
  0403  32   R   001  000109f4  GLOBALHANDLE               exported, shared data
- 0554  FW   R   000  0000002a  REGSETVALUE                exported
+ 0554  FW   R   000  00000000  REGSETVALUE                forwarded to REGISTRY.42
  0585  32   R   001  00067e20  SELECTOBJECT               exported, shared data
  0301  32   R   001  0008d1c0  GETLOCALTIME               exported, shared data
  0527  32   R   001  00094bc4  POSTMESSAGE                exported, shared data
@@ -11878,7 +11894,7 @@ Exports:
  0364  32   R   001  000623d0  GETTEMPPATH                exported, shared data
  0561  32   R   001  00088d0c  RELEASEMUTEX               exported, shared data
  0063  32   R   001  0006eda4  CREATECURSOR               exported, shared data
- 0550  FW   R   000  00000017  REGOPENKEYEX               exported
+ 0550  FW   R   000  00000000  REGOPENKEYEX               forwarded to REGISTRY.23
  0625  32   R   001  0008cf04  SETLOCALTIME               exported, shared data
  0237  32   R   001  0006a028  GETCARETPOS                exported, shared data
  1001  32   R   001  00062678  GETSTDHANDLE               exported, shared data
@@ -11889,7 +11905,7 @@ Exports:
  0439  32   R   001  0008c530  ISCHARUPPER                exported, shared data
  0476  32   R   001  0008c7c0  LOCKRESOURCE               exported, shared data
  0168  32   R   001  0008fe70  ENABLEWINDOW               exported, shared data
- 0541  FW   R   000  00000001  REGCLOSEKEY                exported
+ 0541  FW   R   000  00000000  REGCLOSEKEY                forwarded to REGISTRY.1
  0599  32   R   001  000704c4  SETCARETPOS                exported, shared data
  1002  32   R   001  000619b4  SETSTDHANDLE               exported, shared data
  1000  32   R   001  00093988  WINDOWFROMDC               exported, shared data
@@ -11901,10 +11917,10 @@ Exports:
  0297  32   R   001  00092684  GETKEYSTATE                exported, shared data
  0522  32   R   001  0006e74c  POLYPOLYGON                exported, shared data
  0506  32   R   001  00085d24  OPENPROCESS                exported, shared data
- 0547  FW   R   000  0000000c  REGENUMKEYEX               exported
+ 0547  FW   R   000  00000000  REGENUMKEYEX               forwarded to REGISTRY.12
  0288  32   R   001  0005bb8c  GETFILETITLE               exported, shared data
  0213  32   R   001  0008c8b8  FINDRESOURCE               exported, shared data
- 1030  FW   R   000  00000011  REGFLUSHKEY                exported
+ 1030  FW   R   000  00000000  REGFLUSHKEY                forwarded to REGISTRY.17
  0240  32   R   001  00090848  GETCLASSINFO               exported, shared data
  0408  32   R   001  00010650  GLOBALUNLOCK               exported, shared data
  0046  32   R   001  0009047c  CLOSEWINDOW                exported, shared data
@@ -11921,7 +11937,7 @@ Exports:
  0194  32   R   001  000616dc  EXITWINDOWS                exported, shared data
  0054  32   R   001  0006d4fc  COPYMETAFILE               exported, shared data
  0695  32   R   001  00086be8  TLSSETVALUE                exported, shared data
- 0548  FW   R   000  0000000f  REGENUMVALUE               exported
+ 0548  FW   R   000  00000000  REGENUMVALUE               forwarded to REGISTRY.15
  0706  32   R   001  00078778  UPDATEWINDOW               exported, shared data
  0540  32   R   001  0007f6f0  REDRAWWINDOW               exported, shared data
  0502  32   R   001  0000c8cc  OPENCLIPBOARD              exported, shared data
@@ -11992,7 +12008,7 @@ Exports:
  0342  32   R   001  0008a2b8  GETPROFILEINT              exported, shared data
  0211  32   R   001  0006301c  FINDFIRSTFILE              exported, shared data
  0031  32   R   001  0008c614  CHARUPPERBUFF              exported, shared data
- 0552  FW   R   000  0000001e  REGQUERYVALUE              exported
+ 0552  FW   R   000  00000000  REGQUERYVALUE              forwarded to REGISTRY.30
  0388  32   R   001  00092c64  GETWINDOWRECT              exported, shared data
  0584  32   R   001  0007ae4c  SELECTCLIPRGN              exported, shared data
  0085  32   R   001  0007d81c  CREATEPALETTE              exported, shared data
@@ -12015,7 +12031,7 @@ Exports:
  0663  32   R   001  0008f29c  SETWINDOWTEXT              exported, shared data
  0591  32   R   001  0006f970  SETBITMAPBITS              exported, shared data
  0093  32   R   001  0007ee5c  CREATERECTRGN              exported, shared data
- 0555  FW   R   000  0000002b  REGSETVALUEEX              exported
+ 0555  FW   R   000  00000000  REGSETVALUEEX              forwarded to REGISTRY.43
  0631  32   R   001  00075a18  SETMITERLIMIT              exported, shared data
  0659  32   R   001  0002b740  SETWINDOWLONG              exported, shared data
  0586  32   R   001  0007cfb0  SELECTPALETTE              exported, shared data
@@ -12041,9 +12057,9 @@ Exports:
  0195  32   R   001  000616c8  EXITWINDOWSEX              exported, shared data
  0646  32   R   001  0008ce08  SETSYSTEMTIME              exported, shared data
  0148  32   R   001  0005d350  DIALOGBOXPARAM             exported, shared data
- 0545  FW   R   000  00000009  REGDELETEVALUE             exported
+ 0545  FW   R   000  00000000  REGDELETEVALUE             forwarded to REGISTRY.9
  0536  32   R   001  00077a50  REALIZEPALETTE             exported, shared data
- 0543  FW   R   000  00000004  REGCREATEKEYEX             exported
+ 0543  FW   R   000  00000000  REGCREATEKEYEX             forwarded to REGISTRY.4
  0467  32   R   001  0008cfec  LOCALFILETIMETOFILETIME    exported, shared data
  0442  32   R   001  0008c518  ISDBCSLEADBYTE             exported, shared data
  0143  32   R   001  000682a0  DESTROYCURSOR              exported, shared data
@@ -12179,12 +12195,12 @@ Exports:
  0266  32   R   001  0005efe4  GETDIBCOLORTABLE           exported, shared data
  0081  32   R   001  00092250  CREATEMDIWINDOW            exported, shared data
  0077  32   R   001  0006f4cc  CREATEHATCHBRUSH           exported, shared data
- 0551  FW   R   000  0000001a  REGQUERYINFOKEY            exported
+ 0551  FW   R   000  00000000  REGQUERYINFOKEY            forwarded to REGISTRY.26
  0511  32   R   001  00068c54  PATBLT                     exported, shared data
  0607  32   R   001  0005efd0  SETDIBCOLORTABLE           exported, shared data
  0018  32   R   001  0006b078  BITBLT                     exported, shared data
  0121  32   R   001  00058d8c  DDEQUERYCONVINFO           exported, shared data
- 0553  FW   R   000  0000001f  REGQUERYVALUEEX            exported
+ 0553  FW   R   000  00000000  REGQUERYVALUEEX            forwarded to REGISTRY.31
  0125  32   R   001  00058d3c  DDESETUSERHANDLE           exported, shared data
  0726  32   R   001  00063404  _LOPEN                     exported, shared data
  0446  32   R   001  0009151c  ISMENU                     exported, shared data
@@ -12496,7 +12512,7 @@ Exports:
  0532  32   R   001  0007e320  PTINREGION                 exported, shared data
  0312  32   R   001  00090b10  GETMESSAGEEXTRAINFO        exported, shared data
  0138  32   R   001  00091ab8  DELETEMENU                 exported, shared data
- 0549  FW   R   000  00000016  REGOPENKEY                 exported
+ 0549  FW   R   000  00000000  REGOPENKEY                 forwarded to REGISTRY.22
  0105  32   R   001  00059654  DDECMPSTRINGHANDLES        exported, shared data
  0487  32   R   001  0005b4b0  MESSAGEBOX                 exported, shared data
  5003  32   R   001  00067460  _CREATEICONINDIRECT        exported, shared data
@@ -12510,7 +12526,7 @@ Exports:
  0015  32   R   001  0009054c  BEGINDEFERWINDOWPOS        exported, shared data
  0459  32   R   001  00068008  LOADCURSOR                 exported, shared data
  0048  32   R   001  0005e5a0  COMMDLGEXTENDEDERROR       exported, shared data
- 0546  FW   R   000  0000000b  REGENUMKEY                 exported
+ 0546  FW   R   000  00000000  REGENUMKEY                 forwarded to REGISTRY.11
  0362  32   R   001  00076af4  GETTABBEDTEXTEXTENT        exported, shared data
  0565  32   R   001  0009127c  REMOVEMENU                 exported, shared data
  0488  32   R   001  00091308  MODIFYMENU                 exported, shared data
@@ -12814,14 +12830,14 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0001  FW   R   000  000002a2  DOSREADQUEUE               exported
- 0005  FW   R   000  000002a6  DOSPEEKQUEUE               exported
- 0007  FW   R   000  000002a8  DOSOPENQUEUE               exported
- 0002  FW   R   000  000002a3  DOSPURGEQUEUE              exported
- 0003  FW   R   000  000002a4  DOSCLOSEQUEUE              exported
- 0004  FW   R   000  000002a5  DOSQUERYQUEUE              exported
- 0006  FW   R   000  000002a7  DOSWRITEQUEUE              exported
- 0008  FW   R   000  000002a9  DOSCREATEQUEUE             exported
+ 0001  FW   R   000  00000000  DOSREADQUEUE               forwarded to DOSCALLS.674
+ 0005  FW   R   000  00000000  DOSPEEKQUEUE               forwarded to DOSCALLS.678
+ 0007  FW   R   000  00000000  DOSOPENQUEUE               forwarded to DOSCALLS.680
+ 0002  FW   R   000  00000000  DOSPURGEQUEUE              forwarded to DOSCALLS.675
+ 0003  FW   R   000  00000000  DOSCLOSEQUEUE              forwarded to DOSCALLS.676
+ 0004  FW   R   000  00000000  DOSQUERYQUEUE              forwarded to DOSCALLS.677
+ 0006  FW   R   000  00000000  DOSWRITEQUEUE              forwarded to DOSCALLS.679
+ 0008  FW   R   000  00000000  DOSCREATEQUEUE             forwarded to DOSCALLS.681
 
 Done
 ******************  c:\os2\dll\REGISTRY.DLL
@@ -13700,6 +13716,7 @@ Number of memory pages:         0x00000d (13)
 Initial CS:EIP:                 object 1  offset 0x008f88
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          3
+Extra heap allocation:          0x002000 (8192) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -13745,41 +13762,41 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0016  FW   R   000  000002bd  DOSMODEUNDO                exported
- 0033  FW   R   000  000002cc  DOSSMOPENDD                exported
- 0019  FW   R   000  000002c0  DOSMODEWAIT                exported
- 0027  FW   R   000  000002c7  DOSSMHDEINIT               exported
- 0002  FW   R   000  000002af  DOSSMSWITCH                exported
- 0034  FW   R   000  00000358  QHKEYBDHANDLE              exported
- 0004  FW   R   000  000002b1  DOSGETTIMES                exported
- 0006  FW   R   000  000002b3  DOSSCRUNLOCK               exported
- 0035  FW   R   000  00000359  QHMOUSEHANDLE              exported
- 0030  FW   R   000  00000357  DOSSMSYSINIT               exported
- 0005  FW   R   000  000002b2  DOSSMSETTITLE              exported
- 0007  FW   R   000  000002b4  DOSSMDOAPPREQ              exported
- 0031  FW   R   000  000002ca  DOSSMNOTIFYDD              exported
- 0014  FW   R   000  000002bb  DOSSETSESSION              exported
- 0032  FW   R   000  000002cb  DOSSMNOTIFYDD2             exported
- 0041  FW   R   000  000002a1  DOSREGISTERNOTIFICATION    exported
- 0018  FW   R   000  000002bf  DOSSMGETSTATUS             exported
- 0020  FW   R   000  000002c1  DOSSMTERMINATE             exported
- 0021  FW   R   000  000002c2  DOSSMGETAPPREQ             exported
- 0001  FW   R   000  000002ae  DOSSMSGDOPOPUP             exported
- 0028  FW   R   000  000002c8  DOSSMPMPRESENT             exported
- 0008  FW   R   000  000002b5  DOSSTOPSESSION             exported
- 0023  FW   R   000  000002c3  DOSSMINITIALIZE            exported
- 0029  FW   R   000  000002c9  DOSSMREGISTERDD            exported
- 0003  FW   R   000  000002b0  DOSSMSERVEAPPREQ           exported
- 0009  FW   R   000  000002b6  DOSSELECTSESSION           exported
- 0011  FW   R   000  000002b8  DOSSAVREDRAWWAIT           exported
- 0012  FW   R   000  000002b9  DOSSAVREDRAWUNDO           exported
- 0013  FW   R   000  000002ba  DOSSMSGENDPOPUP            exported
- 0015  FW   R   000  000002bc  DOSSETMNLOCKTIME           exported
- 0017  FW   R   000  000002be  DOSSTARTSESSION            exported
- 0025  FW   R   000  000002c5  DOSSMPARENTSWITCH          exported
- 0026  FW   R   000  000002c6  DOSSMPAUSE                 exported
- 0010  FW   R   000  000002b7  DOSSCRLOCK                 exported
- 0024  FW   R   000  000002c4  DOSSMSTART                 exported
+ 0016  FW   R   000  00000000  DOSMODEUNDO                forwarded to DOSCALLS.701
+ 0033  FW   R   000  00000000  DOSSMOPENDD                forwarded to DOSCALLS.716
+ 0019  FW   R   000  00000000  DOSMODEWAIT                forwarded to DOSCALLS.704
+ 0027  FW   R   000  00000000  DOSSMHDEINIT               forwarded to DOSCALLS.711
+ 0002  FW   R   000  00000000  DOSSMSWITCH                forwarded to DOSCALLS.687
+ 0034  FW   R   000  00000000  QHKEYBDHANDLE              forwarded to DOSCALLS.856
+ 0004  FW   R   000  00000000  DOSGETTIMES                forwarded to DOSCALLS.689
+ 0006  FW   R   000  00000000  DOSSCRUNLOCK               forwarded to DOSCALLS.691
+ 0035  FW   R   000  00000000  QHMOUSEHANDLE              forwarded to DOSCALLS.857
+ 0030  FW   R   000  00000000  DOSSMSYSINIT               forwarded to DOSCALLS.855
+ 0005  FW   R   000  00000000  DOSSMSETTITLE              forwarded to DOSCALLS.690
+ 0007  FW   R   000  00000000  DOSSMDOAPPREQ              forwarded to DOSCALLS.692
+ 0031  FW   R   000  00000000  DOSSMNOTIFYDD              forwarded to DOSCALLS.714
+ 0014  FW   R   000  00000000  DOSSETSESSION              forwarded to DOSCALLS.699
+ 0032  FW   R   000  00000000  DOSSMNOTIFYDD2             forwarded to DOSCALLS.715
+ 0041  FW   R   000  00000000  DOSREGISTERNOTIFICATION    forwarded to DOSCALLS.673
+ 0018  FW   R   000  00000000  DOSSMGETSTATUS             forwarded to DOSCALLS.703
+ 0020  FW   R   000  00000000  DOSSMTERMINATE             forwarded to DOSCALLS.705
+ 0021  FW   R   000  00000000  DOSSMGETAPPREQ             forwarded to DOSCALLS.706
+ 0001  FW   R   000  00000000  DOSSMSGDOPOPUP             forwarded to DOSCALLS.686
+ 0028  FW   R   000  00000000  DOSSMPMPRESENT             forwarded to DOSCALLS.712
+ 0008  FW   R   000  00000000  DOSSTOPSESSION             forwarded to DOSCALLS.693
+ 0023  FW   R   000  00000000  DOSSMINITIALIZE            forwarded to DOSCALLS.707
+ 0029  FW   R   000  00000000  DOSSMREGISTERDD            forwarded to DOSCALLS.713
+ 0003  FW   R   000  00000000  DOSSMSERVEAPPREQ           forwarded to DOSCALLS.688
+ 0009  FW   R   000  00000000  DOSSELECTSESSION           forwarded to DOSCALLS.694
+ 0011  FW   R   000  00000000  DOSSAVREDRAWWAIT           forwarded to DOSCALLS.696
+ 0012  FW   R   000  00000000  DOSSAVREDRAWUNDO           forwarded to DOSCALLS.697
+ 0013  FW   R   000  00000000  DOSSMSGENDPOPUP            forwarded to DOSCALLS.698
+ 0015  FW   R   000  00000000  DOSSETMNLOCKTIME           forwarded to DOSCALLS.700
+ 0017  FW   R   000  00000000  DOSSTARTSESSION            forwarded to DOSCALLS.702
+ 0025  FW   R   000  00000000  DOSSMPARENTSWITCH          forwarded to DOSCALLS.709
+ 0026  FW   R   000  00000000  DOSSMPAUSE                 forwarded to DOSCALLS.710
+ 0010  FW   R   000  00000000  DOSSCRLOCK                 forwarded to DOSCALLS.695
+ 0024  FW   R   000  00000000  DOSSMSTART                 forwarded to DOSCALLS.708
 
 Done
 ******************  c:\os2\dll\SHIELD.DLl
@@ -15001,6 +15018,7 @@ Number of memory pages:         0x00000b (11)
 Initial CS:EIP:                 object 1  offset 00000000
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          2
+Extra heap allocation:          0x004000 (16384) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -15017,8 +15035,8 @@ Exports:
  0003  32   N   001  0000174c  THAIISTHAIFONT             exported, shared data
  0011  32   N   001  0000173c  THAIQUERYISTHAI            exported, shared data
  0004  32   N   001  000017ec  THAIFRAMEWNDPROC           exported, shared data
- 0005  FW   N   000  00000001  THAIFINDWORDHOOK           exported
- 0006  FW   N   000  00000003  THAIWORDSEPERATE           exported
+ 0005  FW   N   000  00000000  THAIFINDWORDHOOK           forwarded to FW2DLL.1
+ 0006  FW   N   000  00000000  THAIWORDSEPERATE           forwarded to FW2DLL.3
  0107  32   N   001  00003830  BASEOS_SETKBDLAYER         exported, shared data
  0015  32   N   001  000017c0  SHOWPANEL                  exported, shared data
  0012  32   N   001  00001744  THAIQUERYISKESMANEE        exported, shared data
@@ -15043,6 +15061,7 @@ Number of memory pages:         0x00000b (11)
 Initial CS:EIP:                 object 1  offset 00000000
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          2
+Extra heap allocation:          0x002710 (10000) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -15134,15 +15153,15 @@ no.  virtual  virtual  map      map      flags
 Exports:
  ord  type res  obj   offset   name
  0001  32   N   001  0000013d  UniCreateUconvObject       exported
- 0002  FW   N   000  00000002  UniUconvToUcs              exported
- 0003  FW   N   000  00000003  UniUconvFromUcs            exported
+ 0002  FW   N   000  00000000  UniUconvToUcs              forwarded to UCV32.2
+ 0003  FW   N   000  00000000  UniUconvFromUcs            forwarded to UCV32.3
  0004  32   N   001  00000184  UniFreeUconvObject         exported
- 0007  FW   N   000  00000007  UniQueryUconvObject        exported
- 0008  FW   N   000  00000008  UniSetUconvObject          exported
- 0009  FW   N   000  00000009  UniQueryUconvCp            exported
- 0010  FW   N   000  0000000a  UniMapCpToUcsCp            exported
- 0011  FW   N   000  0000000b  UniStrFromUcs              exported
- 0012  FW   N   000  0000000c  UniStrToUcs                exported
+ 0007  FW   N   000  00000000  UniQueryUconvObject        forwarded to UCV32.7
+ 0008  FW   N   000  00000000  UniSetUconvObject          forwarded to UCV32.8
+ 0009  FW   N   000  00000000  UniQueryUconvCp            forwarded to UCV32.9
+ 0010  FW   N   000  00000000  UniMapCpToUcsCp            forwarded to UCV32.10
+ 0011  FW   N   000  00000000  UniStrFromUcs              forwarded to UCV32.11
+ 0012  FW   N   000  00000000  UniStrToUcs                forwarded to UCV32.12
  0013  32   N   001  000001e0  _UniMalloc                 exported
  0014  32   N   001  00000216  _UniFree                   exported
 
@@ -15208,6 +15227,7 @@ Number of memory pages:         0x000028 (40)
 Initial CS:EIP:                 object 3  offset 0x00e5da
 Initial SS:ESP:                 object 0  offset 00000000
 Automatic data object:          5
+Extra heap allocation:          0x112a880 (18000000) bytes
 
 no.  virtual  virtual  map      map      flags
      address  size     index    size
@@ -15629,69 +15649,69 @@ Automatic data object:          0
 
 Exports:
  ord  type res  obj   offset   name
- 0035  FW   R   000  00000324  VIOMODEUNDO                exported
- 0056  FW   R   000  00000338  VIOCREATEPS                exported
- 0037  FW   R   000  00000326  VIOMODEWAIT                exported
- 0074  FW   R   000  0000034a  XVIOCREATECA               exported
- 0070  FW   R   000  00000346  VIOGLOBALREG               exported
- 0044  FW   R   000  0000032c  VIOSCROLLLF                exported
- 0045  FW   R   000  0000032d  VIOREGISTER                exported
- 0046  FW   R   000  0000032e  VIOGETCONFIG               exported
- 0047  FW   R   000  0000032f  VIOSCROLLDN                exported
- 0049  FW   R   000  00000331  VIOGETSTATE                exported
- 0051  FW   R   000  00000333  VIOSETSTATE                exported
- 0052  FW   R   000  00000334  VIOWRTNCELL                exported
- 0053  FW   R   000  00000335  VIOWRTNCHAR                exported
- 0001  FW   R   000  00000302  VIOENDPOPUP                exported
- 0007  FW   R   000  00000308  VIOSCROLLUP                exported
- 0009  FW   R   000  0000030a  VIOGETCURPOS               exported
- 0012  FW   R   000  0000030d  VIOSCROLLRT                exported
- 0015  FW   R   000  00000310  VIOSETCURPOS               exported
- 0018  FW   R   000  00000313  VIOSCRUNLOCK               exported
- 0026  FW   R   000  0000031b  VIOWRTNATTR                exported
- 0055  FW   R   000  00000337  VIOASSOCIATE               exported
- 0061  FW   R   000  0000033d  VIODESTROYPS               exported
- 0002  FW   R   000  00000303  VIOGETPHYSBUF              exported
- 0006  FW   R   000  00000307  VIODEREGISTER              exported
- 0010  FW   R   000  0000030b  VIOWRTCELLSTR              exported
- 0013  FW   R   000  0000030e  VIOWRTCHARSTR              exported
- 0027  FW   R   000  0000031c  VIOGETCURTYPE              exported
- 0064  FW   R   000  00000340  VIOQUERYFONTS              exported
- 0032  FW   R   000  00000321  VIOSETCURTYPE              exported
- 0073  FW   R   000  00000349  XVIODESTROYCA              exported
- 0057  FW   R   000  00000339  VIODELETESETID             exported
- 0024  FW   R   000  00000319  VIOREADCELLSTR             exported
- 0030  FW   R   000  0000031f  VIOREADCHARSTR             exported
- 0050  FW   R   000  00000332  VIOPRTSCTOGGLE             exported
- 0076  FW   R   000  0000034c  XVIOGETCASTATE             exported
- 0071  FW   R   000  00000347  XVIOSETCASTATE             exported
- 0062  FW   R   000  0000033e  VIOQUERYSETIDS             exported
- 0075  FW   R   000  0000034b  VIOCHECKCHARTYPE           exported
- 0067  FW   R   000  00000343  VIOGETPSADDRESS            exported
- 0060  FW   R   000  0000033c  VIOCREATELOGFONT           exported
- 0025  FW   R   000  0000031a  VIOSAVREDRAWWAIT           exported
- 0028  FW   R   000  0000031d  VIOSAVREDRAWUNDO           exported
- 0048  FW   R   000  00000330  VIOWRTCHARSTRATT           exported
- 0072  FW   R   000  00000348  XVIOCHECKCHARTYPE          exported
- 0040  FW   R   000  00000328  VIOGETCP                   exported
- 0042  FW   R   000  0000032a  VIOSETCP                   exported
- 0008  FW   R   000  00000309  VIOPRTSC                   exported
- 0011  FW   R   000  0000030c  VIOPOPUP                   exported
- 0031  FW   R   000  00000320  VIOGETBUF                  exported
- 0059  FW   R   000  0000033b  VIOGETORG                  exported
- 0063  FW   R   000  0000033f  VIOSETORG                  exported
- 0066  FW   R   000  00000342  VIOSHOWPS                  exported
- 0019  FW   R   000  00000314  VIOWRTTTY                  exported
- 0003  FW   R   000  00000304  VIOGETANSI                 exported
- 0005  FW   R   000  00000306  VIOSETANSI                 exported
- 0021  FW   R   000  00000316  VIOGETMODE                 exported
- 0022  FW   R   000  00000317  VIOSETMODE                 exported
- 0023  FW   R   000  00000318  VIOSCRLOCK                 exported
- 0029  FW   R   000  0000031e  VIOGETFONT                 exported
- 0033  FW   R   000  00000322  VIOSETFONT                 exported
- 0058  FW   R   000  0000033a  VIOGETDEVICECELLSIZE       exported
- 0065  FW   R   000  00000341  VIOSETDEVICECELLSIZE       exported
- 0043  FW   R   000  0000032b  VIOSHOWBUF                 exported
+ 0035  FW   R   000  00000000  VIOMODEUNDO                forwarded to DOSCALLS.804
+ 0056  FW   R   000  00000000  VIOCREATEPS                forwarded to DOSCALLS.824
+ 0037  FW   R   000  00000000  VIOMODEWAIT                forwarded to DOSCALLS.806
+ 0074  FW   R   000  00000000  XVIOCREATECA               forwarded to DOSCALLS.842
+ 0070  FW   R   000  00000000  VIOGLOBALREG               forwarded to DOSCALLS.838
+ 0044  FW   R   000  00000000  VIOSCROLLLF                forwarded to DOSCALLS.812
+ 0045  FW   R   000  00000000  VIOREGISTER                forwarded to DOSCALLS.813
+ 0046  FW   R   000  00000000  VIOGETCONFIG               forwarded to DOSCALLS.814
+ 0047  FW   R   000  00000000  VIOSCROLLDN                forwarded to DOSCALLS.815
+ 0049  FW   R   000  00000000  VIOGETSTATE                forwarded to DOSCALLS.817
+ 0051  FW   R   000  00000000  VIOSETSTATE                forwarded to DOSCALLS.819
+ 0052  FW   R   000  00000000  VIOWRTNCELL                forwarded to DOSCALLS.820
+ 0053  FW   R   000  00000000  VIOWRTNCHAR                forwarded to DOSCALLS.821
+ 0001  FW   R   000  00000000  VIOENDPOPUP                forwarded to DOSCALLS.770
+ 0007  FW   R   000  00000000  VIOSCROLLUP                forwarded to DOSCALLS.776
+ 0009  FW   R   000  00000000  VIOGETCURPOS               forwarded to DOSCALLS.778
+ 0012  FW   R   000  00000000  VIOSCROLLRT                forwarded to DOSCALLS.781
+ 0015  FW   R   000  00000000  VIOSETCURPOS               forwarded to DOSCALLS.784
+ 0018  FW   R   000  00000000  VIOSCRUNLOCK               forwarded to DOSCALLS.787
+ 0026  FW   R   000  00000000  VIOWRTNATTR                forwarded to DOSCALLS.795
+ 0055  FW   R   000  00000000  VIOASSOCIATE               forwarded to DOSCALLS.823
+ 0061  FW   R   000  00000000  VIODESTROYPS               forwarded to DOSCALLS.829
+ 0002  FW   R   000  00000000  VIOGETPHYSBUF              forwarded to DOSCALLS.771
+ 0006  FW   R   000  00000000  VIODEREGISTER              forwarded to DOSCALLS.775
+ 0010  FW   R   000  00000000  VIOWRTCELLSTR              forwarded to DOSCALLS.779
+ 0013  FW   R   000  00000000  VIOWRTCHARSTR              forwarded to DOSCALLS.782
+ 0027  FW   R   000  00000000  VIOGETCURTYPE              forwarded to DOSCALLS.796
+ 0064  FW   R   000  00000000  VIOQUERYFONTS              forwarded to DOSCALLS.832
+ 0032  FW   R   000  00000000  VIOSETCURTYPE              forwarded to DOSCALLS.801
+ 0073  FW   R   000  00000000  XVIODESTROYCA              forwarded to DOSCALLS.841
+ 0057  FW   R   000  00000000  VIODELETESETID             forwarded to DOSCALLS.825
+ 0024  FW   R   000  00000000  VIOREADCELLSTR             forwarded to DOSCALLS.793
+ 0030  FW   R   000  00000000  VIOREADCHARSTR             forwarded to DOSCALLS.799
+ 0050  FW   R   000  00000000  VIOPRTSCTOGGLE             forwarded to DOSCALLS.818
+ 0076  FW   R   000  00000000  XVIOGETCASTATE             forwarded to DOSCALLS.844
+ 0071  FW   R   000  00000000  XVIOSETCASTATE             forwarded to DOSCALLS.839
+ 0062  FW   R   000  00000000  VIOQUERYSETIDS             forwarded to DOSCALLS.830
+ 0075  FW   R   000  00000000  VIOCHECKCHARTYPE           forwarded to DOSCALLS.843
+ 0067  FW   R   000  00000000  VIOGETPSADDRESS            forwarded to DOSCALLS.835
+ 0060  FW   R   000  00000000  VIOCREATELOGFONT           forwarded to DOSCALLS.828
+ 0025  FW   R   000  00000000  VIOSAVREDRAWWAIT           forwarded to DOSCALLS.794
+ 0028  FW   R   000  00000000  VIOSAVREDRAWUNDO           forwarded to DOSCALLS.797
+ 0048  FW   R   000  00000000  VIOWRTCHARSTRATT           forwarded to DOSCALLS.816
+ 0072  FW   R   000  00000000  XVIOCHECKCHARTYPE          forwarded to DOSCALLS.840
+ 0040  FW   R   000  00000000  VIOGETCP                   forwarded to DOSCALLS.808
+ 0042  FW   R   000  00000000  VIOSETCP                   forwarded to DOSCALLS.810
+ 0008  FW   R   000  00000000  VIOPRTSC                   forwarded to DOSCALLS.777
+ 0011  FW   R   000  00000000  VIOPOPUP                   forwarded to DOSCALLS.780
+ 0031  FW   R   000  00000000  VIOGETBUF                  forwarded to DOSCALLS.800
+ 0059  FW   R   000  00000000  VIOGETORG                  forwarded to DOSCALLS.827
+ 0063  FW   R   000  00000000  VIOSETORG                  forwarded to DOSCALLS.831
+ 0066  FW   R   000  00000000  VIOSHOWPS                  forwarded to DOSCALLS.834
+ 0019  FW   R   000  00000000  VIOWRTTTY                  forwarded to DOSCALLS.788
+ 0003  FW   R   000  00000000  VIOGETANSI                 forwarded to DOSCALLS.772
+ 0005  FW   R   000  00000000  VIOSETANSI                 forwarded to DOSCALLS.774
+ 0021  FW   R   000  00000000  VIOGETMODE                 forwarded to DOSCALLS.790
+ 0022  FW   R   000  00000000  VIOSETMODE                 forwarded to DOSCALLS.791
+ 0023  FW   R   000  00000000  VIOSCRLOCK                 forwarded to DOSCALLS.792
+ 0029  FW   R   000  00000000  VIOGETFONT                 forwarded to DOSCALLS.798
+ 0033  FW   R   000  00000000  VIOSETFONT                 forwarded to DOSCALLS.802
+ 0058  FW   R   000  00000000  VIOGETDEVICECELLSIZE       forwarded to DOSCALLS.826
+ 0065  FW   R   000  00000000  VIOSETDEVICECELLSIZE       forwarded to DOSCALLS.833
+ 0043  FW   R   000  00000000  VIOSHOWBUF                 forwarded to DOSCALLS.811
 
 Done
 ******************  c:\os2\dll\vman.dll
@@ -15901,7 +15921,7 @@ Exports:
  0033  32   N   001  0000ef00  WPFontPaletteNewClass      exported, shared data
  0143  32   N   007  00009ec8  M_WPSystemCClassData       exported, shared data
  0123  32   N   007  00003a0c  M_WPKeyboardClassData      exported, shared data
- 0112  FW   N   000  00000005  M_WPWinConfigNewClass      exported
+ 0112  FW   N   000  00000000  M_WPWinConfigNewClass      forwarded to WINCFG.5
  0127  32   N   001  0000d960  M_WPCountryNewClass        exported, shared data
  0124  32   N   001  00012964  M_WPKeyboardNewClass       exported, shared data
  0125  32   N   007  00002288  M_WPCountryCClassData      exported, shared data
@@ -15909,13 +15929,13 @@ Exports:
  0032  32   N   007  00002ecc  WPFontPaletteClassData     exported, shared data
  0036  32   N   001  0000a1c4  WPColorPaletteNewClass     exported, shared data
  0015  32   N   001  0002ede0  WPSpecialNeedsNewClass     exported, shared data
- 0111  FW   N   000  00000006  M_WPWinConfigClassData     exported
+ 0111  FW   N   000  00000000  M_WPWinConfigClassData     forwarded to WINCFG.6
  0122  32   N   007  00003a10  M_WPKeyboardCClassData     exported, shared data
  0035  32   N   007  000011e8  WPColorPaletteClassData    exported, shared data
  0014  32   N   007  00008758  WPSpecialNeedsClassData    exported, shared data
  0031  32   N   007  00002ed4  WPFontPaletteCClassData    exported, shared data
  0034  32   N   007  000011ec  WPColorPaletteCClassData   exported, shared data
- 0110  FW   N   000  00000007  M_WPWinConfigCClassData    exported
+ 0110  FW   N   000  00000000  M_WPWinConfigCClassData    forwarded to WINCFG.7
  0013  32   N   007  0000875c  WPSpecialNeedsCClassData   exported, shared data
  0042  32   N   001  0002df90  WPSchemePaletteNewClass    exported, shared data
  0114  32   N   007  00008848  M_WPSpecialNeedsClassData  exported, shared data
@@ -15966,13 +15986,13 @@ Exports:
  0025  32   N   007  000020a8  WPCountryCClassData        exported, shared data
  0128  32   N   007  0000070c  M_WPClockCClassData        exported, shared data
  0022  32   N   007  00003848  WPKeyboardCClassData       exported, shared data
- 0051  FW   N   000  00000002  WPWinConfigNewClass        exported
+ 0051  FW   N   000  00000000  WPWinConfigNewClass        forwarded to WINCFG.2
  0116  32   N   007  00005678  M_WPMouseCClassData        exported, shared data
  0119  32   N   007  00008560  M_WPSoundCClassData        exported, shared data
  0139  32   N   001  0001d34c  M_WPPaletteNewClass        exported, shared data
  0147  32   N   007  00006bac  M_WPPowerCClassData        exported, shared data
- 0049  FW   N   000  00000004  WPWinConfigCClassData      exported
- 0050  FW   N   000  00000003  WPWinConfigClassData       exported
+ 0049  FW   N   000  00000000  WPWinConfigCClassData      forwarded to WINCFG.4
+ 0050  FW   N   000  00000000  WPWinConfigClassData       forwarded to WINCFG.3
 
 Done
 ******************  c:\os2\dll\WPCONMRI.DLL

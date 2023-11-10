@@ -82,15 +82,15 @@ typedef struct _EXEHDRINFO
     // LX stuff
     // uint8_t ostype;     // OS type
     // uint8_t cpureq;     // CPU type
-    uint8_t moduletype; // MFlags-Module
-    uint8_t pmcompat;   // MFlags : PMtype
-    uint8_t noextfix;   // MFlags :
-    uint8_t nointfix;   // MFlags :
-    uint8_t sysdll;     // MFlags :
-    uint8_t procinit;   // MFlags :
-    uint8_t procterm;   // MFlags :
-    uint8_t noload;     // MFlags :
-    uint8_t mpunsafe;   // MFlags :
+    // uint8_t moduletype; // MFlags-Module
+    // uint8_t pmcompat;   // MFlags : PMtype
+    // uint8_t noextfix;   // MFlags :
+    // uint8_t nointfix;   // MFlags :
+    // uint8_t sysdll;     // MFlags :
+    // uint8_t procinit;   // MFlags :
+    // uint8_t procterm;   // MFlags :
+    // uint8_t noload;     // MFlags :
+    // uint8_t mpunsafe;   // MFlags :
     // uint32_t mpages;    // Module # pages
     // uint32_t startobj;  // Object # for instruction pointer
     // uint32_t eip;       // Extended instruction pointer

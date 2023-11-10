@@ -128,15 +128,18 @@ struct RESTABLE
 // Header of message file
 typedef struct _LXHDRINFO
 {
+    
+    // MFlags
     uint8_t moduletype; // MFlags-Module
     uint8_t pmcompat;   // MFlags : PMtype
-    uint8_t noextfix;   // MFlags :
-    uint8_t nointfix;   // MFlags :
-    uint8_t sysdll;     // MFlags :
-    uint8_t procinit;   // MFlags :
-    uint8_t procterm;   // MFlags :
-    uint8_t noload;     // MFlags :
-    uint8_t mpunsafe;   // MFlags :
+    uint8_t noextfix;   // MFlags : NO External Fixups in .EXE
+    uint8_t nointfix;   // MFlags : NO Internal Fixups in .EXE
+    uint8_t sysdll;     // MFlags : System DLL, Internal Fixups discarded
+    uint8_t procinit;   // MFlags : Per-Process Library Initialization
+    uint8_t procterm;   // MFlags : Per-Process Library Termination
+    uint8_t noload;     // MFlags : Module not Loadable
+    uint8_t mpunsafe;   // MFlags : Not safe multi processor
+
 
 
     uint32_t modulever;
@@ -149,6 +152,9 @@ typedef struct _LXHDRINFO
     uint32_t fixupsize;
     uint32_t fpagetab;
     uint32_t frectab;
+    
+    uint32_t stacksize;
+    uint32_t heapsize;
 
     // imports
     uint32_t importpos;

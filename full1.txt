@@ -1,0 +1,925 @@
+
+Operating System/2 Executable File Header Utility
+Version 4.01.001 Oct  4 2001
+Copyright (C) IBM Corporation 1988-2001
+Copyright (C) Microsoft Corp. 1988-1992.
+All rights reserved.
+
+.EXE size (bytes)         aac4
+Magic number:             5a4d
+Bytes on last page:       0080
+Pages in file:            0001
+Relocations:              0000
+Paragraphs in header:     0004
+Extra paragraphs needed:  0000
+Extra paragraphs wanted:  ffff
+Initial stack location:   0000:00b8
+Word checksum:            0000
+Entry point:              0000:0000
+Relocation table address: 0040
+Reserved words:
+ 0000 0000 0000 0000 0000 0000 0000 0000
+ 0000 0000 0000 0000 0000
+New executable header address:  00000080
+Memory needed:            1K
+
+Library:                        acpi32
+Description:                    @#Arca Noae LLC:3.23.17#@##1## 23 Apr 2023 14:09:14     DAZAR1    ::::17::@@ACPI API DLL for OS/2 (c) 2023 Arca Noae LLC
+Executable format level:        0
+CPU type:                       Intel 80386 or upwardly compatible
+Operating system:               Operating System/2
+
+Module type:                    Dynamic link library
+                                NO internal fixups in executable image
+Number of memory pages:         0000000a (10)
+Initial CS:EIP:                 object 0 offset 00000000
+Initial SS:ESP:                 object 0 offset 00000000
+Automatic data object:          2
+Memory page size:               00001000
+Page shift alignment:           00000000
+Fixup section size:             000013fb
+Fixup section checksum:         00000000
+Loader section size:            00000278
+Loader section checksum:        00000000
+Object Table:                   00000144 length 00000080 (128)
+Object Table Entries:           00000002 (2)
+Resource Table:                 000001c4 length 00000000 (0)
+Resource Table Entries:         00000000 (0)
+Resident Names Table:           000001c4 length 0000000a (10)
+Entry Table:                    000001ce length 000001ee (494)
+Module Directives Table:        00000000 length 00000000 (0)
+Module Directives Entries:      00000000 (0)
+Per-Page Checksum Table:        00000000 length 00000000 (0)
+Imported Modules Name Table:    000017a9 length 0000000d (13)
+Imported Modules:               00000002 (2)
+Imported Procedures Name Table: 000017b6 length 00000001 (1)
+Preload Instance Pages:         000017b8 number 00000000 (0)
+Preload Pages:                  000017b8 number 00000000 (0)
+Demand Instance Pages:          000017b8 number 00000000 (0)
+Non-resident Names Table:       0000a327 length 0000079d (1949)
+Non-resident Names Checksum:    00000000
+Debug Information:              00000000 length 00000000 (0)
+
+ no. virtual  virtual  map      map      flags
+     address   size    index    size
+0001 00010000 00007283 00000001 00000008 EXECUTABLE, READABLE, NONSHARED,
+                                         LOADONCALL, NONCONFORMING, NONRESOURCE,
+                                         NONDISCARDABLE, VALID-PAGES, SWAPPABLE,
+                                         NO 16:16 ALIAS, 32-bit, NOIOPL
+                                           map    physical page flags
+                                          entry    page @  size       
+                                         00000001 000017b8 1000 VALID
+                                         00000002 000027b8 1000 VALID
+                                         00000003 000037b8 1000 VALID
+                                         00000004 000047b8 1000 VALID
+                                         00000005 000057b8 1000 VALID
+                                         00000006 000067b8 1000 VALID
+                                         00000007 000077b8 1000 VALID
+                                         00000008 000087b8 0283 VALID
+0002 00020000 00001b30 00000009 00000002 READABLE, WRITEABLE, NONSHARED,
+                                         LOADONCALL, NONRESOURCE,
+                                         NONDISCARDABLE, VALID-PAGES, SWAPPABLE,
+                                         NO 16:16 ALIAS, 32-bit, NOIOPL
+                                           map    physical page flags
+                                          entry    page @  size       
+                                         00000001 00008a3b 1000 VALID
+                                         00000002 00009a3b 08ec VALID
+
+
+Exports:
+ ord  obj   offset    name
+   1    1  00001cfd  AcpiEvaluateObject	exported
+   2    1  00000a52  AcpiEvaluateObjectTyped	exported
+   3    1  00000fe2  AcpiStatusToStr	exported
+   4    1  0000096e  AcpiGetSystemInfo	exported
+   5    1  00000922  AcpiGetTableHeader	exported
+   6    1  000008cb  AcpiGetTable	exported
+   7    1  000004e9  AcpiWalkNamespace	exported
+   8    1  00000886  AcpiGetName	exported
+   9    1  0000148b  AcpiGetObjectInfo	exported
+  10    1  00001e0f  AcpiUtGetTypeName	exported
+  11    1  000006e6  AcpiWalkResources	exported
+  12    1  00000485  AcpiGetType	exported
+  13    1  00000433  AcpiGetParent	exported
+  14    1  000003ed  AcpiGetNextObject	exported
+  15    1  0000069c  AcpiRsGetMethodData	exported
+  16    1  00000a92  AcpiStartApi	exported
+  17    1  00000be2  AcpiEndApi	exported
+  18    1  00000d61  AcpiWaitPressButton	exported
+  19    1  00000c19  AcpiGoToSleep	exported
+  20    1  00000dca  AcpiGetUpTime	exported
+  21    1  00000396  AcpiGetTimer	exported
+  22    1  000002f7  AcpiGetTimerResolution	exported
+  23    1  00000f0b  AcpiGetTrottling	exported
+  24    1  00000e37  AcpiSetTrottling	exported
+  25    1  00001862  AcpiTkGetObjectInfoAlloc2	exported
+  26    1  0000107e  OS2AcpiGetStatistics	exported
+  27    1  00000f83  AcpiSetPowerState	exported
+  28    1  00001178  AcpiEC		exported
+  29    1  000010ea  WaitNotify	exported
+  30    1  00001178  WaitEmbeddedEvent	exported
+  31    1  0000117e  AcpiGetPCIDev	exported
+  32    1  00001184  AcpiRWEmbedded	exported
+  33    1  00001236  AcpiPCIFunction	exported
+  34    1  00001178  AcpiInternalTest	exported
+  35    1  000007ed  AcpiTkGetObjectInfoAlloc3	exported
+  40    1  00000a2a  AcpiGetHandle	exported
+  41    1  0000086f  AcpiOsFree	exported
+  50    1  000009a3  AcpiTkEvaluateObject	exported
+  51    1  00000a52  AcpiTkEvaluateObjectTyped	exported
+  52    1  00000fe2  AcpiTkStatusToStr	exported
+  53    1  0000096e  AcpiTkGetSystemInfo	exported
+  54    1  00000922  AcpiTkGetTableHeader	exported
+  55    1  000008cb  AcpiTkGetTable	exported
+  56    1  000004e9  AcpiTkWalkNamespace	exported
+  57    1  00000886  AcpiTkGetName	exported
+  59    1  00001e0f  AcpiTkUtGetTypeName	exported
+  60    1  000006e6  AcpiTkWalkResources	exported
+  61    1  00000485  AcpiTkGetType	exported
+  62    1  00000433  AcpiTkGetParent	exported
+  63    1  000003ed  AcpiTkGetNextObject	exported
+  64    1  0000069c  AcpiTkRsGetMethodData	exported
+  65    1  00000a2a  AcpiTkGetHandle	exported
+  66    1  0000086f  AcpiTkOsFree	exported
+  67    1  00000a92  AcpiTkStartApi	exported
+  68    1  00000be2  AcpiTkEndApi	exported
+  69    1  00000d61  AcpiTkWaitPressButton	exported
+  70    1  00000c19  AcpiTkGoToSleep	exported
+  71    1  00000dca  AcpiTkGetUpTime	exported
+  72    1  00000396  AcpiTkGetTimer	exported
+  73    1  000002f7  AcpiTkGetTimerResolution	exported
+  74    1  00000f0b  AcpiTkGetThrottling	exported
+  75    1  00000e37  AcpiTkSetThrottling	exported
+  76    1  0000107e  AcpiTkGetStatistics	exported
+  77    1  00000f83  AcpiTkSetPowerState	exported
+  78    1  00001178  AcpiTkEC		exported
+  79    1  000010ea  AcpiTkWaitNotify	exported
+  80    1  00001178  AcpiTkWaitEmbeddedEvent	exported
+  81    1  0000117e  AcpiTkGetPCIDev	exported
+  82    1  00001184  AcpiTkRWEmbedded	exported
+  83    1  00001236  AcpiTkPCIFunction	exported
+  84    1  00000a58  AcpiTkInternalFunction	exported
+  85    1  000016d3  AcpiTkGetObjectInfoAlloc	exported
+  86    1  000000e7  AcpiTkGetVersion	exported
+  87    1  00000205  AcpiTkValidateVersion	exported
+  88    1  000012e9  AcpiTkNotifyDrivers	exported
+  89    1  00000cd0  AcpiTkPrepareToSleep	exported
+ 101    1  00001cfd  _AcpiEvaluateObject	exported
+ 102    1  00000a52  _AcpiEvaluateObjectTyped	exported
+ 103    1  00000fe2  _AcpiStatusToStr	exported
+ 104    1  0000096e  _AcpiGetSystemInfo	exported
+ 105    1  00000922  _AcpiGetTableHeader	exported
+ 106    1  000008cb  _AcpiGetTable	exported
+ 107    1  000004e9  _AcpiWalkNamespace	exported
+ 108    1  00000886  _AcpiGetName	exported
+ 109    1  0000148b  _AcpiGetObjectInfo	exported
+ 110    1  00001e0f  _AcpiUtGetTypeName	exported
+ 111    1  000006e6  _AcpiWalkResources	exported
+ 112    1  00000485  _AcpiGetType	exported
+ 113    1  00000433  _AcpiGetParent	exported
+ 114    1  000003ed  _AcpiGetNextObject	exported
+ 115    1  0000069c  _AcpiRsGetMethodData	exported
+ 116    1  00000a2a  _AcpiGetHandle	exported
+ 117    1  0000086f  _AcpiOsFree	exported
+
+page 1            type         offset     target
+obj  1:0000       REL OFF(32)  0033       imp DOSCALLS.273
+                  REL OFF(32)  0062       imp DOSCALLS.284
+                  REL OFF(32)  0070       imp DOSCALLS.257
+                  REL OFF(32)  008a       imp DOSCALLS.305
+                  REL OFF(32)  00dc       imp DOSCALLS.305
+                  REL OFF(32)  011b       imp DOSCALLS.299
+                  REL OFF(32)  0141       imp DOSCALLS.273
+                  REL OFF(32)  0187       imp DOSCALLS.284
+                  REL OFF(32)  01de       imp DOSCALLS.304
+                  REL OFF(32)  01f2       imp DOSCALLS.257
+                  REL OFF(32)  023c       imp DOSCALLS.299
+                  REL OFF(32)  025e       imp DOSCALLS.273
+                  REL OFF(32)  02a0       imp DOSCALLS.284
+                  REL OFF(32)  02b4       imp DOSCALLS.304
+                  REL OFF(32)  02c4       imp DOSCALLS.257
+                  REL OFF(32)  0315       imp DOSCALLS.305
+                  REL OFF(32)  0338       imp DOSCALLS.299
+                  REL OFF(32)  0383       imp DOSCALLS.304
+                  REL OFF(32)  03b4       imp DOSCALLS.305
+                  REL OFF(32)  03cf       imp DOSCALLS.299
+                  REL OFF(32)  0458       imp DOSCALLS.305
+                  REL OFF(32)  049e       imp DOSCALLS.305
+                  REL OFF(32)  0571       imp DOSCALLS.284
+                  REL OFF(32)  05b7       imp DOSCALLS.284
+                  REL OFF(32)  0629       imp DOSCALLS.284
+                  REL OFF(32)  0759       imp DOSCALLS.299
+                  REL OFF(32)  07ac       imp DOSCALLS.304
+                  REL OFF(32)  0814       imp DOSCALLS.299
+                  REL OFF(32)  084e       imp DOSCALLS.304
+                  REL OFF(32)  087d       imp DOSCALLS.304
+                  REL OFF(32)  08f8       imp DOSCALLS.305
+                  REL OFF(32)  094c       imp DOSCALLS.305
+                  REL OFF(32)  09d1       imp DOSCALLS.305
+                  REL OFF(32)  0ab4       imp DOSCALLS.299
+                  REL OFF(32)  0add       imp DOSCALLS.273
+                  REL OFF(32)  0b22       imp DOSCALLS.284
+                  REL OFF(32)  0baa       imp DOSCALLS.257
+                  REL OFF(32)  0bba       imp DOSCALLS.304
+                  REL OFF(32)  0c0d       imp DOSCALLS.257
+                  REL OFF(32)  0c6c       imp DOSCALLS.284
+                  REL OFF(32)  0c96       imp DOSCALLS.348
+                  REL OFF(32)  0cb1       imp DOSCALLS.448
+                  REL OFF(32)  0cc4       imp DOSCALLS.229
+                  REL OFF(32)  0ceb       imp DOSCALLS.348
+                  REL OFF(32)  0d06       imp DOSCALLS.448
+                  REL OFF(32)  0d19       imp DOSCALLS.229
+                  REL OFF(32)  0d3e       imp DOSCALLS.306
+                  REL OFF(32)  0dac       imp DOSCALLS.284
+                  REL OFF(32)  0e10       imp DOSCALLS.284
+                  REL OFF(32)  0e89       imp DOSCALLS.284
+                  REL OFF(32)  0ee0       imp DOSCALLS.284
+                  REL OFF(32)  0f4d       imp DOSCALLS.284
+                  REL OFF(32)  0fcb       imp DOSCALLS.284
+                  OFFSET(32)   002e       object    2 offset 0004
+                  OFFSET(32)   013c       object    2 offset 0004
+                  OFFSET(32)   0259       object    2 offset 0004
+                  OFFSET(32)   0719       object    2 offset 000c
+                  OFFSET(32)   0734       object    2 offset 0011
+                  OFFSET(32)   0ad8       object    2 offset 0db7
+                  OFFSET(32)   0d22       object    1 offset 0c19
+                  OFFSET(32)   0d32       object    1 offset 1c19
+                  OFFSET(32)   0d51       object    1 offset 1c19
+
+page 2            type         offset     target
+obj  1:1000       REL OFF(32)  00d4       imp DOSCALLS.284
+                  REL OFF(32)  0157       imp DOSCALLS.284
+                  REL OFF(32)  01b0       imp DOSCALLS.299
+                  REL OFF(32)  0207       imp DOSCALLS.284
+                  REL OFF(32)  0223       imp DOSCALLS.304
+                  REL OFF(32)  02b4       imp DOSCALLS.284
+                  REL OFF(32)  0331       imp DOSCALLS.284
+                  REL OFF(32)  0363       imp DOSCALLS.236
+                  REL OFF(32)  037d       imp DOSCALLS.229
+                  REL OFF(32)  039c       imp DOSCALLS.227
+                  REL OFF(32)  0470       imp DOSCALLS.236
+                  REL OFF(32)  04f1       imp DOSCALLS.299
+                  REL OFF(32)  0515       imp DOSCALLS.299
+                  REL OFF(32)  0533       imp DOSCALLS.304
+                  REL OFF(32)  0543       imp DOSCALLS.304
+                  REL OFF(32)  0712       imp DOSCALLS.299
+                  REL OFF(32)  074b       imp DOSCALLS.304
+                  REL OFF(32)  08a1       imp DOSCALLS.299
+                  REL OFF(32)  08da       imp DOSCALLS.304
+                  REL OFF(32)  0966       imp DOSCALLS.299
+                  REL OFF(32)  0bdb       imp DOSCALLS.304
+                  REL OFF(32)  0c34       imp DOSCALLS.304
+                  REL OFF(32)  0d56       imp DOSCALLS.299
+                  REL OFF(32)  0d70       imp DOSCALLS.299
+                  REL OFF(32)  0d89       imp DOSCALLS.304
+                  REL OFF(32)  0d99       imp DOSCALLS.304
+                  OFFSET(32)   000f       object    2 offset 1117
+                  OFFSET(32)   001d       object    2 offset 113f
+                  OFFSET(32)   0031       object    2 offset 11e7
+                  OFFSET(32)   0045       object    2 offset 1157
+                  OFFSET(32)   0055       object    2 offset 10a7
+                  OFFSET(32)   005b       object    2 offset 0dbf
+                  OFFSET(32)   0061       object    2 offset 0dcc
+                  OFFSET(32)   0067       object    2 offset 0de0
+                  OFFSET(32)   006d       object    2 offset 0def
+                  OFFSET(32)   0073       object    2 offset 0dfc
+                  OFFSET(32)   0079       object    2 offset 1094
+                  OFFSET(32)   0370       object    2 offset 1220
+                  OFFSET(32)   0388       object    2 offset 1224
+                  OFFSET(32)   0397       object    2 offset 0e10
+                  OFFSET(32)   03b7       object    2 offset 1224
+                  OFFSET(32)   03d9       object    2 offset 1224
+                  OFFSET(32)   03e5       object    2 offset 0e1d
+                  OFFSET(32)   03ea       object    2 offset 1224
+                  OFFSET(32)   041e       object    2 offset 0e1f
+                  OFFSET(32)   0435       object    2 offset 0e25
+                  OFFSET(32)   0478       object    2 offset 1220
+                  OFFSET(32)   0484       object    2 offset 1224
+                  OFFSET(32)   04a2       object    2 offset 0e2a
+                  OFFSET(32)   06e1       object    2 offset 0e63
+                  OFFSET(32)   0870       object    2 offset 0ea1
+                  OFFSET(32)   0c94       object    1 offset 1abe
+                  OFFSET(32)   0d0d       object    2 offset 0edf
+                  OFFSET(32)   0e19       object    2 offset 1088
+                  OFFSET(32)   0e21       object    2 offset 12a4
+                  OFFSET(32)   0e75       object    2 offset 1320
+                  OFFSET(32)   0eb4       object    2 offset 1324
+
+page 3            type         offset     target
+obj  1:2000       REL OFF(32)  0ead       imp DOSCALLS.273
+                  REL OFF(32)  0ecc       imp DOSCALLS.257
+                  OFFSET(32)   05bd       object    1 offset 23ac
+                  OFFSET(32)   05ce       object    1 offset 23c8
+                  OFFSET(32)   05dd       object    1 offset 23f8
+                  OFFSET(32)   05f2       object    1 offset 2363
+                  OFFSET(32)   0625       object    1 offset 231f
+                  OFFSET(32)   065c       object    1 offset 2328
+                  OFFSET(32)   0784       object    1 offset 2387
+                  OFFSET(32)   0794       object    1 offset 2360
+                  OFFSET(32)   079e       object    1 offset 2337
+                  OFFSET(32)   07b3       object    1 offset 22f5
+                  OFFSET(32)   07c8       object    1 offset 22cd
+                  OFFSET(32)   07d9       object    1 offset 2389
+                  OFFSET(32)   090b       object    1 offset 2301
+                  OFFSET(32)   0920       object    1 offset 22b8
+                  OFFSET(32)   0957       object    2 offset 16c4
+                  OFFSET(32)   09a3       object    2 offset 16bc
+                  OFFSET(32)   0a93       object    2 offset 1330
+                  OFFSET(32)   0af1       object    2 offset 18ec
+                  OFFSET(32)   0afe       object    2 offset 1334
+                  OFFSET(32)   0b67       object    2 offset 1338
+                  OFFSET(32)   0b6c       object    2 offset 19fc
+                  OFFSET(32)   0b81       object    2 offset 133c
+                  OFFSET(32)   0b8e       object    2 offset 133c
+                  OFFSET(32)   0cb2       object    2 offset 1320
+                  OFFSET(32)   0cc5       object    2 offset 132c
+                  OFFSET(32)   0cd3       object    2 offset 132c
+                  OFFSET(32)   0ce1       object    2 offset 132c
+                  OFFSET(32)   0cef       object    2 offset 132c
+                  OFFSET(32)   0d05       object    2 offset 132c
+                  OFFSET(32)   0da2       object    2 offset 16d4
+                  OFFSET(32)   0db4       object    2 offset 16d8
+                  OFFSET(32)   0ddc       object    2 offset 16d8
+                  OFFSET(32)   0df1       object    2 offset 16e8
+                  OFFSET(32)   0eec       object    2 offset 1324
+                  OFFSET(32)   0fb6       object    2 offset 1330
+                  OFFSET(32)   00f7       object    2 offset 1338
+                  OFFSET(32)   00fc       object    2 offset 19fc
+                  OFFSET(32)   0105       object    2 offset 19f8
+                  OFFSET(32)   0132       object    2 offset 133c
+                  OFFSET(32)   0148       object    2 offset 19fc
+                  OFFSET(32)   014d       object    2 offset 19fc
+                  OFFSET(32)   0161       object    2 offset 133c
+                  OFFSET(32)   019d       object    2 offset 1330
+                  OFFSET(32)   01de       object    2 offset 1334
+                  OFFSET(32)   023d       object    2 offset 16c4
+                  OFFSET(32)   0270       object    2 offset 16c4
+                  OFFSET(32)   0277       object    2 offset 16cc
+                  OFFSET(32)   0292       object    2 offset 132c
+                  OFFSET(32)   03ac       object    1 offset 233a
+                  OFFSET(32)   03b0       object    1 offset 22d3
+                  OFFSET(32)   03b4       object    1 offset 230e
+                  OFFSET(32)   03b8       object    1 offset 2348
+                  OFFSET(32)   03bc       object    1 offset 22e3
+                  OFFSET(32)   03c0       object    1 offset 22a8
+                  OFFSET(32)   03c4       object    1 offset 22af
+                  OFFSET(32)   03f8       object    1 offset 2358
+                  OFFSET(32)   03fc       object    1 offset 22da
+                  OFFSET(32)   0400       object    1 offset 2331
+                  OFFSET(32)   0404       object    1 offset 2352
+                  OFFSET(32)   0408       object    1 offset 22c1
+                  OFFSET(32)   040c       object    1 offset 2382
+                  OFFSET(32)   0410       object    1 offset 238b
+                  OFFSET(32)   0414       object    1 offset 2341
+                  OFFSET(32)   0418       object    1 offset 2378
+                  OFFSET(32)   041c       object    1 offset 22c5
+                  OFFSET(32)   0420       object    1 offset 2316
+                  OFFSET(32)   0424       object    1 offset 22ec
+                  OFFSET(32)   0477       object    1 offset 29a9
+                  OFFSET(32)   047b       object    1 offset 29a9
+                  OFFSET(32)   047f       object    1 offset 25b7
+                  OFFSET(32)   0483       object    1 offset 25d7
+                  OFFSET(32)   0487       object    1 offset 25fb
+                  OFFSET(32)   048b       object    1 offset 2619
+                  OFFSET(32)   048f       object    1 offset 2650
+                  OFFSET(32)   0493       object    1 offset 2665
+                  OFFSET(32)   0497       object    1 offset 2742
+                  OFFSET(32)   049b       object    1 offset 2747
+                  OFFSET(32)   049f       object    1 offset 277e
+                  OFFSET(32)   04a3       object    1 offset 27bc
+                  OFFSET(32)   04a7       object    1 offset 27d1
+                  OFFSET(32)   04ab       object    1 offset 2914
+                  OFFSET(32)   04af       object    1 offset 27f9
+                  OFFSET(32)   04b3       object    1 offset 280c
+                  OFFSET(32)   04b7       object    1 offset 28e5
+                  OFFSET(32)   04bb       object    1 offset 2914
+                  OFFSET(32)   04bf       object    1 offset 2931
+                  OFFSET(32)   04c3       object    1 offset 2998
+                  OFFSET(32)   04c7       object    1 offset 25a6
+                  OFFSET(32)   04cb       object    1 offset 25c6
+                  OFFSET(32)   04cf       object    1 offset 25e6
+                  OFFSET(32)   04d3       object    1 offset 2611
+                  OFFSET(32)   04d7       object    1 offset 262e
+                  OFFSET(32)   04db       object    1 offset 2665
+                  OFFSET(32)   04df       object    1 offset 25c6
+                  OFFSET(32)   04e3       object    1 offset 275e
+                  OFFSET(32)   04e7       object    1 offset 2775
+                  OFFSET(32)   04eb       object    1 offset 2783
+                  OFFSET(32)   04ef       object    1 offset 278d
+                  OFFSET(32)   04f3       object    1 offset 27a7
+                  OFFSET(32)   04f7       object    1 offset 27d8
+                  OFFSET(32)   04fb       object    1 offset 27e2
+                  OFFSET(32)   04ff       object    1 offset 27e8
+                  OFFSET(32)   0503       object    1 offset 28ff
+                  OFFSET(32)   0507       object    1 offset 2929
+                  OFFSET(32)   050b       object    1 offset 2944
+                  OFFSET(32)   0597       object    1 offset 2452
+                  OFFSET(32)   05a2       object    1 offset 2477
+                  OFFSET(32)   05ae       object    1 offset 2390
+
+page 4            type         offset     target
+obj  1:3000       REL OFF(32)  038b       imp DOSCALLS.348
+                  REL OFF(32)  040a       imp DOSCALLS.234
+                  REL OFF(32)  042c       imp DOSCALLS.230
+                  OFFSET(32)   0add       object    2 offset 16c4
+                  OFFSET(32)   0aed       object    2 offset 1639
+                  OFFSET(32)   0af4       object    2 offset 16c8
+                  OFFSET(32)   0b05       object    2 offset 16c4
+                  OFFSET(32)   0b15       object    2 offset 16cc
+                  OFFSET(32)   0b1f       object    2 offset 1570
+                  OFFSET(32)   0b31       object    2 offset 16cc
+                  OFFSET(32)   0b3b       object    2 offset 1594
+                  OFFSET(32)   0b4d       object    2 offset 16cc
+                  OFFSET(32)   0b65       object    2 offset 159c
+                  OFFSET(32)   0b79       object    2 offset 1598
+                  OFFSET(32)   0b8b       object    2 offset 1594
+                  OFFSET(32)   0b90       object    2 offset 16d0
+                  OFFSET(32)   0b99       object    2 offset 16cc
+                  OFFSET(32)   0bc5       object    2 offset 16d0
+                  OFFSET(32)   0bd1       object    2 offset 16d0
+                  OFFSET(32)   0bd6       object    2 offset 16d0
+                  OFFSET(32)   0bdf       object    2 offset 16cc
+                  OFFSET(32)   0bf0       object    2 offset 1594
+                  OFFSET(32)   0bf5       object    2 offset 1570
+                  OFFSET(32)   0c13       object    2 offset 16d0
+                  OFFSET(32)   0c19       object    2 offset 16c4
+                  OFFSET(32)   0c25       object    2 offset 16d0
+                  OFFSET(32)   0c3d       object    2 offset 159c
+                  OFFSET(32)   0c51       object    2 offset 1598
+                  OFFSET(32)   0c63       object    2 offset 16cc
+                  OFFSET(32)   0c69       object    2 offset 16d0
+                  OFFSET(32)   0c6f       object    2 offset 1594
+                  OFFSET(32)   0c75       object    2 offset 16cc
+                  OFFSET(32)   0c89       object    2 offset 16d0
+                  OFFSET(32)   0c9f       object    2 offset 16d0
+                  OFFSET(32)   0cae       object    2 offset 16d0
+                  OFFSET(32)   0cc2       object    1 offset 3520
+                  OFFSET(32)   0dcd       object    2 offset 102c
+                  OFFSET(32)   0de1       object    2 offset 1046
+                  OFFSET(32)   0e82       object    2 offset 132c
+                  OFFSET(32)   0ee3       object    2 offset 1046
+                  OFFSET(32)   0f75       object    2 offset 102c
+                  OFFSET(32)   0005       object    2 offset 1334
+                  OFFSET(32)   003b       object    2 offset 1334
+                  OFFSET(32)   00a5       object    2 offset 1334
+                  OFFSET(32)   00e4       object    2 offset 1334
+                  OFFSET(32)   0117       object    2 offset 1334
+                  OFFSET(32)   0138       object    2 offset 1334
+                  OFFSET(32)   0197       object    2 offset 1338
+                  OFFSET(32)   019c       object    2 offset 19fc
+                  OFFSET(32)   01c0       object    2 offset 19f8
+                  OFFSET(32)   01c5       object    2 offset 19f8
+                  OFFSET(32)   01cd       object    2 offset 133c
+                  OFFSET(32)   01e3       object    2 offset 1338
+                  OFFSET(32)   01e9       object    2 offset 19f8
+                  OFFSET(32)   01f1       object    2 offset 19f8
+                  OFFSET(32)   0202       object    2 offset 19f8
+                  OFFSET(32)   020c       object    2 offset 133c
+                  OFFSET(32)   0225       object    2 offset 1338
+                  OFFSET(32)   022b       object    2 offset 19f8
+                  OFFSET(32)   0234       object    2 offset 1368
+                  OFFSET(32)   023a       object    2 offset 1570
+                  OFFSET(32)   026d       object    2 offset 19fc
+                  OFFSET(32)   027c       object    2 offset 19fc
+                  OFFSET(32)   0284       object    2 offset 133c
+                  OFFSET(32)   029d       object    2 offset 19f8
+                  OFFSET(32)   02ac       object    2 offset 1570
+                  OFFSET(32)   02d8       object    2 offset 133c
+                  OFFSET(32)   02e3       object    2 offset 1328
+                  OFFSET(32)   0314       object    2 offset 188e
+                  OFFSET(32)   031d       object    2 offset 1858
+                  OFFSET(32)   032e       object    2 offset 185c
+                  OFFSET(32)   0338       object    2 offset 1a0c
+                  OFFSET(32)   0350       object    2 offset 132c
+                  OFFSET(32)   035c       object    2 offset 1358
+                  OFFSET(32)   0374       object    2 offset 18f0
+                  OFFSET(32)   037e       object    2 offset 1328
+                  OFFSET(32)   0393       object    2 offset 1892
+                  OFFSET(32)   039e       object    2 offset 1893
+                  OFFSET(32)   03a7       object    2 offset 18f4
+                  OFFSET(32)   03b0       object    2 offset 1328
+                  OFFSET(32)   03b7       object    2 offset 132c
+                  OFFSET(32)   03bb       object    1 offset 32e2
+                  OFFSET(32)   03c1       object    2 offset 1328
+                  OFFSET(32)   03c5       object    2 offset 18f6
+                  OFFSET(32)   03d0       object    2 offset 1328
+                  OFFSET(32)   03d5       object    2 offset 18f0
+                  OFFSET(32)   03df       object    2 offset 1364
+                  OFFSET(32)   03ec       object    2 offset 1364
+                  OFFSET(32)   04cc       object    2 offset 16c4
+                  OFFSET(32)   04de       object    2 offset 16cc
+                  OFFSET(32)   0571       object    2 offset 16d0
+                  OFFSET(32)   0577       object    2 offset 16d0
+                  OFFSET(32)   0582       object    2 offset 16d0
+                  OFFSET(32)   058a       object    2 offset 16d0
+                  OFFSET(32)   0598       object    2 offset 16d0
+                  OFFSET(32)   063c       object    2 offset 16d0
+                  OFFSET(32)   064b       object    2 offset 16d0
+                  OFFSET(32)   071d       object    2 offset 16d0
+                  OFFSET(32)   072d       object    2 offset 16d0
+                  OFFSET(32)   0787       object    2 offset 16d0
+                  OFFSET(32)   079c       object    2 offset 16d0
+                  OFFSET(32)   07f0       object    2 offset 16d0
+                  OFFSET(32)   07fc       object    2 offset 16d0
+                  OFFSET(32)   0903       object    2 offset 1028
+                  OFFSET(32)   09d3       object    1 offset 3523
+                  OFFSET(32)   09e5       object    1 offset 3547
+                  OFFSET(32)   0a75       object    2 offset 16c4
+                  OFFSET(32)   0a98       object    2 offset 16cc
+                  OFFSET(32)   0a9d       object    2 offset 16c4
+                  OFFSET(32)   0aa2       object    2 offset 15b8
+                  OFFSET(32)   0aaf       object    2 offset 16d0
+                  OFFSET(32)   0ab5       object    2 offset 16c8
+                  OFFSET(32)   0acb       object    2 offset 1639
+                  OFFSET(32)   0ad1       object    2 offset 16cc
+
+page 5            type         offset     target
+obj  1:4000       REL OFF(32)  0556       imp DOSCALLS.256
+                  REL OFF(32)  0589       imp DOSCALLS.257
+                  REL OFF(32)  0820       imp DOSCALLS.319
+                  REL OFF(32)  0844       imp DOSCALLS.321
+                  REL OFF(32)  086f       imp DOSCALLS.321
+                  REL OFF(32)  088b       imp DOSCALLS.321
+                  REL OFF(32)  08c6       imp DOSCALLS.321
+                  REL OFF(32)  0933       imp DOSCALLS.224
+                  REL OFF(32)  0a63       imp DOSCALLS.382
+                  OFFSET(32)   0c28       object    2 offset 1348
+                  OFFSET(32)   0c34       object    2 offset 1340
+                  OFFSET(32)   0c5e       object    2 offset 1348
+                  OFFSET(32)   0c74       object    2 offset 1340
+                  OFFSET(32)   0c9e       object    2 offset 1348
+                  OFFSET(32)   0cf2       object    2 offset 1340
+                  OFFSET(32)   0d03       object    2 offset 189c
+                  OFFSET(32)   0d0c       object    2 offset 1a08
+                  OFFSET(32)   0d21       object    2 offset 184c
+                  OFFSET(32)   0d29       object    2 offset 1848
+                  OFFSET(32)   0d68       object    2 offset 184c
+                  OFFSET(32)   0d6e       object    2 offset 1844
+                  OFFSET(32)   0d78       object    2 offset 1844
+                  OFFSET(32)   0d7d       object    2 offset 184c
+                  OFFSET(32)   0d85       object    2 offset 1848
+                  OFFSET(32)   0da3       object    2 offset 1844
+                  OFFSET(32)   0dc2       object    2 offset 184c
+                  OFFSET(32)   0dd2       object    2 offset 184c
+                  OFFSET(32)   0df5       object    2 offset 1348
+                  OFFSET(32)   0e12       object    2 offset 18a0
+                  OFFSET(32)   0e39       object    2 offset 18da
+                  OFFSET(32)   0e3e       object    2 offset 18bc
+                  OFFSET(32)   0e5f       object    2 offset 18da
+                  OFFSET(32)   0e67       object    2 offset 18da
+                  OFFSET(32)   0e9d       object    2 offset 18ec
+                  OFFSET(32)   0ea2       object    2 offset 18da
+                  OFFSET(32)   0ec3       object    2 offset 18ec
+                  OFFSET(32)   0ecb       object    2 offset 18ec
+                  OFFSET(32)   0f33       object    2 offset 13a9
+                  OFFSET(32)   0f3f       object    2 offset 1368
+                  OFFSET(32)   0f45       object    2 offset 13a9
+                  OFFSET(32)   0f4b       object    2 offset 1374
+                  OFFSET(32)   0f63       object    2 offset 19fc
+                  OFFSET(32)   0f8c       object    2 offset 19fc
+                  OFFSET(32)   0f9a       object    2 offset 19f8
+                  OFFSET(32)   0fb4       object    1 offset 4f00
+                  OFFSET(32)   0fd9       object    2 offset 19fc
+                  OFFSET(32)   0fe1       object    2 offset 1368
+                  OFFSET(32)   0022       object    2 offset 16c8
+                  OFFSET(32)   003b       object    2 offset 1594
+                  OFFSET(32)   0040       object    2 offset 1570
+                  OFFSET(32)   0059       object    2 offset 1594
+                  OFFSET(32)   005e       object    2 offset 1570
+                  OFFSET(32)   0083       object    2 offset 1046
+                  OFFSET(32)   00fc       object    2 offset 1570
+                  OFFSET(32)   0101       object    2 offset 1594
+                  OFFSET(32)   010b       object    2 offset 102c
+                  OFFSET(32)   01bf       object    2 offset 102e
+                  OFFSET(32)   02ec       object    2 offset 102e
+                  OFFSET(32)   038f       object    2 offset 1060
+                  OFFSET(32)   046e       object    2 offset 1330
+                  OFFSET(32)   04c8       object    1 offset 4440
+                  OFFSET(32)   0510       object    2 offset 1334
+                  OFFSET(32)   0524       object    2 offset 1334
+                  OFFSET(32)   05f1       object    2 offset 1340
+                  OFFSET(32)   05f7       object    2 offset 1a00
+                  OFFSET(32)   0610       object    2 offset 1844
+                  OFFSET(32)   0627       object    2 offset 1a00
+                  OFFSET(32)   062d       object    2 offset 1848
+                  OFFSET(32)   0638       object    2 offset 184c
+                  OFFSET(32)   063f       object    2 offset 184c
+                  OFFSET(32)   0645       object    2 offset 1348
+                  OFFSET(32)   0677       object    2 offset 1848
+                  OFFSET(32)   06bd       object    2 offset 1844
+                  OFFSET(32)   06de       object    2 offset 1348
+                  OFFSET(32)   0703       object    2 offset 1330
+                  OFFSET(32)   0780       object    2 offset 1334
+                  OFFSET(32)   081b       object    1 offset 4800
+                  OFFSET(32)   0834       object    2 offset 16d8
+                  OFFSET(32)   0852       object    2 offset 16d8
+                  OFFSET(32)   085f       object    2 offset 16e4
+                  OFFSET(32)   087b       object    2 offset 16dc
+                  OFFSET(32)   089a       object    2 offset 16dc
+                  OFFSET(32)   08a2       object    2 offset 16e4
+                  OFFSET(32)   08a9       object    2 offset 16d8
+                  OFFSET(32)   08b6       object    2 offset 16e0
+                  OFFSET(32)   08d9       object    2 offset 16e0
+                  OFFSET(32)   08e6       object    2 offset 16e8
+                  OFFSET(32)   08f0       object    2 offset 173c
+                  OFFSET(32)   0906       object    2 offset 16e8
+                  OFFSET(32)   090f       object    2 offset 173c
+                  OFFSET(32)   095a       object    2 offset 1338
+                  OFFSET(32)   0962       object    2 offset 173c
+                  OFFSET(32)   096b       object    2 offset 16ec
+                  OFFSET(32)   098d       object    2 offset 133c
+                  OFFSET(32)   0998       object    2 offset 16e8
+                  OFFSET(32)   099f       object    2 offset 1a04
+                  OFFSET(32)   09b2       object    2 offset 16ec
+                  OFFSET(32)   09b8       object    2 offset 16e8
+                  OFFSET(32)   09d5       object    2 offset 16e8
+                  OFFSET(32)   09f5       object    2 offset 173c
+                  OFFSET(32)   09fb       object    2 offset 16e8
+                  OFFSET(32)   0a01       object    2 offset 133c
+                  OFFSET(32)   0a12       object    2 offset 1338
+                  OFFSET(32)   0a17       object    2 offset 173c
+                  OFFSET(32)   0a1c       object    2 offset 16ec
+                  OFFSET(32)   0a24       object    2 offset 133c
+                  OFFSET(32)   0a31       object    2 offset 173c
+                  OFFSET(32)   0a35       object    2 offset 16ec
+                  OFFSET(32)   0a3a       object    2 offset 1a04
+                  OFFSET(32)   0a42       object    2 offset 16e8
+                  OFFSET(32)   0a48       object    2 offset 133c
+                  OFFSET(32)   0a84       object    2 offset 1898
+                  OFFSET(32)   0a9c       object    2 offset 16e8
+                  OFFSET(32)   0aa6       object    2 offset 16e8
+                  OFFSET(32)   0abd       object    2 offset 173c
+                  OFFSET(32)   0af5       object    2 offset 173c
+                  OFFSET(32)   0b6d       object    2 offset 173d
+                  OFFSET(32)   0c13       object    2 offset 1340
+                  OFFSET(32)   0c1d       object    2 offset 1a08
+                  OFFSET(32)   0c22       object    2 offset 1a08
+
+page 6            type         offset     target
+obj  1:5000       OFFSET(32)   001c       object    2 offset 13b6
+                  OFFSET(32)   006b       object    2 offset 102c
+                  OFFSET(32)   00b7       object    2 offset 1046
+                  OFFSET(32)   0176       object    2 offset 1a14
+                  OFFSET(32)   022e       object    2 offset 1330
+                  OFFSET(32)   02d8       object    2 offset 1334
+                  OFFSET(32)   0309       object    2 offset 1334
+                  OFFSET(32)   0f1d       object    2 offset 18a4
+
+page 7            type         offset     target
+obj  1:6000       REL OFF(32)  0369       imp DOSCALLS.254
+                  REL OFF(32)  03c3       imp DOSCALLS.256
+                  REL OFF(32)  03e0       imp DOSCALLS.282
+                  REL OFF(32)  059c       imp DOSCALLS.382
+                  REL OFF(32)  0772       imp DOSCALLS.299
+                  REL OFF(32)  079c       imp DOSCALLS.299
+                  REL OFF(32)  0870       imp DOSCALLS.282
+                  REL OFF(32)  088b       imp DOSCALLS.282
+                  REL OFF(32)  0e7c       imp DOSCALLS.304
+                  OFFSET(32)   00d4       object    2 offset 18ac
+                  OFFSET(32)   00e7       object    2 offset 1a1d
+                  OFFSET(32)   03ac       object    2 offset 1330
+                  OFFSET(32)   03f6       object    2 offset 1334
+                  OFFSET(32)   0415       object    2 offset 1334
+                  OFFSET(32)   0440       object    2 offset 1334
+                  OFFSET(32)   04c8       object    2 offset 1340
+                  OFFSET(32)   04cd       object    2 offset 1a08
+                  OFFSET(32)   04d4       object    2 offset 1a08
+                  OFFSET(32)   04ee       object    2 offset 1a08
+                  OFFSET(32)   04f4       object    2 offset 1348
+                  OFFSET(32)   0565       object    2 offset 1898
+                  OFFSET(32)   0579       object    2 offset 1898
+                  OFFSET(32)   0582       object    2 offset 1898
+                  OFFSET(32)   05a9       object    2 offset 16e8
+                  OFFSET(32)   05ba       object    2 offset 1898
+                  OFFSET(32)   05bf       object    2 offset 1898
+                  OFFSET(32)   05dd       object    2 offset 173c
+                  OFFSET(32)   0606       object    2 offset 173c
+                  OFFSET(32)   0645       object    2 offset 1844
+                  OFFSET(32)   06ae       object    2 offset 1844
+                  OFFSET(32)   06db       object    2 offset 18a0
+                  OFFSET(32)   0718       object    2 offset 18b0
+                  OFFSET(32)   0722       object    2 offset 1854
+                  OFFSET(32)   0746       object    2 offset 189c
+                  OFFSET(32)   0753       object    2 offset 1a08
+                  OFFSET(32)   0797       object    2 offset 189c
+                  OFFSET(32)   08db       object    2 offset 18ac
+                  OFFSET(32)   08e8       object    2 offset 1a1d
+                  OFFSET(32)   091a       object    2 offset 18ac
+                  OFFSET(32)   0927       object    2 offset 1a1d
+                  OFFSET(32)   095b       object    2 offset 18b8
+                  OFFSET(32)   0986       object    2 offset 18ac
+                  OFFSET(32)   0993       object    2 offset 1a1d
+                  OFFSET(32)   0a43       object    1 offset 6a10
+                  OFFSET(32)   0a97       object    2 offset 1060
+                  OFFSET(32)   0b32       object    2 offset 1060
+                  OFFSET(32)   0ba6       object    2 offset 1a1d
+                  OFFSET(32)   0c69       object    2 offset 1844
+                  OFFSET(32)   0c76       object    2 offset 1844
+                  OFFSET(32)   0d72       object    2 offset 1844
+                  OFFSET(32)   0d82       object    2 offset 1844
+                  OFFSET(32)   0dc5       object    2 offset 1340
+                  OFFSET(32)   0dd7       object    2 offset 1844
+                  OFFSET(32)   0df2       object    2 offset 1348
+                  OFFSET(32)   0e00       object    2 offset 1348
+                  OFFSET(32)   0e13       object    2 offset 1340
+                  OFFSET(32)   0e1d       object    2 offset 18b0
+                  OFFSET(32)   0e22       object    2 offset 18b0
+                  OFFSET(32)   0e28       object    2 offset 1348
+                  OFFSET(32)   0e33       object    2 offset 1340
+                  OFFSET(32)   0e38       object    2 offset 1844
+                  OFFSET(32)   0e60       object    2 offset 1348
+                  OFFSET(32)   0e89       object    2 offset 1848
+                  OFFSET(32)   0e95       object    2 offset 1848
+                  OFFSET(32)   0e9b       object    2 offset 1848
+                  OFFSET(32)   0ea5       object    2 offset 1848
+                  OFFSET(32)   0eab       object    2 offset 1a00
+                  OFFSET(32)   0eb5       object    2 offset 1a00
+                  OFFSET(32)   0ec9       object    2 offset 1844
+                  OFFSET(32)   0ecf       object    2 offset 184c
+                  OFFSET(32)   0ed4       object    2 offset 1848
+                  OFFSET(32)   0f09       object    2 offset 1844
+                  OFFSET(32)   0f22       object    2 offset 18b4
+                  OFFSET(32)   0f56       object    2 offset 1a14
+                  OFFSET(32)   0f5f       object    2 offset 188e
+                  OFFSET(32)   0fb1       object    2 offset 1a14
+                  OFFSET(32)   0fb7       object    2 offset 1b20
+                  OFFSET(32)   0fe5       object    2 offset 1a10
+
+page 8            type         offset     target
+obj  1:7000       REL OFF(32)  0120       imp NLS.6
+                  REL OFF(32)  0180       imp DOSCALLS.291
+                  OFFSET(32)   0018       object    2 offset 1a14
+                  OFFSET(32)   0022       object    2 offset 1b20
+                  OFFSET(32)   003a       object    2 offset 1a14
+                  OFFSET(32)   0040       object    2 offset 1b20
+                  OFFSET(32)   0058       object    2 offset 1b20
+                  OFFSET(32)   006b       object    2 offset 1a1c
+                  OFFSET(32)   0089       object    2 offset 1a1c
+                  OFFSET(32)   008e       object    2 offset 18ac
+                  OFFSET(32)   0093       object    2 offset 18b8
+                  OFFSET(32)   00f3       object    2 offset 18ac
+                  OFFSET(32)   00fd       object    2 offset 18b8
+                  OFFSET(32)   0141       object    2 offset 18ac
+                  OFFSET(32)   018f       object    2 offset 18b8
+                  OFFSET(32)   0197       object    2 offset 18b8
+                  OFFSET(32)   01f3       object    2 offset 1a14
+                  OFFSET(32)   0209       object    2 offset 1a10
+                  OFFSET(32)   021a       object    2 offset 1a14
+                  OFFSET(32)   023c       object    2 offset 1a10
+                  OFFSET(32)   0245       object    2 offset 1a14
+                  OFFSET(32)   0261       object    2 offset 1a14
+                  OFFSET(32)   026f       object    2 offset 1a10
+
+page a            type         offset     target
+obj  2:1000       OFFSET(32)   0894       object    1 offset 4e05
+                  OFFSET(32)   08d0       object    1 offset 6f50
+                  OFFSET(32)   08e8       object    1 offset 7010
+                  OFFSET(32)   08a4       object    1 offset 6a40
+                  OFFSET(32)   08a8       object    1 offset 6a40
+                  OFFSET(32)   08d6       object    1 offset 6bc0
+                  OFFSET(32)   01cb       object    2 offset 0afd
+                  OFFSET(32)   01cf       object    2 offset 0b40
+                  OFFSET(32)   01d3       object    2 offset 0b40
+                  OFFSET(32)   01d7       object    2 offset 0b5e
+                  OFFSET(32)   01db       object    2 offset 0ba6
+                  OFFSET(32)   01df       object    2 offset 0be2
+                  OFFSET(32)   01e3       object    2 offset 0c1a
+                  OFFSET(32)   01e7       object    2 offset 0018
+                  OFFSET(32)   01eb       object    2 offset 0c62
+                  OFFSET(32)   01ef       object    2 offset 0c7c
+                  OFFSET(32)   01f3       object    2 offset 0c9d
+                  OFFSET(32)   01f7       object    2 offset 0cbc
+                  OFFSET(32)   01fb       object    2 offset 0cbc
+                  OFFSET(32)   01ff       object    2 offset 0cdc
+                  OFFSET(32)   0203       object    2 offset 0d02
+                  OFFSET(32)   0207       object    2 offset 0d24
+                  OFFSET(32)   020b       object    2 offset 0d46
+                  OFFSET(32)   020f       object    2 offset 0d60
+                  OFFSET(32)   0213       object    2 offset 0d7d
+                  OFFSET(32)   0217       object    2 offset 0d8a
+                  OFFSET(32)   021b       object    2 offset 0da1
+                  OFFSET(32)   02a4       object    2 offset 0f1c
+                  OFFSET(32)   02a8       object    2 offset 0f24
+                  OFFSET(32)   02ac       object    2 offset 0f2c
+                  OFFSET(32)   02b0       object    2 offset 0f33
+                  OFFSET(32)   02b4       object    2 offset 0f3a
+                  OFFSET(32)   02b8       object    2 offset 0f42
+                  OFFSET(32)   02bc       object    2 offset 0f4c
+                  OFFSET(32)   02c0       object    2 offset 0f53
+                  OFFSET(32)   02c4       object    2 offset 0f59
+                  OFFSET(32)   02c8       object    2 offset 0f60
+                  OFFSET(32)   02cc       object    2 offset 0f66
+                  OFFSET(32)   02d0       object    2 offset 0f6d
+                  OFFSET(32)   02d4       object    2 offset 0f73
+                  OFFSET(32)   02d8       object    2 offset 0f7d
+                  OFFSET(32)   02dc       object    2 offset 0f85
+                  OFFSET(32)   02e0       object    2 offset 0f91
+                  OFFSET(32)   02e4       object    2 offset 0f9b
+                  OFFSET(32)   02e8       object    2 offset 0fa7
+                  OFFSET(32)   02ec       object    2 offset 0fb3
+                  OFFSET(32)   02f0       object    2 offset 0fbd
+                  OFFSET(32)   02f4       object    2 offset 0fc8
+                  OFFSET(32)   02f8       object    2 offset 0fd2
+                  OFFSET(32)   02fc       object    2 offset 0fd8
+                  OFFSET(32)   0300       object    2 offset 0fe4
+                  OFFSET(32)   0304       object    2 offset 0feb
+                  OFFSET(32)   0308       object    2 offset 0ff7
+                  OFFSET(32)   030c       object    2 offset 1004
+                  OFFSET(32)   0310       object    2 offset 1010
+                  OFFSET(32)   0314       object    2 offset 1016
+                  OFFSET(32)   0318       object    2 offset 101c
+                  OFFSET(32)   031c       object    2 offset 1021
+                  OFFSET(32)   032c       object    1 offset 32e2
+                  OFFSET(32)   0330       object    1 offset 32e8
+                  OFFSET(32)   0334       object    1 offset 32e8
+                  OFFSET(32)   0338       object    1 offset 32ec
+                  OFFSET(32)   033c       object    1 offset 32ec
+                  OFFSET(32)   0340       object    1 offset 32ec
+                  OFFSET(32)   0344       object    1 offset 32ec
+                  OFFSET(32)   0348       object    1 offset 32ec
+                  OFFSET(32)   034c       object    1 offset 32ec
+                  OFFSET(32)   0350       object    1 offset 32ec
+                  OFFSET(32)   0354       object    1 offset 32ec
+                  OFFSET(32)   0358       object    1 offset 32fa
+                  OFFSET(32)   035c       object    1 offset 32fa
+                  OFFSET(32)   08be       object    1 offset 4f30
+                  OFFSET(32)   08dc       object    1 offset 5040
+                  OFFSET(32)   06bc       object    2 offset 15b8
+                  OFFSET(32)   06c0       object    2 offset 1639
+                  OFFSET(32)   08c4       object    1 offset 4810
+                  OFFSET(32)   073c       object    2 offset 16ec
+                  OFFSET(32)   08e2       object    1 offset 4a10
+                  OFFSET(32)   08ca       object    1 offset 4a50
+                  OFFSET(32)   00a7       object    2 offset 0018
+                  OFFSET(32)   00ab       object    2 offset 0021
+                  OFFSET(32)   00af       object    2 offset 0033
+                  OFFSET(32)   00b3       object    2 offset 0052
+                  OFFSET(32)   00b7       object    2 offset 0072
+                  OFFSET(32)   00bb       object    2 offset 008e
+                  OFFSET(32)   00bf       object    2 offset 00b6
+                  OFFSET(32)   00c3       object    2 offset 00d7
+                  OFFSET(32)   00c7       object    2 offset 00f0
+                  OFFSET(32)   00cb       object    2 offset 010d
+                  OFFSET(32)   00cf       object    2 offset 012b
+                  OFFSET(32)   00d3       object    2 offset 014f
+                  OFFSET(32)   00d7       object    2 offset 0170
+                  OFFSET(32)   00db       object    2 offset 018d
+                  OFFSET(32)   00df       object    2 offset 01ab
+                  OFFSET(32)   00e3       object    2 offset 01ca
+                  OFFSET(32)   00e7       object    2 offset 01e7
+                  OFFSET(32)   00eb       object    2 offset 0207
+                  OFFSET(32)   00ef       object    2 offset 0227
+                  OFFSET(32)   00f3       object    2 offset 026e
+                  OFFSET(32)   00f7       object    2 offset 02b5
+                  OFFSET(32)   00fb       object    2 offset 0301
+                  OFFSET(32)   00ff       object    2 offset 033c
+                  OFFSET(32)   0103       object    2 offset 036c
+                  OFFSET(32)   0107       object    2 offset 038d
+                  OFFSET(32)   010b       object    2 offset 03aa
+                  OFFSET(32)   010f       object    2 offset 03f1
+                  OFFSET(32)   0113       object    2 offset 040a
+                  OFFSET(32)   0117       object    2 offset 0018
+                  OFFSET(32)   011b       object    2 offset 0453
+                  OFFSET(32)   011f       object    2 offset 047a
+                  OFFSET(32)   0123       object    2 offset 04a3
+                  OFFSET(32)   0127       object    2 offset 04d0
+                  OFFSET(32)   012b       object    2 offset 04fd
+                  OFFSET(32)   012f       object    2 offset 0521
+                  OFFSET(32)   0133       object    2 offset 0548
+                  OFFSET(32)   0137       object    2 offset 0570
+                  OFFSET(32)   013b       object    2 offset 0585
+                  OFFSET(32)   013f       object    2 offset 0018
+                  OFFSET(32)   0143       object    2 offset 05a1
+                  OFFSET(32)   0147       object    2 offset 05c8
+                  OFFSET(32)   014b       object    2 offset 05ee
+                  OFFSET(32)   014f       object    2 offset 0614
+                  OFFSET(32)   0153       object    2 offset 063a
+                  OFFSET(32)   0157       object    2 offset 0018
+                  OFFSET(32)   015b       object    2 offset 065f
+                  OFFSET(32)   015f       object    2 offset 0675
+                  OFFSET(32)   0163       object    2 offset 0695
+                  OFFSET(32)   0167       object    2 offset 06b4
+                  OFFSET(32)   016b       object    2 offset 0702
+                  OFFSET(32)   016f       object    2 offset 0732
+                  OFFSET(32)   0173       object    2 offset 0764
+                  OFFSET(32)   0177       object    2 offset 0798
+                  OFFSET(32)   017b       object    2 offset 07bd
+                  OFFSET(32)   017f       object    2 offset 07ea
+                  OFFSET(32)   0183       object    2 offset 0812
+                  OFFSET(32)   0187       object    2 offset 0848
+                  OFFSET(32)   018b       object    2 offset 0873
+                  OFFSET(32)   018f       object    2 offset 089f
+                  OFFSET(32)   0193       object    2 offset 08c7
+                  OFFSET(32)   0197       object    2 offset 08f2
+                  OFFSET(32)   019b       object    2 offset 0916
+                  OFFSET(32)   019f       object    2 offset 093f
+                  OFFSET(32)   01a3       object    2 offset 0966
+                  OFFSET(32)   01a7       object    2 offset 098b
+                  OFFSET(32)   01ab       object    2 offset 09b4
+                  OFFSET(32)   01af       object    2 offset 09c8
+                  OFFSET(32)   01b3       object    2 offset 09ff
+                  OFFSET(32)   01b7       object    2 offset 0a20
+                  OFFSET(32)   01bb       object    2 offset 0a5c
+                  OFFSET(32)   01bf       object    2 offset 0a83
+                  OFFSET(32)   01c3       object    2 offset 0aa8
+                  OFFSET(32)   01c7       object    2 offset 0adb
