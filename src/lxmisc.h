@@ -87,7 +87,7 @@ struct LXOBJECTS
     unsigned long o32_flags;      // flags
     unsigned long o32_pagemap;    // map index
     unsigned long o32_mapsize;    // map size
-    unsigned long o32_reserved;
+    unsigned long o32_reserved;   // reserved
 };
 
 struct bundlehdr
@@ -131,20 +131,15 @@ typedef struct _LXHDRINFO
     char infile[CCHMAXPATH];
     uint32_t exthdroffset; // location of LX header from file start
 
-    uint8_t magic[2]; // Magic number E32_MAGIC
-    uint8_t border;   // The byte ordering for the .EXE
-    uint8_t worder;   // The word ordering for the .EXE
-    uint32_t level;   // The EXE format level for now = 0
-    uint16_t e32_cpu; // The CPU type
-    uint16_t e32_os;  // The OS type
-    uint32_t ver;     // Module version
-    uint32_t mflags;  // Module flags
-    uint32_t mpages;  // Module # pages
-
-    uint32_t pagesize;
-    uint32_t pageshift;
-
-    // MFlags
+    uint8_t magic[2];   // Magic number E32_MAGIC
+    uint8_t border;     // The byte ordering for the .EXE
+    uint8_t worder;     // The word ordering for the .EXE
+    uint32_t level;     // The EXE format level for now = 0
+    uint16_t cpu;       // The CPU type
+    uint16_t os;        // The OS type
+    uint32_t ver;       // Module version
+    uint32_t mflags;    // Module flags
+    uint32_t mpages;    // Module # pages
     uint8_t moduletype; // MFlags-Module
     uint8_t pmcompat;   // MFlags : PMtype
     uint8_t noextfix;   // MFlags : NO External Fixups in .EXE
@@ -154,19 +149,36 @@ typedef struct _LXHDRINFO
     uint8_t procterm;   // MFlags : Per-Process Library Termination
     uint8_t noload;     // MFlags : Module not Loadable
     uint8_t mpunsafe;   // MFlags : Not safe multi processor
+    uint32_t startobj;  // Object # for instruction pointer
+    uint32_t eip;       // Extended instruction pointer
+    uint32_t stackobj;  // Object # for stack pointer
+    uint32_t esp;       // Extended stack pointer
+    uint32_t pagesize;  // .EXE page size
+    uint32_t pageshift; // Page alignment shift in .EXE
+    uint32_t fixupsize; // Fixup section size
+    uint32_t fixupsum;  // Fixup section checksum
 
     uint32_t modulever;
 
-    uint32_t autodata;
-
-    uint32_t fixupsize;
     uint32_t fpagetab;
     uint32_t frectab;
 
-    uint32_t stacksize;
-    uint32_t heapsize;
+    uint32_t impmod;    // Offset of Import Module Name Table
+    uint32_t impmodcnt; // Number of entries in Import Module Name Table
 
-    // imports
+    uint32_t autodata;    // Object # for automatic data object
+    uint32_t debuginfo;   // Offset of the debugging information
+    uint32_t debuglen;    // The length of the debugging info. in bytes
+    uint32_t instpreload; // Number of instance pages in preload section
+    uint32_t instdemand;  // Number of instance pages in demand load section
+    uint32_t heapsize;    // Size of heap - for 16-bit apps
+    uint32_t stacksize;   // Size of stack
+
+    // 196 bytes that I have not observed being used,
+    // might be a good place to pass stuff so save it
+    uint8_t res3[E32RESBYTES3]; // Pad structure to 196 bytes
+
+    // Imports Table
     uint32_t importpos;
     uint32_t importcount;
     uint32_t importsize;

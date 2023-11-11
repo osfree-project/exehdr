@@ -94,18 +94,23 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // read in LX header
     fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
 
+    // *************************************************************
+    // ************* Move header values to  lxhdrinfo **************
+    // *************************************************************
+
     // transfer values
     lxhdrinfo->magic[0] = lxinfo->e32_magic[0]; // Magic number E32_MAGIC
     lxhdrinfo->magic[1] = lxinfo->e32_magic[1]; // E32_MAGIC
     lxhdrinfo->border = lxinfo->e32_border;     // The byte ordering for the .EXE
     lxhdrinfo->worder = lxinfo->e32_worder;     // The word ordering for the .EXE
     lxhdrinfo->level = lxinfo->e32_level;       // The EXE format level for now = 0
-    lxhdrinfo->e32_cpu = lxinfo->e32_cpu;       // The CPU type
-    lxhdrinfo->e32_os = lxinfo->e32_os;         // The OS type
+    lxhdrinfo->cpu = lxinfo->e32_cpu;           // The CPU type
+    lxhdrinfo->os = lxinfo->e32_os;             // The OS type
     lxhdrinfo->ver = lxinfo->e32_ver;           // Module version
     lxhdrinfo->mflags = lxinfo->e32_mflags;     // Module flags
     lxhdrinfo->mpages = lxinfo->e32_mpages;     // Module # pages
 
+    // process and store mflag results
     lxhdrinfo->noextfix =
         (lxinfo->e32_mflags & E32NOEXTFIX) ? 1 : 0;
     lxhdrinfo->nointfix =
@@ -127,14 +132,33 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     lxhdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
 
-    lxhdrinfo->modulever = lxinfo->e32_ver;  // ??? fix
-    lxhdrinfo->pagesize = lxinfo->e32_pagesize;
-    lxhdrinfo->pageshift = lxinfo->e32_pageshift;
-    lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
+    lxhdrinfo->startobj = lxinfo->e32_startobj;   // Object # for instruction pointer
+    lxhdrinfo->eip = lxinfo->e32_eip;             // Extended instruction pointer
+    lxhdrinfo->stackobj = lxinfo->e32_stackobj;   // Object # for stack pointer
+    lxhdrinfo->esp = lxinfo->e32_esp;             // Extended stack pointer
+    lxhdrinfo->pagesize = lxinfo->e32_pagesize;   // .EXE page size
+    lxhdrinfo->pageshift = lxinfo->e32_pageshift; // Page alignment shift in .EXE
+    lxhdrinfo->fixupsize = lxinfo->e32_fixupsize; // Fixup section size
+    lxhdrinfo->fixupsum = lxinfo->e32_fixupsum;   // Fixup section checksum
+    lxhdrinfo->ldrsize = lxinfo->e32_ldrsize;     // Loader section size
+    lxhdrinfo->ldrsum = lxinfo->e32_ldrsum;       // Loader section checksum
+
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
     lxhdrinfo->frectab = lxinfo->e32_frectab;
-    // lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
-    lxhdrinfo->autodata = lxinfo->e32_autodata;
+
+    lxhdrinfo->impmod = lxinfo->e32_impmod;       // Offset of Import Module Name Table
+    lxhdrinfo->impmodcnt = lxinfo->e32_impmodcnt; // Number of entries in Import Module Name Table
+
+    lxhdrinfo->autodata = lxinfo->e32_autodata;       // Object # for automatic data object
+    lxhdrinfo->debuginfo = lxinfo->e32_debuginfo;     // Offset of the debugging information
+    lxhdrinfo->debuglen = lxinfo->e32_debuglen;       // The length of the debugging info. in bytes
+    lxhdrinfo->instpreload = lxinfo->e32_instpreload; // Number of instance pages in preload section
+    lxhdrinfo->instdemand = lxinfo->e32_instdemand;   // Number of instance pages in demand load section
+    lxhdrinfo->heapsize = lxinfo->e32_heapsize;       // Size of heap - for 16-bit apps
+    lxhdrinfo->stacksize = lxinfo->e32_stacksize;     // Size of stack
+
+    for (int x = 0; x < E32RESBYTES3; x++) // 196 bytes padding
+        lxhdrinfo->res3[x] = lxinfo->e32_res3[x];
 
     // *************************************************************
     // *********************** Import Table ************************
@@ -143,8 +167,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // The import module name table defines the module name strings
     // imported through dynamic link references. These strings are referenced
     // through the imported relocation fixups.
-    lxhdrinfo->importpos = lxinfo->e32_impmod + lxhdrinfo->exthdroffset;
-    lxhdrinfo->importcount = lxinfo->e32_impmodcnt;
+    lxhdrinfo->importpos = lxhdrinfo->impmod + lxhdrinfo->exthdroffset;
+    lxhdrinfo->importcount = lxinfo->e32_impmodcnt;  // lxhdrinfo->impmodcnt
     lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
 
     // head to linked list of imports
@@ -166,7 +190,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         tmpimport->importnext = calloc(sizeof(struct IMPORTMODS), sizeof(uint8_t));
         tmpimport = tmpimport->importnext;
     }
-    // set last pointer to NULL (end)
+    // set last pointer to NULL (end), should already be NULL since using calloc
     tmpimport->importnext = NULL;
 
     // *************************************************************

@@ -91,7 +91,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("                                MP-unsafe\n");
 
     printf("Number of memory pages:         %#08lx (%lu)\n",
-           lxinfo->e32_mpages, lxinfo->e32_mpages);
+           lxhdrinfo->mpages, lxhdrinfo->mpages);
     printf("Initial CS:EIP:                 object %d  offset %#08lx\n",
            lxinfo->e32_startobj, lxinfo->e32_eip);
     printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
@@ -100,10 +100,10 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
            lxhdrinfo->autodata, lxhdrinfo->autodata);
     if (lxinfo->e32_heapsize)
         printf("Extra heap allocation:          %#08lx (%lu) bytes\n",
-               lxinfo->e32_heapsize, lxinfo->e32_heapsize);
+               lxhdrinfo->heapsize, lxhdrinfo->heapsize);
     if (lxinfo->e32_stacksize)
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
-               lxinfo->e32_stacksize, lxinfo->e32_stacksize);
+               lxhdrinfo->stacksize, lxhdrinfo->stacksize);
 
 
     if (!exehdrinfo->verbose & lxhdrinfo->objtabcount != 0)
