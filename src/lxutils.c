@@ -23,7 +23,6 @@ extern void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_e
 extern void dumprawlx(EXEHDRINFO *exehdrinfo);
 extern int exehdrmsg(unsigned long msgnum, int hdrdisp, int num_args, ...);
 
-
 /*************************************************************************
  * Function:  processlx( )
  *
@@ -58,7 +57,7 @@ void processlx(EXEHDRINFO *exehdrinfo)
 
     // structure to hold all the LX info
     LXHDRINFO lxhdrinfo = {0};
-    
+
     // ** decouple from EXEHDRINFO stucture from getlxinfo **
     lxhdrinfo.exthdroffset = exehdrinfo->exthdroffset; // set location of LX header from start of file
     strcpy(lxhdrinfo.infile, exehdrinfo->infile);      // set inputfile
@@ -74,7 +73,7 @@ void processlx(EXEHDRINFO *exehdrinfo)
  * Function:  getlxinfo( )
  *
  * The is the main LX processing function.
- * 
+ *
  * So my intent here is to have a LXHDRINFO stucture passed with input
  * file name and LX header offset then return with LXHDRINFO loaded
  * with everything needed for display or whatever else needs to be done.
@@ -94,6 +93,18 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
     // read in LX header
     fread(lxinfo, sizeof(char), sizeof(struct e32_exe), fp);
+
+    // transfer values
+    lxhdrinfo->magic[0] = lxinfo->e32_magic[0]; // Magic number E32_MAGIC
+    lxhdrinfo->magic[1] = lxinfo->e32_magic[1]; // E32_MAGIC
+    lxhdrinfo->border = lxinfo->e32_border;     // The byte ordering for the .EXE
+    lxhdrinfo->worder = lxinfo->e32_worder;     // The word ordering for the .EXE
+    lxhdrinfo->level = lxinfo->e32_level;       // The EXE format level for now = 0
+    lxhdrinfo->e32_cpu = lxinfo->e32_cpu;       // The CPU type
+    lxhdrinfo->e32_os = lxinfo->e32_os;         // The OS type
+    lxhdrinfo->ver = lxinfo->e32_ver;           // Module version
+    lxhdrinfo->mflags = lxinfo->e32_mflags;     // Module flags
+    lxhdrinfo->mpages = lxinfo->e32_mpages;     // Module # pages
 
     lxhdrinfo->noextfix =
         (lxinfo->e32_mflags & E32NOEXTFIX) ? 1 : 0;
@@ -116,7 +127,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     lxhdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
 
-    lxhdrinfo->modulever = lxinfo->e32_ver;
+    lxhdrinfo->modulever = lxinfo->e32_ver;  // ??? fix
     lxhdrinfo->pagesize = lxinfo->e32_pagesize;
     lxhdrinfo->pageshift = lxinfo->e32_pageshift;
     lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
@@ -124,6 +135,10 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     lxhdrinfo->frectab = lxinfo->e32_frectab;
     // lxhdrinfo->fixupsize = lxinfo->e32_fixupsize;
     lxhdrinfo->autodata = lxinfo->e32_autodata;
+
+    // *************************************************************
+    // *********************** Import Table ************************
+    // *************************************************************
 
     // The import module name table defines the module name strings
     // imported through dynamic link references. These strings are referenced
