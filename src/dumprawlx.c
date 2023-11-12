@@ -24,11 +24,11 @@ void dumprawlx(EXEHDRINFO *exehdrinfo)
     struct e32_exe *lxinfo = {0};
 
     char *lxheader = (char *)calloc(sizeof(struct e32_exe), sizeof(char));
-/*    if (lxheader == NULL)
-    {
-        exehdrmsg(MEMALLOCERR, 1, 1, __LINE__);
-        exit(1);
-    } */
+    /*    if (lxheader == NULL)
+        {
+            exehdrmsg(MEMALLOCERR, 1, 1, __LINE__);
+            exit(1);
+        } */
     lxinfo = (struct e32_exe *)lxheader;
 
     // open input file
@@ -55,19 +55,23 @@ void dumprawlx(EXEHDRINFO *exehdrinfo)
     printf("Module OS Type (e32_os)                          %#06X\n", lxinfo->e32_os);
     printf("Module version (e32_ver)                         %#010lx\n", lxinfo->e32_ver);
     printf("Module flags (e32_mflags)                        %#010lx\n", lxinfo->e32_mflags);
-    printf("Module number of pages (e32_mpages)              %#010lx\n", lxinfo->e32_mpages);
+    printf("Module number of pages (e32_mpages)              %#010lx (%lu)\n",
+           lxinfo->e32_mpages, lxinfo->e32_mpages);
     printf("Object # for instruction pointer(e32_startobj)   %#010lx\n", lxinfo->e32_startobj);
     printf("Extended instruction pointer (e32_eip            %#010lx\n", lxinfo->e32_eip);
     printf("Object # for stack pointer (e32_stackobj         %#010lx\n", lxinfo->e32_stackobj);
     printf("Extended stack pointer (e32_esp)                 %#010lx\n", lxinfo->e32_esp);
-    printf("EXE page size (e32_pagesize)                     %#010lx\n", lxinfo->e32_pagesize);
+    printf("EXE page size (e32_pagesize)                     %#010lx (%lu)\n",
+           lxinfo->e32_pagesize, lxinfo->e32_pagesize);
     printf("Page alignment shift in .EXE (e32_pageshift)     %#010lx\n", lxinfo->e32_pageshift);
-    printf("Fixup section size (e32_fixupsize)               %#010lx\n", lxinfo->e32_fixupsize);
+    printf("Fixup section size (e32_fixupsize)               %#010lx (%lu)\n",
+           lxinfo->e32_fixupsize, lxinfo->e32_fixupsize);
     if (lxinfo->e32_fixupsum)
         printf("Fixup section checksum (e32_fixupsum)            %#010lx\n", lxinfo->e32_fixupsum);
     else
         printf("Fixup section checksum (e32_fixupsum)            No checksum\n");
-    printf("Loader section size (e32_ldrsize)                %#010lx\n", lxinfo->e32_ldrsize);
+    printf("Loader section size (e32_ldrsize)                %#010lx (%lu)\n",
+           lxinfo->e32_ldrsize, lxinfo->e32_ldrsize);
     if (lxinfo->e32_ldrsum)
         printf("Loader section checksum (e32_ldrsum)             %#010lx\n", lxinfo->e32_ldrsum);
     else

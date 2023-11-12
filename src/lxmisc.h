@@ -157,6 +157,8 @@ typedef struct _LXHDRINFO
     uint32_t pageshift; // Page alignment shift in .EXE
     uint32_t fixupsize; // Fixup section size
     uint32_t fixupsum;  // Fixup section checksum
+    uint32_t ldrsize;     // Loader section size
+    uint32_t ldrsum;       // Loader section checksum
 
     uint32_t modulever;
 
