@@ -19,22 +19,86 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
 void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
-/***********************************************************
- * 
- * Non verbose display
- * 
- ***********************************************************/
+    /*
+        if (exehdrinfo->verbose)
+        {
+            printf(".EXE size (bytes)         \n");
+            printf("Magic number:             \n");
+            printf("Bytes on last page:       \n");
+            printf("Pages in file:            \n");
+            printf("Relocations:              \n");
+            printf("Paragraphs in header:     \n");
+            printf("Extra paragraphs needed:  \n");
+            printf("Extra paragraphs wanted:  \n");
+            printf("Initial stack location:   \n");
+            printf("Entry point:              \n");
+            printf("Relocation table address: \n");
+            printf("Reserved words:\n\n");
+            printf("New executable header address:  \n");
+            printf("Memory needed:            \n");
+        }
+    */
+    /***********************************************************
+     *
+     * Non verbose display
+     *
+     ***********************************************************/
 
     printf("Module:                         %s\n", lxhdrinfo->desc1);
-
     printf("Header type:                    ");
-
     if (exehdrinfo->LXOnly)
         printf("LX header without DOS stub\n");
     else
         printf("LX header with DOS stub (MZ)\n");
-
     printf("Description:                    %s\n", lxhdrinfo->desc2);
+
+    // verbose output
+    if (exehdrinfo->verbose)
+    {
+        printf("Executable format level:        %d\n", lxhdrinfo->level);
+
+        // CPU compatability
+        printf("CPU Type:                       ");
+        switch (lxhdrinfo->cpu)
+        {
+        case E32CPU286:
+            printf("Intel 80286 or upwardly compatibile\n");
+            break;
+
+        case E32CPU386:
+            printf("Intel 80386 or upwardly compatibile\n");
+            break;
+
+        case E32CPU486:
+            printf("Intel 80486 or upwardly compatibile\n");
+            break;
+        }
+
+        // display OS type
+        printf("Operating System:               ");
+        switch (lxhdrinfo->os)
+        {
+        case OS_UNKNOWN:
+            printf("Unknown\n");
+            break;
+
+        case OS_IBMOS2:
+            printf("Operating Sysytem/2\n");
+            break;
+
+        case OS_WINDOWS:
+            printf("Windows\n");
+            break;
+
+        case OS_DOS40X:
+            printf("DOS 4.0x\n");
+            break;
+
+        case OS_WIN386:
+            printf("Windows 386\n");
+            break;
+        }
+    }
 
     // printf("Header type:                    ");
     printf("\nModule type: (%d)                ", lxhdrinfo->moduletype);
@@ -90,6 +154,34 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     if (lxhdrinfo->mpunsafe)
         printf("                                MP-unsafe\n");
 
+    // verbose output
+    if (exehdrinfo->verbose)
+    {
+        // display PMTYPE - exe only? I am going to filter on
+        // not being a dll to verify a PDD/VDD/DLD if I find one
+        if (lxhdrinfo->moduletype != LXDLL)
+        {
+            printf("PM Type:                        ");
+            switch (lxhdrinfo->pmcompat)
+            {
+            case PMNONE:
+                printf("Incompatible with PM windowing\n");
+                break;
+
+            case PMCOMP:
+                printf("Compatible with PM windowing\n");
+                break;
+
+            case PMAPI:
+                printf("Uses PM windowing API\n");
+                break;
+
+            default:
+                printf("PM Error -- better check this Mike\n");
+            }
+        }
+    }
+
     printf("Number of memory pages:         %#08lx (%lu)\n",
            lxhdrinfo->mpages, lxhdrinfo->mpages);
     printf("Initial CS:EIP:                 object %d  offset %#08lx\n",
@@ -105,15 +197,103 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Stack allocation:               %#08lx (%lu) bytes\n",
                lxhdrinfo->stacksize, lxhdrinfo->stacksize);
 
+    // verbose output
+    if (exehdrinfo->verbose)
+    {
+        // word order - pretty sure we know this one
+        printf("Word Order:                     ");
+        switch (lxinfo->e32_worder)
+        {
+        case E32LEWO:
+            printf("Little Endian\n");
+            break;
 
-    if (!exehdrinfo->verbose & lxhdrinfo->objtabcount != 0)
+        case E32BEWO:
+            printf("Big Endian\n");
+            break;
+        }
+
+        // byte order - pretty sure we know this one
+        printf("Byte Order:                     ");
+        switch (lxinfo->e32_border)
+        {
+        case E32LEBO:
+            printf("Little Endian\n");
+            break;
+
+        case E32BEBO:
+            printf("Big Endian\n");
+            break;
+        }
+
+        printf("Memory page size:               %#08lx (%lu) bytes\n",
+               lxhdrinfo->pagesize, lxhdrinfo->pagesize);
+        printf("\nPage shift alignment:           %#08lx (%lu)\n",
+               lxhdrinfo->pageshift, lxhdrinfo->pageshift);
+        printf("Fixup section size:             %#08lx (%lu)\n",
+               lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
+        printf("Fixup section checksum:         ");
+        if (lxhdrinfo->fixupsum)
+            printf("%#010lx\n", lxhdrinfo->fixupsum);
+        else
+            printf("No checksum\n");
+        printf("Loader section size:            %#08lx (%lu)\n",
+               lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
+        printf("Loader section checksum:        ");
+        if (lxhdrinfo->ldrsum)
+            printf("%#010lx\n", lxhdrinfo->ldrsum);
+        else
+            printf("No checksum\n");
+
+        // object table -- note corrected position from file start
+        printf("Object Table:                   %#08lx length %#08lx (%lu)\n",
+               lxhdrinfo->objtabpos, lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
+        printf("Object Table Entries:           %#08lx (%lu)\n",
+               lxhdrinfo->objcnt, lxhdrinfo->objcnt);
+
+        printf("Resource Table:                 %#08lx length %#08lx (%lu)\n",
+               lxhdrinfo->rsrcpos, lxhdrinfo->rsrcsize, lxhdrinfo->rsrcsize);
+        printf("Resource Table Entries:         %#08lx (%lu)\n",
+               lxhdrinfo->rsrccnt, lxhdrinfo->rsrccnt);
+
+        printf("Resident Names Table            %#08lx length %#08lx (%lu)\n",
+               lxhdrinfo->objtabpos, lxhdrinfo->rsrcsize, lxhdrinfo->rsrcsize);
+        printf("Resident Table Entries          %#08lx (%lu)\n",
+               lxhdrinfo->restabcount, lxhdrinfo->restabcount);
+
+        printf("\n");
+
+        // Import modules -->
+        printf("Imported Modules Name Table:    %#08lx length %#08lx (%lu)\n",
+               lxhdrinfo->impmod, lxhdrinfo->importsize, lxhdrinfo->importsize);
+        printf("Imported Modules:               %#08lx (%lu)\n",
+               lxhdrinfo->impmodcnt, lxhdrinfo->impmodcnt);
+        struct IMPORTMODS *tmpimport = lxhdrinfo->importlist;
+
+        for (int i = 0; i < lxhdrinfo->importcount; i++)
+        {
+            printf("  %d - %s\n", (i + 1), tmpimport->importname);
+            tmpimport = tmpimport->importnext;
+        }
+        // <-- end Import modules
+
+        printf("*Debug Information:              %#08lx length %#08lx (%lu)\n\n",
+               lxhdrinfo->debuginfo, 0, 0);
+
+        printf("Reserved words:\n");
+        for (int x = 0; x < E32RESBYTES3; x++)
+            printf(" %#02lx", lxhdrinfo->res3[x]);
+        printf("\n");
+    }
+
+    if (!exehdrinfo->verbose & lxhdrinfo->objcnt != 0)
     {
         struct LXOBJECTS *tmpobject = lxhdrinfo->objrec;
 
         printf("\nno.  virtual  virtual  map      map      flags\n");
         printf("     address  size     index    size\n");
 
-        for (int x = 0; x < lxhdrinfo->objtabcount; x++)
+        for (int x = 0; x < lxhdrinfo->objcnt; x++)
         {
             printf("%04x %08lx %08lx %08lx %08lx ",
                    x + 1,
@@ -341,155 +521,6 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         }
     }
 
-    // *** just extra display only if verbose
-    if (exehdrinfo->verbose)
-    {
-        // display OS type
-        printf("Operating System:               ");
-        switch (lxinfo->e32_os)
-        {
-        case OS_UNKNOWN:
-            printf("Unknown\n");
-            break;
-
-        case OS_IBMOS2:
-            printf("Operating Sysytem/2\n");
-            break;
-
-        case OS_WINDOWS:
-            printf("Windows\n");
-            break;
-
-        case OS_DOS40X:
-            printf("DOS 4.0x\n");
-            break;
-
-        case OS_WIN386:
-            printf("Windows 386\n");
-            break;
-        }
-
-        // display PMTYPE - exe only? I am going to filter on
-        // not being a dll to verify a PDD/VDD/DLD if I find one
-        if (lxhdrinfo->moduletype != LXDLL)
-        {
-            printf("PM Type:                        ");
-            switch (lxhdrinfo->pmcompat)
-            {
-            case PMNONE:
-                printf("Incompatible with PM windowing\n");
-                break;
-
-            case PMCOMP:
-                printf("Compatible with PM windowing\n");
-                break;
-
-            case PMAPI:
-                printf("Uses PM windowing API\n");
-                break;
-
-            default:
-                printf("PM Error -- better check this Mike\n");
-            }
-        }
-
-        // CPU compatability
-        printf("CPU Type:                       ");
-        switch (lxinfo->e32_cpu)
-        {
-        case E32CPU286:
-            printf("Intel 80286 or upwardly compatibile\n");
-            break;
-
-        case E32CPU386:
-            printf("Intel 80386 or upwardly compatibile\n");
-            break;
-
-        case E32CPU486:
-            printf("Intel 80486 or upwardly compatibile\n");
-            break;
-        }
-
-        // byte order - pretty sure we know this one
-        printf("Byte Order:                     ");
-        switch (lxinfo->e32_border)
-        {
-        case E32LEBO:
-            printf("Little Endian\n");
-            break;
-
-        case E32BEBO:
-            printf("Big Endian\n");
-            break;
-        }
-
-        // word order - pretty sure we know this one
-        printf("Word Order:                     ");
-        switch (lxinfo->e32_worder)
-        {
-        case E32LEWO:
-            printf("Little Endian\n");
-            break;
-
-        case E32BEWO:
-            printf("Big Endian\n");
-            break;
-        }
-        printf("Module version                  %lu\n", lxinfo->e32_ver);
-        printf("Page size:                      %#08lx (%lu) bytes\n",
-               lxhdrinfo->pagesize, lxhdrinfo->pagesize);
-
-        // Import modules -->
-        printf("Import modules:\n");
-
-        struct IMPORTMODS *tmpimport = lxhdrinfo->importlist;
-
-        for (int i = 0; i < lxhdrinfo->importcount; i++)
-        {
-            printf("   %s\n", tmpimport->importname);
-            tmpimport = tmpimport->importnext;
-        }
-        // <-- end Import modules
-
-        printf("e32_pageshift                   %#08lx (%lu)\n",
-               lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
-
-        printf("Fix up section size             %#08lx (%lu)\n",
-               lxhdrinfo->pageshift, lxhdrinfo->pageshift);
-
-        printf("Fix up section size             %#08lx (%lu)\n",
-               lxhdrinfo->fpagetab, lxhdrinfo->fpagetab);
-
-        printf("Fix up section size             %#08lx (%lu)\n",
-               lxhdrinfo->frectab, lxhdrinfo->frectab);
-
-        printf("Import Module Name Table:\n");
-
-        printf("   File Position                %#08lx\n",
-               lxhdrinfo->importpos);
-        printf("   Name Count                   %#04lx\n",
-               lxhdrinfo->importcount);
-        printf("   Size (bytes)                 %#04lx (%lu)\n",
-               lxhdrinfo->importsize, lxhdrinfo->importsize);
-
-        printf("Object Table:\n");
-        printf("   File Position                %#08lx\n",
-               lxhdrinfo->objtabpos);
-        printf("   Object Count                 %#04lx\n",
-               lxhdrinfo->objtabcount);
-        printf("   Size (bytes)                 %#04lx (%lu)\n",
-               lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
-
-        printf("The EXE format level      %lu\n", lxinfo->e32_level);
-
-        printf("e32_fixupsize        %#08lx (%lu)\n", lxinfo->e32_fixupsize, lxinfo->e32_fixupsize);
-        printf("e32_fixupsum         %#08lx (%lu)\n", lxinfo->e32_fixupsum, lxinfo->e32_fixupsum);
-
-        printf("e32_ldrsize          %#08lx (%lu)\n", lxinfo->e32_ldrsize, lxinfo->e32_ldrsize);
-        printf("e32_ldrsum           %#08lx (%lu)\n", lxinfo->e32_ldrsum, lxinfo->e32_ldrsum);
-
-        printf("e32_objmap           %#08lx (%lu)\n", lxinfo->e32_objmap, lxinfo->e32_objmap);
-    }
     /*
         struct ENTRYLIST *entrylist = lxhdrinfo->entrylist;
 

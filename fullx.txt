@@ -1,0 +1,164 @@
+
+Operating System/2 Executable File Header Utility
+Version 4.01.001 Oct  4 2001
+Copyright (C) IBM Corporation 1988-2001
+Copyright (C) Microsoft Corp. 1988-1992.
+All rights reserved.
+
+.EXE size (bytes)         9c72
+Magic number:             5a4d
+Bytes on last page:       0080
+Pages in file:            0001
+Relocations:              0000
+Paragraphs in header:     0004
+Extra paragraphs needed:  0000
+Extra paragraphs wanted:  ffff
+Initial stack location:   0000:00b8
+Word checksum:            0000
+Entry point:              0000:0000
+Relocation table address: 0040
+Reserved words:
+ 0000 0000 0000 0000 0000 0000 0000 0000
+ 0000 0000 0000 0000 0000
+New executable header address:  00000080
+Memory needed:            1K
+
+Module:                         exehdr
+Description:                    Operating System/2 EXE File Header Utility Clone
+Executable format level:        0
+CPU type:                       Intel 80386 or upwardly compatible
+Operating system:               Operating System/2
+
+Module type:                    Program
+Application type:               Compatible with PM Windowing
+Number of memory pages:         0000000b (11)
+Initial CS:EIP:                 object 2 offset 0000406a
+Initial SS:ESP:                 object 3 offset 000141d0
+Automatic data object:          3
+Stack allocation:               00012000 (73728) bytes
+Memory page size:               00001000
+Page shift alignment:           00000000
+Fixup section size:             000001db
+Fixup section checksum:         00000000
+Loader section size:            000000ab
+Loader section checksum:        00000000
+Object Table:                   00000144 length 000000a0 (160)
+Object Table Entries:           00000003 (3)
+Resource Table:                 000001e4 length 00000000 (0)
+Resource Table Entries:         00000000 (0)
+Resident Names Table:           000001e4 length 0000000a (10)
+Entry Table:                    000001ee length 00000001 (1)
+Module Directives Table:        00000000 length 00000000 (0)
+Module Directives Entries:      00000000 (0)
+Per-Page Checksum Table:        00000000 length 00000000 (0)
+Imported Modules Name Table:    000003a6 length 00000023 (35)
+Imported Modules:               00000005 (5)
+Imported Procedures Name Table: 000003c9 length 00000001 (1)
+Preload Instance Pages:         000003cc number 00000000 (0)
+Preload Pages:                  000003cc number 00000000 (0)
+Demand Instance Pages:          000003cc number 00000000 (0)
+Non-resident Names Table:       00009c3e length 00000034 (52)
+Non-resident Names Checksum:    00000000
+Debug Information:              00000000 length 00000000 (0)
+
+ no. virtual  virtual  map      map      flags
+     address   size    index    size
+0001 00010000 00000068 00000001 00000001 EXECUTABLE, READABLE, NONSHARED,
+                                         LOADONCALL, NONCONFORMING, NONRESOURCE,
+                                         NONDISCARDABLE, VALID-PAGES, SWAPPABLE,
+                                         16:16 ALIAS, 16-bit, NOIOPL
+                                           map    physical page flags
+                                          entry    page @  size       
+                                         00000001 000003cc 0068 VALID
+0002 00020000 0000788c 00000002 00000008 EXECUTABLE, READABLE, NONSHARED,
+                                         LOADONCALL, NONCONFORMING, NONRESOURCE,
+                                         NONDISCARDABLE, VALID-PAGES, SWAPPABLE,
+                                         NO 16:16 ALIAS, 32-bit, NOIOPL
+                                           map    physical page flags
+                                          entry    page @  size       
+                                         00000001 00000434 1000 VALID
+                                         00000002 00001434 1000 VALID
+                                         00000003 00002434 1000 VALID
+                                         00000004 00003434 1000 VALID
+                                         00000005 00004434 1000 VALID
+                                         00000006 00005434 1000 VALID
+                                         00000007 00006434 1000 VALID
+                                         00000008 00007434 088c VALID
+0003 00030000 000141d0 0000000a 00000002 READABLE, WRITEABLE, NONSHARED,
+                                         LOADONCALL, NONRESOURCE,
+                                         NONDISCARDABLE, VALID-PAGES, SWAPPABLE,
+                                         NO 16:16 ALIAS, 32-bit, NOIOPL
+                                           map    physical page flags
+                                          entry    page @  size       
+                                         00000001 00007cc0 1000 VALID
+                                         00000002 00008cc0 0f7e VALID
+
+
+page 1            type         offset     target
+obj  1:0000       16:32 PTR    000b       object    2 offset 7505
+                  16:32 PTR    001c       object    2 offset 762f
+                  16:32 PTR    002e       object    2 offset 75a3
+                  16:32 PTR    003f       object    2 offset 7553
+                  16:32 PTR    0050       object    2 offset 7682
+                  16:32 PTR    0062       object    2 offset 75ef
+
+page 5            type         offset     target
+obj  2:3000       REL OFF(32)  04d2       imp DOSCALLS.223
+
+page 6            type         offset     target
+obj  2:4000       REL OFF(32)  039c       imp DOSCALLS.348
+                  REL OFF(32)  0404       imp DOSCALLS.234
+                  REL OFF(32)  082e       imp DOSCALLS.273
+                  REL OFF(32)  0847       imp DOSCALLS.257
+                  REL OFF(32)  0c4b       imp DOSCALLS.281
+
+page 7            type         offset     target
+obj  2:5000       REL OFF(32)  002b       imp DOSCALLS.256
+                  REL OFF(32)  0058       imp DOSCALLS.257
+
+page 8            type         offset     target
+obj  2:6000       REL OFF(32)  04e2       imp DOSCALLS.319
+                  REL OFF(32)  0508       imp DOSCALLS.321
+                  REL OFF(32)  0535       imp DOSCALLS.321
+                  REL OFF(32)  0551       imp DOSCALLS.321
+                  REL OFF(32)  058e       imp DOSCALLS.321
+                  REL OFF(32)  0601       imp DOSCALLS.224
+                  REL OFF(32)  0745       imp DOSCALLS.382
+                  REL OFF(32)  08e0       imp DOSCALLS.299
+                  REL OFF(32)  09d9       imp DOSCALLS.299
+                  REL OFF(32)  09fd       imp DOSCALLS.304
+                  REL OFF(32)  0b55       imp DOSCALLS.254
+                  REL OFF(32)  0bae       imp DOSCALLS.256
+                  REL OFF(32)  0bc2       imp DOSCALLS.282
+                  REL OFF(32)  0c9c       imp DOSCALLS.282
+                  REL OFF(32)  0cb7       imp DOSCALLS.282
+                  REL OFF(32)  0fc5       imp NLS.6
+                  REL OFF(32)  0ff1       imp DOSCALLS.291
+
+page 9            type         offset     target
+obj  2:7000       REL OFF(32)  010c       imp DOSCALLS.382
+                  REL OFF(32)  01c4       imp DOSCALLS.304
+                  16:16 PTR    02c0       imp KBDCALLS.4 alias
+                  16:16 PTR    0358       imp VIOCALLS.19 alias
+                  16:16 PTR    0501       object    1 offset 0000 alias
+                  16:16 PTR    054f       object    1 offset 0034 alias
+                  16:16 PTR    059f       object    1 offset 0022 alias
+                  16:16 PTR    05eb       object    1 offset 0056 alias
+                  16:16 PTR    062b       object    1 offset 0011 alias
+                  16:16 PTR    067e       object    1 offset 0045 alias
+                  REL OFF(32)  04f2       imp DOSCALLS.425
+                  REL OFF(32)  0524       imp DOSCALLS.425
+                  REL OFF(32)  0540       imp DOSCALLS.425
+                  REL OFF(32)  0589       imp DOSCALLS.425
+                  REL OFF(32)  0594       imp DOSCALLS.425
+                  REL OFF(32)  05b9       imp DOSCALLS.425
+                  REL OFF(32)  05d5       imp DOSCALLS.425
+                  REL OFF(32)  05e0       imp DOSCALLS.425
+                  REL OFF(32)  061c       imp DOSCALLS.425
+                  REL OFF(32)  0643       imp DOSCALLS.426
+                  REL OFF(32)  0653       imp DOSCALLS.425
+                  REL OFF(32)  066f       imp DOSCALLS.425
+                  REL OFF(32)  0696       imp DOSCALLS.426
+                  REL OFF(32)  069f       imp DOSCALLS.425
+                  REL OFF(32)  06a8       imp DOSCALLS.426
+                  REL OFF(32)  0883       imp MSG.6

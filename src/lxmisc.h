@@ -157,8 +157,17 @@ typedef struct _LXHDRINFO
     uint32_t pageshift; // Page alignment shift in .EXE
     uint32_t fixupsize; // Fixup section size
     uint32_t fixupsum;  // Fixup section checksum
-    uint32_t ldrsize;     // Loader section size
-    uint32_t ldrsum;       // Loader section checksum
+    uint32_t ldrsize;   // Loader section size
+    uint32_t ldrsum;    // Loader section checksum
+    uint32_t objtab;    // Object table offset
+    uint32_t objcnt;    // Number of objects in module
+    uint32_t objmap;    // Object page map offset
+    uint32_t itermap;   // Object iterated data map offset
+    uint32_t rsrctab;   // Offset of Resource Table
+    uint32_t rsrccnt;   // Number of resource entries
+    uint32_t rsrcpos;   // * actual resource offset ref file start
+    uint32_t rsrcsize;  // * calculated resorce block size
+    uint32_t restab;    // Offset of resident name table
 
     uint32_t modulever;
 
@@ -176,9 +185,9 @@ typedef struct _LXHDRINFO
     uint32_t heapsize;    // Size of heap - for 16-bit apps
     uint32_t stacksize;   // Size of stack
 
-    // 196 bytes that I have not observed being used,
+    // 20 bytes that I have not observed being used,
     // might be a good place to pass stuff so save it
-    uint8_t res3[E32RESBYTES3]; // Pad structure to 196 bytes
+    uint8_t res3[E32RESBYTES3];
 
     // Imports Table
     uint32_t importpos;
@@ -187,8 +196,7 @@ typedef struct _LXHDRINFO
     struct IMPORTMODS *importlist;
 
     // Object Table
-    uint32_t objtabpos;   // actual fseek position
-    uint32_t objtabcount; // number of objects
+    uint32_t objtabpos; // actual fseek position
     uint32_t objtabsize;
     struct LXOBJECTS *objrec;
 

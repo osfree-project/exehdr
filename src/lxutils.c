@@ -142,6 +142,13 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     lxhdrinfo->fixupsum = lxinfo->e32_fixupsum;   // Fixup section checksum
     lxhdrinfo->ldrsize = lxinfo->e32_ldrsize;     // Loader section size
     lxhdrinfo->ldrsum = lxinfo->e32_ldrsum;       // Loader section checksum
+    lxhdrinfo->objtab = lxinfo->e32_objtab;       // Object table offset
+    lxhdrinfo->objcnt = lxinfo->e32_objcnt;       // Number of objects in module
+    lxhdrinfo->objmap = lxinfo->e32_objmap;       // Object page map offset
+    lxhdrinfo->itermap = lxinfo->e32_itermap;     // Object iterated data map offset
+    lxhdrinfo->rsrctab = lxinfo->e32_rsrctab;     // Offset of Resource Table
+    lxhdrinfo->rsrccnt = lxinfo->e32_rsrccnt;     // Number of resource entries
+    lxhdrinfo->restab = lxinfo->e32_restab;       // Offset of resident name table
 
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
     lxhdrinfo->frectab = lxinfo->e32_frectab;
@@ -160,6 +167,9 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     for (int x = 0; x < E32RESBYTES3; x++) // 196 bytes padding
         lxhdrinfo->res3[x] = lxinfo->e32_res3[x];
 
+    lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab + lxhdrinfo->exthdroffset;
+    lxhdrinfo->rsrcsize = sizeof(struct rsrc32) * lxhdrinfo->rsrccnt;
+
     // *************************************************************
     // *********************** Import Table ************************
     // *************************************************************
@@ -168,7 +178,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // imported through dynamic link references. These strings are referenced
     // through the imported relocation fixups.
     lxhdrinfo->importpos = lxhdrinfo->impmod + lxhdrinfo->exthdroffset;
-    lxhdrinfo->importcount = lxinfo->e32_impmodcnt;  // lxhdrinfo->impmodcnt
+    lxhdrinfo->importcount = lxinfo->e32_impmodcnt; // lxhdrinfo->impmodcnt
     lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
 
     // head to linked list of imports
@@ -200,9 +210,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table
     // are numbered starting from one.
-    lxhdrinfo->objtabpos = lxinfo->e32_objtab + lxhdrinfo->exthdroffset;
-    lxhdrinfo->objtabcount = lxinfo->e32_objcnt;
-    lxhdrinfo->objtabsize = lxhdrinfo->objtabcount * sizeof(struct o32_obj);
+    lxhdrinfo->objtabpos = lxhdrinfo->objtab + lxhdrinfo->exthdroffset;
+    lxhdrinfo->objtabsize = lxhdrinfo->objcnt * sizeof(struct o32_obj);
     lxhdrinfo->objrec = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
 
     // seek to start of objects
@@ -212,7 +221,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
     struct o32_obj tmpobj = {0};
 
-    for (int i = 0; i < lxhdrinfo->objtabcount; i++)
+    for (int i = 0; i < lxhdrinfo->objcnt; i++)
     {
         // read in an object record
         fread(&tmpobj, sizeof(struct o32_obj), 1, fp);
