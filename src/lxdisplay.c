@@ -250,16 +250,24 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                lxhdrinfo->objtabpos, lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
         printf("Object Table Entries:           %#08lx (%lu)\n",
                lxhdrinfo->objcnt, lxhdrinfo->objcnt);
+        printf("Next offset: %#08lx  %#08lx\n", lxhdrinfo->objtab + lxhdrinfo->objtabsize, lxhdrinfo->objmap);
 
         printf("Resource Table:                 %#08lx length %#08lx (%lu)\n",
                lxhdrinfo->rsrcpos, lxhdrinfo->rsrcsize, lxhdrinfo->rsrcsize);
         printf("Resource Table Entries:         %#08lx (%lu)\n",
                lxhdrinfo->rsrccnt, lxhdrinfo->rsrccnt);
+        if (!lxhdrinfo->rsrccnt)
+            printf("** No resource table.\n");
+        printf("Next offset: %#08lx\n", lxhdrinfo->rsrctab + lxhdrinfo->rsrcsize);
 
-        printf("Resident Names Table            %#08lx length %#08lx (%lu)\n",
-               lxhdrinfo->objtabpos, lxhdrinfo->rsrcsize, lxhdrinfo->rsrcsize);
-        printf("Resident Table Entries          %#08lx (%lu)\n",
-               lxhdrinfo->restabcount, lxhdrinfo->restabcount);
+        printf("Resident Names Table:           %#08lx length %#08lx (%lu)\n",
+               lxhdrinfo->residentpos, lxhdrinfo->cbnrestab, lxhdrinfo->cbnrestab);
+        //        printf("Resident Table Entries          %#08lx (%lu)\n",
+        //               lxhdrinfo->restabcount, lxhdrinfo->restabcount);
+        //        printf("Next offset: %#08lx\n", lxhdrinfo->restab + lxhdrinfo->rsrcsize);
+
+        printf("Entry Table:                    %#08lx length %#08lx (%lu)\n",
+               lxhdrinfo->entrytabpos, 0,0);
 
         printf("\n");
 

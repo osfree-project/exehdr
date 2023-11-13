@@ -149,9 +149,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     lxhdrinfo->rsrctab = lxinfo->e32_rsrctab;     // Offset of Resource Table
     lxhdrinfo->rsrccnt = lxinfo->e32_rsrccnt;     // Number of resource entries
     lxhdrinfo->restab = lxinfo->e32_restab;       // Offset of resident name table
-
+    lxhdrinfo->cbnrestab = lxinfo->e32_cbnrestab; // Size of Non-resident Name Table
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
     lxhdrinfo->frectab = lxinfo->e32_frectab;
+
+    lxhdrinfo->cbnrestab = lxinfo->e32_cbnrestab; // Size of Non-resident Name Table
 
     lxhdrinfo->impmod = lxinfo->e32_impmod;       // Offset of Import Module Name Table
     lxhdrinfo->impmodcnt = lxinfo->e32_impmodcnt; // Number of entries in Import Module Name Table
@@ -166,9 +168,42 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
     for (int x = 0; x < E32RESBYTES3; x++) // 196 bytes padding
         lxhdrinfo->res3[x] = lxinfo->e32_res3[x];
+    /*
+       Loader Section (Resident)
+               +------------------+  <--+ = lxhdrinfo->objtab
+               |   Object Table   |     | = lxhdrinfo->objmap - lxhdrinfo->objtab (size)
+               +------------------+     | = lxhdrinfo->objmap
+               | Object Page Table|     |
+               +------------------+     | = lxhdrinfo->rsrctab (Note 1)
+               |  Resource Table  |     |
+               +------------------+     | = lxhdrinfo->restab
+               |  Resident Name   |     |
+               |      Table       |     |
+               +------------------+     | =
+               |   Entry Table    |     |
+               +------------------+     |
+               |   Module Format  |     |
+               | Directives Table |     |
+               |    (Optional)    |     |
+               +------------------+     |
+               |     Resident     |     |
+               | Directives Data  |     |
+               |    (Optional)    |     |
+               |                  |     |
+               |  (Verify Record) |     |
+               +------------------+     |
+               |     Per-Page     |     |
+               |     Checksum     |     |
+               +------------------+  <--+
+    Note 1: I have seen odd stuff associated with the Resource Offset. Sometimes it is 0x00,
+    0x60, 0x80 ... in all cases rsrccnt (Number of resource entries) is 0, so the offset is
+    not valid anyway.
+
+    */
 
     lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab + lxhdrinfo->exthdroffset;
     lxhdrinfo->rsrcsize = sizeof(struct rsrc32) * lxhdrinfo->rsrccnt;
+    lxhdrinfo->residentpos = lxinfo->e32_restab + lxhdrinfo->exthdroffset; // set position for res table read
 
     // *************************************************************
     // *********************** Import Table ************************
@@ -439,7 +474,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         uint8_t recsize = 0;
         uint16_t ordinal = 0;
 
-        lxhdrinfo->nrestabsize = lxinfo->e32_cbnrestab; // store no use yet
+        
         lxhdrinfo->nrestabcksum = lxinfo->e32_nressum;  // save curious about this one
         lxhdrinfo->restable = NULL;                     // intialize RESTABLE pointer
         struct RESTABLE *tmprestable = NULL;
@@ -455,10 +490,10 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         if (lxinfo->e32_restab != 0) // should always be true for first record, see above
         {
             // set position for res table read
-            uint32_t residentpos = lxinfo->e32_restab + lxhdrinfo->exthdroffset;
+            // lxhdrinfo->residentpos = lxinfo->e32_restab + lxhdrinfo->exthdroffset;
 
             // get the description from the res table
-            fseek(fp, residentpos, SEEK_SET);                       // set postion
+            fseek(fp, lxhdrinfo->residentpos, SEEK_SET);            // set postion
             fread(&recsize, sizeof(uint8_t), 1, fp);                // read size
             fread(&lxhdrinfo->desc1, sizeof(uint8_t), recsize, fp); // read module name
             lxhdrinfo->desc1[recsize] = 0;                          // terminate the string
