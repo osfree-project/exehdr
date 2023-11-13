@@ -228,8 +228,62 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         printf("Memory page size:               %#08lx (%lu) bytes\n",
                lxhdrinfo->pagesize, lxhdrinfo->pagesize);
-        printf("\nPage shift alignment:           %#08lx (%lu)\n",
+        printf("Page shift alignment:           %#08lx (%lu)\n\n",
                lxhdrinfo->pageshift, lxhdrinfo->pageshift);
+
+        // ***** Start of Loader Section
+        
+        // Just a quick check
+        printf("Loader section size:            %#08lx (%lu) ",
+               lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
+        if (((lxhdrinfo->fpagetab - lxhdrinfo->objtab) - lxhdrinfo->ldrsize) == 0)
+            printf("Loader size matches\n");
+        else
+            printf("Loader size *mis-match*\n");
+        printf("Loader section checksum:        ");
+        if (lxhdrinfo->ldrsum)
+            printf("%#010lx\n", lxhdrinfo->ldrsum);
+        else
+            printf("No checksum\n");
+
+        // object table -- note corrected position from file start, actual in ()
+        printf("Object Table:                   %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->objtabpos, lxhdrinfo->objtab, lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
+        printf("Object Table Entries:           %#08lx (%lu)\n",
+               lxhdrinfo->objcnt, lxhdrinfo->objcnt);
+        printf("Object Page Table:              %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->objmappos, lxhdrinfo->objmap, 0, 0);
+
+        printf("Resource Table:                 %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->rsrcpos, lxhdrinfo->rsrctab, lxhdrinfo->rsrcsize, lxhdrinfo->rsrcsize);
+        printf("Resource Table Entries:         %#08lx (%lu)  ",
+               lxhdrinfo->rsrccnt, lxhdrinfo->rsrccnt);
+        if (!lxhdrinfo->rsrccnt)
+            printf("** No resource table.\n");
+        else
+            printf("\n");
+        // printf("Next offset: %#08lx\n", lxhdrinfo->rsrctab + lxhdrinfo->rsrcsize);
+
+        printf("Resident Names Table:           %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->residentpos, lxhdrinfo->restab, lxhdrinfo->cbnrestab, lxhdrinfo->cbnrestab);
+        //        printf("Resident Table Entries          %#08lx (%lu)\n",
+        //               lxhdrinfo->restabcount, lxhdrinfo->restabcount);
+        //        printf("Next offset: %#08lx\n", lxhdrinfo->restab + lxhdrinfo->rsrcsize);
+
+        printf("Entry Table:                    %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->entrytabpos, lxhdrinfo->enttab, 0, 0);
+        printf("Per-Page Checksum Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->pagesumpos, lxhdrinfo->pagesum, 0, 0);
+
+        printf("Check:   %#08lx    %#08lx\n", lxhdrinfo->ldrsize, (lxhdrinfo->fpagetab - lxhdrinfo->objtab));
+
+        /* The Fixup Section must immediately follow the Loader Section in the
+         * executable file. Although they are defined as two separate sections,
+         * the OS/2 loader currently treats these two sections as one section
+         */
+
+        printf("\n");
+
         printf("Fixup section size:             %#08lx (%lu)\n",
                lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
         printf("Fixup section checksum:         ");
@@ -237,39 +291,6 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             printf("%#010lx\n", lxhdrinfo->fixupsum);
         else
             printf("No checksum\n");
-        printf("Loader section size:            %#08lx (%lu)\n",
-               lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
-        printf("Loader section checksum:        ");
-        if (lxhdrinfo->ldrsum)
-            printf("%#010lx\n", lxhdrinfo->ldrsum);
-        else
-            printf("No checksum\n");
-
-        // object table -- note corrected position from file start
-        printf("Object Table:                   %#08lx length %#08lx (%lu)\n",
-               lxhdrinfo->objtabpos, lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
-        printf("Object Table Entries:           %#08lx (%lu)\n",
-               lxhdrinfo->objcnt, lxhdrinfo->objcnt);
-        printf("Next offset: %#08lx  %#08lx\n", lxhdrinfo->objtab + lxhdrinfo->objtabsize, lxhdrinfo->objmap);
-
-        printf("Resource Table:                 %#08lx length %#08lx (%lu)\n",
-               lxhdrinfo->rsrcpos, lxhdrinfo->rsrcsize, lxhdrinfo->rsrcsize);
-        printf("Resource Table Entries:         %#08lx (%lu)\n",
-               lxhdrinfo->rsrccnt, lxhdrinfo->rsrccnt);
-        if (!lxhdrinfo->rsrccnt)
-            printf("** No resource table.\n");
-        printf("Next offset: %#08lx\n", lxhdrinfo->rsrctab + lxhdrinfo->rsrcsize);
-
-        printf("Resident Names Table:           %#08lx length %#08lx (%lu)\n",
-               lxhdrinfo->residentpos, lxhdrinfo->cbnrestab, lxhdrinfo->cbnrestab);
-        //        printf("Resident Table Entries          %#08lx (%lu)\n",
-        //               lxhdrinfo->restabcount, lxhdrinfo->restabcount);
-        //        printf("Next offset: %#08lx\n", lxhdrinfo->restab + lxhdrinfo->rsrcsize);
-
-        printf("Entry Table:                    %#08lx length %#08lx (%lu)\n",
-               lxhdrinfo->entrytabpos, 0,0);
-
-        printf("\n");
 
         // Import modules -->
         printf("Imported Modules Name Table:    %#08lx length %#08lx (%lu)\n",

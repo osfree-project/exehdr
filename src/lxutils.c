@@ -149,7 +149,10 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     lxhdrinfo->rsrctab = lxinfo->e32_rsrctab;     // Offset of Resource Table
     lxhdrinfo->rsrccnt = lxinfo->e32_rsrccnt;     // Number of resource entries
     lxhdrinfo->restab = lxinfo->e32_restab;       // Offset of resident name table
-    lxhdrinfo->cbnrestab = lxinfo->e32_cbnrestab; // Size of Non-resident Name Table
+
+    lxhdrinfo->pagesum = lxinfo->e32_pagesum;                             // Offset of Per-Page Checksum Table
+    lxhdrinfo->pagesumpos = lxhdrinfo->pagesum + lxhdrinfo->exthdroffset; // actual position
+
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
     lxhdrinfo->frectab = lxinfo->e32_frectab;
 
@@ -201,6 +204,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
     */
 
+    lxhdrinfo->objmappos = lxhdrinfo->objmap + lxhdrinfo->exthdroffset;
     lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab + lxhdrinfo->exthdroffset;
     lxhdrinfo->rsrcsize = sizeof(struct rsrc32) * lxhdrinfo->rsrccnt;
     lxhdrinfo->residentpos = lxinfo->e32_restab + lxhdrinfo->exthdroffset; // set position for res table read
@@ -474,9 +478,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         uint8_t recsize = 0;
         uint16_t ordinal = 0;
 
-        
-        lxhdrinfo->nrestabcksum = lxinfo->e32_nressum;  // save curious about this one
-        lxhdrinfo->restable = NULL;                     // intialize RESTABLE pointer
+        lxhdrinfo->nrestabcksum = lxinfo->e32_nressum; // save curious about this one
+        lxhdrinfo->restable = NULL;                    // intialize RESTABLE pointer
         struct RESTABLE *tmprestable = NULL;
 
         // res table is empty (no desc or exports) null the description string

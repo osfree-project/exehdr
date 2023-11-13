@@ -162,6 +162,7 @@ typedef struct _LXHDRINFO
     uint32_t objtab;      // Object table offset
     uint32_t objcnt;      // Number of objects in module
     uint32_t objmap;      // Object page map offset
+    uint32_t objmappos;   // * actual map offset ref file start
     uint32_t itermap;     // Object iterated data map offset
     uint32_t rsrctab;     // Offset of Resource Table
     uint32_t rsrccnt;     // Number of resource entries
@@ -169,9 +170,12 @@ typedef struct _LXHDRINFO
     uint32_t rsrcsize;    // * calculated resorce block size
     uint32_t restab;      // Offset of resident name table
     uint32_t residentpos; // * actual resident offset ref file start
-    uint32_t cbnrestab;   // Size of Non-resident Name Table
 
+    uint32_t pagesum;     // Offset of Per-Page Checksum Table
+    uint32_t pagesumpos;  // * actual pagesum offset ref file start
     uint32_t modulever;
+
+    uint32_t cbnrestab;   // Size of Non-resident Name Table
 
     uint32_t fpagetab;
     uint32_t frectab;

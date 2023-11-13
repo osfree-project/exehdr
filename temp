@@ -1,0 +1,31 @@
+Module type:                    Program
+Application type:               Compatible with PM Windowing
+Number of memory pages:         0000000b (11)
+Initial CS:EIP:                 object 2 offset 0000406a
+Initial SS:ESP:                 object 3 offset 000141d0
+Automatic data object:          3
+Stack allocation:               00012000 (73728) bytes
+Memory page size:               00001000
+Page shift alignment:           00000000
+Fixup section size:             000001db
+Fixup section checksum:         00000000
+Loader section size:            000000ab
+Loader section checksum:        00000000
+Object Table:                   00000144 length 000000a0 (160)
+Object Table Entries:           00000003 (3)
+Resource Table:                 000001e4 length 00000000 (0)
+Resource Table Entries:         00000000 (0)
+Resident Names Table:           000001e4 length 0000000a (10)
+Entry Table:                    000001ee length 00000001 (1)
+Module Directives Table:        00000000 length 00000000 (0)
+Module Directives Entries:      00000000 (0)
+Per-Page Checksum Table:        00000000 length 00000000 (0)
+Imported Modules Name Table:    000003a6 length 00000023 (35)
+Imported Modules:               00000005 (5)
+Imported Procedures Name Table: 000003c9 length 00000001 (1)
+Preload Instance Pages:         000003cc number 00000000 (0)
+Preload Pages:                  000003cc number 00000000 (0)
+Demand Instance Pages:          000003cc number 00000000 (0)
+Non-resident Names Table:       00009c3e length 00000034 (52)
+Non-resident Names Checksum:    00000000
+Debug Information:              00000000 length 00000000 (0)
