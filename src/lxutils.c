@@ -140,15 +140,40 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     lxhdrinfo->pageshift = lxinfo->e32_pageshift; // Page alignment shift in .EXE
     lxhdrinfo->fixupsize = lxinfo->e32_fixupsize; // Fixup section size
     lxhdrinfo->fixupsum = lxinfo->e32_fixupsum;   // Fixup section checksum
-    lxhdrinfo->ldrsize = lxinfo->e32_ldrsize;     // Loader section size
-    lxhdrinfo->ldrsum = lxinfo->e32_ldrsum;       // Loader section checksum
-    lxhdrinfo->objtab = lxinfo->e32_objtab;       // Object table offset
-    lxhdrinfo->objcnt = lxinfo->e32_objcnt;       // Number of objects in module
-    lxhdrinfo->objmap = lxinfo->e32_objmap;       // Object page map offset
-    lxhdrinfo->itermap = lxinfo->e32_itermap;     // Object iterated data map offset
-    lxhdrinfo->rsrctab = lxinfo->e32_rsrctab;     // Offset of Resource Table
-    lxhdrinfo->rsrccnt = lxinfo->e32_rsrccnt;     // Number of resource entries
-    lxhdrinfo->restab = lxinfo->e32_restab;       // Offset of resident name table
+
+    // Loader section
+    lxhdrinfo->ldrsize = lxinfo->e32_ldrsize; // Loader section size
+    lxhdrinfo->ldrsum = lxinfo->e32_ldrsum;   // Loader section checksum
+    lxhdrinfo->objtab = lxinfo->e32_objtab;   // Object table offset
+    lxhdrinfo->objcnt = lxinfo->e32_objcnt;   // Number of objects in module
+    lxhdrinfo->objtabpos = lxhdrinfo->objtab + lxhdrinfo->exthdroffset;
+    lxhdrinfo->objtabsize = lxhdrinfo->objcnt * sizeof(struct o32_obj);
+
+    // eee
+    lxhdrinfo->objmap = lxinfo->e32_objmap; // Object page map offset
+
+    lxhdrinfo->objmappos =
+        lxhdrinfo->objmap + lxhdrinfo->exthdroffset;
+
+    //        sizeof(struct o32_map)
+
+    lxhdrinfo->rsrctab = lxinfo->e32_rsrctab; // Offset of Resource Table
+    lxhdrinfo->rsrccnt = lxinfo->e32_rsrccnt; // Number of resource entries
+    if (lxhdrinfo->rsrctab)                   // actual position
+        lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab + lxhdrinfo->exthdroffset;
+    else
+        lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab;
+    lxhdrinfo->rsrcsize = sizeof(struct rsrc32) * lxhdrinfo->rsrccnt;
+
+    lxhdrinfo->restab = lxinfo->e32_restab; // Offset of resident name table
+    lxhdrinfo->residentpos =
+        lxinfo->e32_restab + lxhdrinfo->exthdroffset; // set position for res table read
+
+    // calculate Object Page Table size after Resources and Resident
+    if (lxhdrinfo->rsrccnt)
+        lxhdrinfo->objmapsize = lxhdrinfo->rsrctab - lxhdrinfo->objmap;
+    else
+        lxhdrinfo->objmapsize = lxhdrinfo->restab - lxhdrinfo->objmap;
 
     lxhdrinfo->enttab = lxinfo->e32_enttab; // Offset of Entry Table
     lxhdrinfo->entrytabpos =
@@ -161,8 +186,15 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     else
         lxhdrinfo->pagesumpos = lxhdrinfo->pagesum;
 
-    lxhdrinfo->dirtab = lxinfo->e32_dirtab;
-    lxhdrinfo->dircnt = lxinfo->e32_dircnt;
+    lxhdrinfo->dirtab = lxinfo->e32_dirtab; // Offset of Module Directive Table
+    lxhdrinfo->dircnt = lxinfo->e32_dircnt; // Number of module directives
+    if (lxhdrinfo->dircnt)
+        lxhdrinfo->dirpos =
+            lxhdrinfo->dirtab + lxhdrinfo->exthdroffset; // Directive Table actual offset
+    else
+        lxhdrinfo->dirpos = lxhdrinfo->dirtab;
+
+    lxhdrinfo->itermap = lxinfo->e32_itermap; // Object iterated data map offset
 
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
     lxhdrinfo->frectab = lxinfo->e32_frectab;
@@ -217,10 +249,10 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
         */
 
-    lxhdrinfo->objmappos = lxhdrinfo->objmap + lxhdrinfo->exthdroffset;
-    lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab + lxhdrinfo->exthdroffset;
-    lxhdrinfo->rsrcsize = sizeof(struct rsrc32) * lxhdrinfo->rsrccnt;
-    lxhdrinfo->residentpos = lxinfo->e32_restab + lxhdrinfo->exthdroffset; // set position for res table read
+    // lxhdrinfo->objmappos = lxhdrinfo->objmap + lxhdrinfo->exthdroffset;
+    // lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab + lxhdrinfo->exthdroffset;
+    // lxhdrinfo->rsrcsize = sizeof(struct rsrc32) * lxhdrinfo->rsrccnt;
+    // lxhdrinfo->residentpos = lxinfo->e32_restab + lxhdrinfo->exthdroffset; // set position for res table read
 
     // *************************************************************
     // *********************** Import Table ************************
@@ -262,8 +294,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // The number of entries in the Object Table is given by the # Objects
     // in Module field in the linear EXE header. Entries in the Object Table
     // are numbered starting from one.
-    lxhdrinfo->objtabpos = lxhdrinfo->objtab + lxhdrinfo->exthdroffset;
-    lxhdrinfo->objtabsize = lxhdrinfo->objcnt * sizeof(struct o32_obj);
+
     lxhdrinfo->objrec = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
 
     // seek to start of objects

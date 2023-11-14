@@ -233,28 +233,33 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("LX header offset from start     %#08lx (%lu)\n\n",
                lxhdrinfo->exthdroffset, lxhdrinfo->exthdroffset);
 
-        // ***** Start of Loader Section
+        // ******** Start of Loader Section ********
 
         // Just a quick check
+        lxhdrinfo->ldrcalc = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize +
+                             lxhdrinfo->rsrcsize + lxhdrinfo->ressize + 
+                             lxhdrinfo->entsize;
+
         printf("Loader section size:            %#08lx (%lu) ",
                lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
-        if (((lxhdrinfo->fpagetab - lxhdrinfo->objtab) - lxhdrinfo->ldrsize) == 0)
+        if (((lxhdrinfo->fpagetab - lxhdrinfo->objtab) - lxhdrinfo->ldrsize) == 0 & 
+            lxhdrinfo->ldrcalc == lxhdrinfo->ldrsize)
             printf("Loader size matches\n");
         else
-            printf("Loader size *mis-match*\n");
+            printf("!!!!! Loader size *mis-match* !!!!!\n");
         printf("Loader section checksum:        ");
         if (lxhdrinfo->ldrsum)
             printf("%#010lx\n", lxhdrinfo->ldrsum);
         else
             printf("No checksum\n");
 
-        // object table -- note corrected position from file start, actual in ()
+        // object table -- note corrected position from file start, actual offset follows in ()
         printf("Object Table:                   %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->objtabpos, lxhdrinfo->objtab, lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
         printf("Object Table Entries:           %#08lx (%lu)\n",
                lxhdrinfo->objcnt, lxhdrinfo->objcnt);
         printf("Object Page Table:              %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->objmappos, lxhdrinfo->objmap, 0, 0);
+               lxhdrinfo->objmappos, lxhdrinfo->objmap, lxhdrinfo->objmapsize, lxhdrinfo->objmapsize);
 
         printf("Resource Table:                 %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->rsrcpos, lxhdrinfo->rsrctab,
@@ -279,7 +284,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                lxhdrinfo->enttab, lxhdrinfo->entsize, lxhdrinfo->entsize);
 
         printf("Module Directives Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->rsrcpos, lxhdrinfo->dirtab, 0, 0);
+               lxhdrinfo->dirpos, lxhdrinfo->dirtab, 0, 0);
         printf("Module Directives Entries:      %#08lx (%lu)  ",
                lxhdrinfo->dircnt, lxhdrinfo->dircnt);
         if (!lxhdrinfo->dircnt)
@@ -293,7 +298,12 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         if (lxhdrinfo->pagesum)
             printf("ZZXXZZ\n");
 
-        printf("Check:   %#08lx    %#08lx\n", lxhdrinfo->ldrsize, (lxhdrinfo->fpagetab - lxhdrinfo->objtab));
+        int kdrsizcheck = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize + lxhdrinfo->rsrcsize +
+                          lxhdrinfo->ressize + lxhdrinfo->entsize;
+        printf("Check: %#08lx  %#08lx  %#08lx\n",
+               lxhdrinfo->ldrsize, (lxhdrinfo->fpagetab - lxhdrinfo->objtab), kdrsizcheck);
+
+        // ******** Start of Fixup Section ********
 
         /* The Fixup Section must immediately follow the Loader Section in the
          * executable file. Although they are defined as two separate sections,
