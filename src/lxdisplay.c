@@ -228,11 +228,13 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         printf("Memory page size:               %#08lx (%lu) bytes\n",
                lxhdrinfo->pagesize, lxhdrinfo->pagesize);
-        printf("Page shift alignment:           %#08lx (%lu)\n\n",
+        printf("Page shift alignment:           %#08lx (%lu)\n",
                lxhdrinfo->pageshift, lxhdrinfo->pageshift);
+        printf("LX header offset from start     %#08lx (%lu)\n\n",
+               lxhdrinfo->exthdroffset, lxhdrinfo->exthdroffset);
 
         // ***** Start of Loader Section
-        
+
         // Just a quick check
         printf("Loader section size:            %#08lx (%lu) ",
                lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
@@ -265,15 +267,18 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         // printf("Next offset: %#08lx\n", lxhdrinfo->rsrctab + lxhdrinfo->rsrcsize);
 
         printf("Resident Names Table:           %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->residentpos, lxhdrinfo->restab, lxhdrinfo->cbnrestab, lxhdrinfo->cbnrestab);
+               lxhdrinfo->residentpos, lxhdrinfo->restab, 0, 0);
         //        printf("Resident Table Entries          %#08lx (%lu)\n",
         //               lxhdrinfo->restabcount, lxhdrinfo->restabcount);
         //        printf("Next offset: %#08lx\n", lxhdrinfo->restab + lxhdrinfo->rsrcsize);
 
         printf("Entry Table:                    %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->entrytabpos, lxhdrinfo->enttab, 0, 0);
+               (lxhdrinfo->enttab ? lxhdrinfo->entrytabpos : lxhdrinfo->enttab),
+               lxhdrinfo->enttab, 0, 0);
         printf("Per-Page Checksum Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->pagesumpos, lxhdrinfo->pagesum, 0, 0);
+
+        if(lxhdrinfo->pagesum) printf("ZZXXZZ\n");
 
         printf("Check:   %#08lx    %#08lx\n", lxhdrinfo->ldrsize, (lxhdrinfo->fpagetab - lxhdrinfo->objtab));
 
@@ -291,6 +296,9 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             printf("%#010lx\n", lxhdrinfo->fixupsum);
         else
             printf("No checksum\n");
+
+        printf("Offset of Fixup Page Table:     %#08lx (%lu)\n",
+               lxhdrinfo->fpagetab+lxhdrinfo->exthdroffset, lxhdrinfo->fpagetab, 0, 0);
 
         // Import modules -->
         printf("Imported Modules Name Table:    %#08lx length %#08lx (%lu)\n",

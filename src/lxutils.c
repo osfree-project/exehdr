@@ -150,8 +150,16 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     lxhdrinfo->rsrccnt = lxinfo->e32_rsrccnt;     // Number of resource entries
     lxhdrinfo->restab = lxinfo->e32_restab;       // Offset of resident name table
 
-    lxhdrinfo->pagesum = lxinfo->e32_pagesum;                             // Offset of Per-Page Checksum Table
-    lxhdrinfo->pagesumpos = lxhdrinfo->pagesum + lxhdrinfo->exthdroffset; // actual position
+    lxhdrinfo->enttab = lxinfo->e32_enttab; // Offset of Entry Table
+    lxhdrinfo->entrytabpos =
+        lxinfo->e32_enttab + lxhdrinfo->exthdroffset; // Entry Table actual offset
+
+    // if there is a table set position variable to real offset
+    lxhdrinfo->pagesum = lxinfo->e32_pagesum; // Offset of Per-Page Checksum Table
+    if (lxhdrinfo->pagesum)                   // actual position
+        lxhdrinfo->pagesumpos = lxhdrinfo->pagesum + lxhdrinfo->exthdroffset;
+    else
+        lxhdrinfo->pagesumpos = lxhdrinfo->pagesum;
 
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
     lxhdrinfo->frectab = lxinfo->e32_frectab;
@@ -172,37 +180,39 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     for (int x = 0; x < E32RESBYTES3; x++) // 196 bytes padding
         lxhdrinfo->res3[x] = lxinfo->e32_res3[x];
     /*
-       Loader Section (Resident)
-               +------------------+  <--+ = lxhdrinfo->objtab
-               |   Object Table   |     | = lxhdrinfo->objmap - lxhdrinfo->objtab (size)
-               +------------------+     | = lxhdrinfo->objmap
-               | Object Page Table|     |
-               +------------------+     | = lxhdrinfo->rsrctab (Note 1)
-               |  Resource Table  |     |
-               +------------------+     | = lxhdrinfo->restab
-               |  Resident Name   |     |
-               |      Table       |     |
-               +------------------+     | =
-               |   Entry Table    |     |
-               +------------------+     |
-               |   Module Format  |     |
-               | Directives Table |     |
-               |    (Optional)    |     |
-               +------------------+     |
-               |     Resident     |     |
-               | Directives Data  |     |
-               |    (Optional)    |     |
-               |                  |     |
-               |  (Verify Record) |     |
-               +------------------+     |
-               |     Per-Page     |     |
-               |     Checksum     |     |
-               +------------------+  <--+
-    Note 1: I have seen odd stuff associated with the Resource Offset. Sometimes it is 0x00,
-    0x60, 0x80 ... in all cases rsrccnt (Number of resource entries) is 0, so the offset is
-    not valid anyway.
+           Loader Section (Resident)
+        Calculated size (lxhdrinfo->fpagetab - lxhdrinfo->objtab) ==  lxhdrinfo->ldrsize
 
-    */
+                   +------------------+  <--+ = lxhdrinfo->objtab (lxhdrinfo->objtabpos)
+                   |   Object Table   |     | = (lxhdrinfo->objtab - lxhdrinfo->objtab) (size)
+                   +------------------+     | = lxhdrinfo->objmap (*lxhdrinfo->objmappos)
+                   | Object Page Table|     | = *lxhdrinfo->objmapsize
+                   +------------------+     | = lxhdrinfo->rsrctab (lxhdrinfo->rsrcpos) (Note 1)
+                   |  Resource Table  |     | = lxhdrinfo->rsrccnt * 12 sizeof (size)
+                   +------------------+     | = lxhdrinfo->restab (lxhdrinfo->residentpos)
+                   |  Resident Name   |     | = lxinfo->enttab - lxhdrinfo->restab (size)
+                   |      Table       |     | think lxinfo->enttab - lxhdrinfo->restab
+                   +------------------+     | = lxinfo->enttab (lxhdrinfo->entrytabpos)
+                   |   Entry Table    |     | --
+                   +------------------+     | = lxinfo-> get fpos last read of entry routine
+                   |   Module Format  |     |
+                   | Directives Table |     |
+                   |    (Optional)    |     |
+                   +------------------+     | = lxinfo->
+                   |     Resident     |     |
+                   | Directives Data  |     |
+                   |    (Optional)    |     |
+                   |                  |     |
+                   |  (Verify Record) |     |
+                   +------------------+     | = lxhdrinfo->
+                   |     Per-Page     |     |
+                   |     Checksum     |     |
+                   +------------------+  <--+ (lxhdrinfo->fpagetab - 1)
+        Note 1: I have seen odd stuff associated with the Resource Offset. Sometimes it is 0x00,
+        0x60, 0x80 ... in all cases rsrccnt (Number of resource entries) is 0, so the offset is
+        not valid anyway.
+
+        */
 
     lxhdrinfo->objmappos = lxhdrinfo->objmap + lxhdrinfo->exthdroffset;
     lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab + lxhdrinfo->exthdroffset;
@@ -298,9 +308,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
     struct ENTRYLIST *tmpenttable = NULL;
     struct ENTRYLIST *entrylist = NULL;
-
-    // Entry Table actual offset
-    lxhdrinfo->entrytabpos = lxinfo->e32_enttab + lxhdrinfo->exthdroffset;
 
     // seek to start of objects
     fseek(fp, lxhdrinfo->entrytabpos, SEEK_SET);
@@ -440,6 +447,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
             }
         }
     } // remember, using calloc so last struct next pointer is NULL
+
+    //
+    int32_t entrytmp = ftell(fp);
+    printf("Ftell return entry:  %#08lx\n", entrytmp);
+    printf("entry size   %#08lx\n", entrytmp - lxhdrinfo->enttab);
 
     // *************************************************************
     // ************ Resident or Non-resident Name Table ************
