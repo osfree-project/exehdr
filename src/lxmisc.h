@@ -166,12 +166,16 @@ typedef struct _LXHDRINFO
     uint32_t itermap;   // Object iterated data map offset
     uint32_t rsrctab;   // Offset of Resource Table
 
+    uint32_t dirtab; // Offset of Module Directive Table
+    uint32_t dircnt; // Number of module directives
+
     uint32_t rsrccnt;  // Number of resource entries
     uint32_t rsrcpos;  // * actual resource offset ref file start
     uint32_t rsrcsize; // * calculated resorce block size
 
     uint32_t restab;      // Offset of resident name table
     uint32_t residentpos; // * actual resident offset ref file start
+    uint32_t ressize;
 
     uint32_t pagesum;    // Offset of Per-Page Checksum Table
     uint32_t pagesumpos; // * actual pagesum offset ref file start
@@ -183,8 +187,10 @@ typedef struct _LXHDRINFO
     uint32_t fpagetab;
     uint32_t frectab;
 
-    uint32_t enttab; // Offset of Entry Table
-    uint32_t entrytabpos;
+    uint32_t enttab;      // Offset of Entry Table
+    uint32_t entrytabpos; // * actual entry tab offset ref file start
+    uint32_t entsize;     // calculated table size
+
     struct ENTRYLIST *entrylist;
 
     uint32_t impmod;    // Offset of Import Module Name Table

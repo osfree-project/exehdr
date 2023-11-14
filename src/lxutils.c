@@ -161,6 +161,9 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     else
         lxhdrinfo->pagesumpos = lxhdrinfo->pagesum;
 
+    lxhdrinfo->dirtab = lxinfo->e32_dirtab;
+    lxhdrinfo->dircnt = lxinfo->e32_dircnt;
+
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
     lxhdrinfo->frectab = lxinfo->e32_frectab;
 
@@ -448,10 +451,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         }
     } // remember, using calloc so last struct next pointer is NULL
 
-    //
-    int32_t entrytmp = ftell(fp);
-    printf("Ftell return entry:  %#08lx\n", entrytmp);
-    printf("entry size   %#08lx\n", entrytmp - lxhdrinfo->enttab);
+    // just play as an additional check. After processing the entry table
+    // we should be able to grab the read position which will acount for the
+    // table end zero byte ... !!! but wait there is more !!! the final read
+    // is struct bundlehdr so we over read by 1 byte - need to subtract 1
+    lxhdrinfo->entsize = (ftell(fp) - 1) - lxhdrinfo->entrytabpos;
 
     // *************************************************************
     // ************ Resident or Non-resident Name Table ************
@@ -507,12 +511,15 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
             // set position for res table read
             // lxhdrinfo->residentpos = lxinfo->e32_restab + lxhdrinfo->exthdroffset;
 
-            // get the description from the res table
+            // get the description from the res table -- should always be mod name
             fseek(fp, lxhdrinfo->residentpos, SEEK_SET);            // set postion
             fread(&recsize, sizeof(uint8_t), 1, fp);                // read size
             fread(&lxhdrinfo->desc1, sizeof(uint8_t), recsize, fp); // read module name
             lxhdrinfo->desc1[recsize] = 0;                          // terminate the string
             fread(&ordinal, sizeof(uint16_t), 1, fp);               // read to move pos - will be 0
+
+            // res size counter byte + string + word
+            lxhdrinfo->ressize = 3 + recsize;
 
             // both res and non-res tables end with a zero byte so fread of recsize
             // will be zero when all records are read
@@ -525,6 +532,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
                 // if recsize true then capture the data
                 if (recsize)
                 {
+                    lxhdrinfo->ressize = lxhdrinfo->ressize + 3 + recsize;
+
                     // if this is the first pass calloc the first mem block
                     if (lxhdrinfo->restabcount == 0)
                     {
@@ -563,6 +572,9 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
             // So, if restabcount is greater than 0 then -1 to make the count reflect reality
             if (lxhdrinfo->restabcount > 0)
                 lxhdrinfo->restabcount -= 1; // just get rid of the blank ending record
+
+            // correct res table size by adding 1 which is the zero end table byte
+            lxhdrinfo->ressize += 1;
         }
         // end res  processing
 

@@ -257,7 +257,8 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                lxhdrinfo->objmappos, lxhdrinfo->objmap, 0, 0);
 
         printf("Resource Table:                 %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->rsrcpos, lxhdrinfo->rsrctab, lxhdrinfo->rsrcsize, lxhdrinfo->rsrcsize);
+               lxhdrinfo->rsrcpos, lxhdrinfo->rsrctab,
+               lxhdrinfo->rsrcsize, lxhdrinfo->rsrcsize);
         printf("Resource Table Entries:         %#08lx (%lu)  ",
                lxhdrinfo->rsrccnt, lxhdrinfo->rsrccnt);
         if (!lxhdrinfo->rsrccnt)
@@ -267,18 +268,30 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         // printf("Next offset: %#08lx\n", lxhdrinfo->rsrctab + lxhdrinfo->rsrcsize);
 
         printf("Resident Names Table:           %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->residentpos, lxhdrinfo->restab, 0, 0);
-        //        printf("Resident Table Entries          %#08lx (%lu)\n",
-        //               lxhdrinfo->restabcount, lxhdrinfo->restabcount);
+               lxhdrinfo->residentpos, lxhdrinfo->restab,
+               lxhdrinfo->ressize, lxhdrinfo->ressize);
+        printf("Resident Table Entries          %#08lx (%lu) (mod name not included)\n",
+               lxhdrinfo->restabcount, lxhdrinfo->restabcount);
         //        printf("Next offset: %#08lx\n", lxhdrinfo->restab + lxhdrinfo->rsrcsize);
 
         printf("Entry Table:                    %#08lx (%#08lx) length %#08lx (%lu)\n",
                (lxhdrinfo->enttab ? lxhdrinfo->entrytabpos : lxhdrinfo->enttab),
-               lxhdrinfo->enttab, 0, 0);
+               lxhdrinfo->enttab, lxhdrinfo->entsize, lxhdrinfo->entsize);
+
+        printf("Module Directives Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->rsrcpos, lxhdrinfo->dirtab, 0, 0);
+        printf("Module Directives Entries:      %#08lx (%lu)  ",
+               lxhdrinfo->dircnt, lxhdrinfo->dircnt);
+        if (!lxhdrinfo->dircnt)
+            printf("** No directives table.\n");
+        else
+            printf("\n");
+
         printf("Per-Page Checksum Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->pagesumpos, lxhdrinfo->pagesum, 0, 0);
 
-        if(lxhdrinfo->pagesum) printf("ZZXXZZ\n");
+        if (lxhdrinfo->pagesum)
+            printf("ZZXXZZ\n");
 
         printf("Check:   %#08lx    %#08lx\n", lxhdrinfo->ldrsize, (lxhdrinfo->fpagetab - lxhdrinfo->objtab));
 
@@ -298,7 +311,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             printf("No checksum\n");
 
         printf("Offset of Fixup Page Table:     %#08lx (%lu)\n",
-               lxhdrinfo->fpagetab+lxhdrinfo->exthdroffset, lxhdrinfo->fpagetab, 0, 0);
+               lxhdrinfo->fpagetab + lxhdrinfo->exthdroffset, lxhdrinfo->fpagetab, 0, 0);
 
         // Import modules -->
         printf("Imported Modules Name Table:    %#08lx length %#08lx (%lu)\n",
