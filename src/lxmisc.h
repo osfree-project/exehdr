@@ -189,8 +189,10 @@ typedef struct _LXHDRINFO
     uint32_t pagesumpos;         // * actual pagesum offset ref file start
     uint32_t fpagetab;           // Offset of Fixup Page Table
     uint32_t fpagetabpos;        // * actual fpagetab offset ref file start
+    uint32_t fpagetabsize;       // * calculated fpagetab block size
     uint32_t frectab;            // Offset of Fixup Record Table
     uint32_t frectabpos;         // * actual frectab offset ref file start
+    uint32_t frectabsize;        // * calculated frectab block size
     uint32_t impmod;             // Offset of Import Module Name Table
     uint32_t impmodcnt;          // Number of entries in Import Module Name Table
 

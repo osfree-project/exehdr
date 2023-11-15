@@ -336,17 +336,21 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         else
             printf("No checksum\n");
 
-        printf("Offset of Fixup Page Table:     %#08lx (%#08lx)\n",
-               lxhdrinfo->fpagetabpos, lxhdrinfo->fpagetab, 0, 0);
+        printf("Offset of Fixup Page Table:     %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->fpagetabpos, lxhdrinfo->fpagetab,
+               lxhdrinfo->fpagetabsize, lxhdrinfo->fpagetabsize);
 
-        printf("Offset of Fixup Record Table:   %#08lx (%#08lx)\n",
-               lxhdrinfo->frectabpos, lxhdrinfo->frectab, 0, 0);
+        printf("Offset of Fixup Record Table:   %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->frectabpos, lxhdrinfo->frectab,
+               lxhdrinfo->frectabsize, lxhdrinfo->frectabsize);
 
         // Import modules -->
-        printf("Imported Modules Name Table:    %#08lx length %#08lx (%lu)\n",
-               lxhdrinfo->impmod, lxhdrinfo->importsize, lxhdrinfo->importsize);
+        printf("Imported Modules Name Table:    %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->importpos, lxhdrinfo->impmod,
+               lxhdrinfo->importsize, lxhdrinfo->importsize);
         printf("Imported Modules:               %#08lx (%lu)\n",
                lxhdrinfo->impmodcnt, lxhdrinfo->impmodcnt);
+
         struct IMPORTMODS *tmpimport = lxhdrinfo->importlist;
 
         for (int i = 0; i < lxhdrinfo->importcount; i++)
@@ -358,7 +362,6 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         printf("Import Procedure Name Table:    %#08lx (%#08lx)\n",
                lxhdrinfo->impprocpos, lxhdrinfo->impproc, 0, 0);
-
 
         printf("*Debug Information:              %#08lx length %#08lx (%lu)\n\n",
                lxhdrinfo->debuginfo, 0, 0);
