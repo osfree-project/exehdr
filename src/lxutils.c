@@ -132,14 +132,14 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     lxhdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
 
-    lxhdrinfo->startobj = lxinfo->e32_startobj;   // Object # for instruction pointer
-    lxhdrinfo->eip = lxinfo->e32_eip;             // Extended instruction pointer
-    lxhdrinfo->stackobj = lxinfo->e32_stackobj;   // Object # for stack pointer
-    lxhdrinfo->esp = lxinfo->e32_esp;             // Extended stack pointer
-    lxhdrinfo->pagesize = lxinfo->e32_pagesize;   // .EXE page size
-    lxhdrinfo->pageshift = lxinfo->e32_pageshift; // Page alignment shift in .EXE
-    lxhdrinfo->fixupsize = lxinfo->e32_fixupsize; // Fixup section size
-    lxhdrinfo->fixupsum = lxinfo->e32_fixupsum;   // Fixup section checksum
+    lxhdrinfo->startobj = lxinfo->e32_startobj;     // Object # for instruction pointer
+    lxhdrinfo->eip = lxinfo->e32_eip;               // Extended instruction pointer
+    lxhdrinfo->stackobj = lxinfo->e32_stackobj;     // Object # for stack pointer
+    lxhdrinfo->esp = lxinfo->e32_esp;               // Extended stack pointer
+    lxhdrinfo->pagesize = lxinfo->e32_pagesize;     // .EXE page size
+    lxhdrinfo->pageshift = lxinfo->e32_pageshift;   // Page alignment shift in .EXE
+    lxhdrinfo->instpreload = lxinfo->e32_instpreload; // Number of instance pages in preload section of .EXE file
+    lxhdrinfo->instdemand = lxinfo->e32_instdemand;  // Number of instance pages in demand load section of .EXE file
 
     // Loader section
     lxhdrinfo->ldrsize = lxinfo->e32_ldrsize; // Loader section size
@@ -202,10 +202,17 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         lxhdrinfo->dirsize = 0;
     }
 
+    // Fixup section
+
+    lxhdrinfo->fixupsize = lxinfo->e32_fixupsize; // Fixup section size
+    lxhdrinfo->fixupsum = lxinfo->e32_fixupsum;   // Fixup section checksum
+
+    // Fixup Page Table offset, actual position, and size
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
     lxhdrinfo->fpagetabpos = lxhdrinfo->fpagetab + lxhdrinfo->exthdroffset;
     lxhdrinfo->fpagetabsize = lxinfo->e32_frectab - lxhdrinfo->fpagetab;
 
+    // Fixup Record Table offset, actual position, and size
     lxhdrinfo->frectab = lxinfo->e32_frectab;
     lxhdrinfo->frectabpos = lxhdrinfo->frectab + lxhdrinfo->exthdroffset;
     lxhdrinfo->frectabsize = lxinfo->e32_impmod - lxhdrinfo->frectab;

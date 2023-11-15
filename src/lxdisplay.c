@@ -230,6 +230,10 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                lxhdrinfo->pagesize, lxhdrinfo->pagesize);
         printf("Page shift alignment:           %#08lx (%lu)\n",
                lxhdrinfo->pageshift, lxhdrinfo->pageshift);
+        printf("Number preload instance pages:  %#08lx (%lu)\n",
+               lxhdrinfo->instpreload, lxhdrinfo->instpreload);
+        printf("Number demand instance pages:   %#08lx (%lu)\n",
+               lxhdrinfo->instdemand, lxhdrinfo->instdemand);
         printf("LX header offset from start     %#08lx (%lu)\n\n",
                lxhdrinfo->exthdroffset, lxhdrinfo->exthdroffset);
 
