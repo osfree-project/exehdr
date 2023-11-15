@@ -245,8 +245,9 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         if (((lxhdrinfo->fpagetab - lxhdrinfo->objtab) - lxhdrinfo->ldrsize) == 0 & 
             lxhdrinfo->ldrcalc == lxhdrinfo->ldrsize)
             printf("Loader size matches\n");
-        else
+        else {
             printf("!!!!! Loader size *mis-match* !!!!!\n");
+        }
         printf("Loader section checksum:        ");
         if (lxhdrinfo->ldrsum)
             printf("%#010lx\n", lxhdrinfo->ldrsum);
@@ -284,7 +285,8 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                lxhdrinfo->enttab, lxhdrinfo->entsize, lxhdrinfo->entsize);
 
         printf("Module Directives Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->dirpos, lxhdrinfo->dirtab, 0, 0);
+               lxhdrinfo->dirpos, lxhdrinfo->dirtab, 
+               lxhdrinfo->dirsize, lxhdrinfo->dirsize);
         printf("Module Directives Entries:      %#08lx (%lu)  ",
                lxhdrinfo->dircnt, lxhdrinfo->dircnt);
         if (!lxhdrinfo->dircnt)
@@ -295,8 +297,11 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Per-Page Checksum Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->pagesumpos, lxhdrinfo->pagesum, 0, 0);
 
-        if (lxhdrinfo->pagesum)
+        if (lxhdrinfo->pagesum != 0)
             printf("ZZXXZZ\n");
+
+        if (lxhdrinfo->dircnt)
+            printf("ZZDIRECT\n");
 
         int kdrsizcheck = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize + lxhdrinfo->rsrcsize +
                           lxhdrinfo->ressize + lxhdrinfo->entsize;

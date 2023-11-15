@@ -188,11 +188,15 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
     lxhdrinfo->dirtab = lxinfo->e32_dirtab; // Offset of Module Directive Table
     lxhdrinfo->dircnt = lxinfo->e32_dircnt; // Number of module directives
-    if (lxhdrinfo->dircnt)
+    if (lxhdrinfo->dircnt) {
         lxhdrinfo->dirpos =
             lxhdrinfo->dirtab + lxhdrinfo->exthdroffset; // Directive Table actual offset
+        lxhdrinfo->dirsize = lxhdrinfo->fpagetab - lxhdrinfo->dirtab;
+    }
     else
         lxhdrinfo->dirpos = lxhdrinfo->dirtab;
+    
+
 
     lxhdrinfo->itermap = lxinfo->e32_itermap; // Object iterated data map offset
 

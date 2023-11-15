@@ -180,6 +180,7 @@ typedef struct _LXHDRINFO
     uint32_t dirtab;          // Offset of Module Directive Table
     uint32_t dirpos;          // * actual directives offset ref file start
     uint32_t dircnt;          // Number of module directives
+    uint32_t dirsize;         // * calculated mod dir block size
 
     uint32_t pagesum;    // Offset of Per-Page Checksum Table
     uint32_t pagesumpos; // * actual pagesum offset ref file start
