@@ -235,30 +235,47 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         // ******** Start of Loader Section ********
 
-        // Just a quick check
+        /* Just a quick check of header size.
+         * 1. lxhdrinfo->ldrsize element
+         * 2. Offset between lxhdrinfo->fpagetab - lxhdrinfo->objtab
+         * 3. Add up all my calculation
+         *
+         * They should all be the same --- what I have observed is that
+         * lxhdrinfo->ldrsize is wrong but offset and calc numbers match
+         */
+
+        // add up all my sections -- note, I do not use Offset of Per-Page
+        // Checksum Table because I have not seen it used in all the OS/2
+        // files I have scanned
         lxhdrinfo->ldrcalc = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize +
-                             lxhdrinfo->rsrcsize + lxhdrinfo->ressize + 
-                             lxhdrinfo->entsize;
+                             lxhdrinfo->rsrcsize + lxhdrinfo->ressize +
+                             lxhdrinfo->entsize + lxhdrinfo->dirsize;
 
         printf("Loader section size:            %#08lx (%lu) ",
                lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
-        if (((lxhdrinfo->fpagetab - lxhdrinfo->objtab) - lxhdrinfo->ldrsize) == 0 & 
+        if (((lxhdrinfo->fpagetab - lxhdrinfo->objtab) - lxhdrinfo->ldrsize) == 0 &
             lxhdrinfo->ldrcalc == lxhdrinfo->ldrsize)
             printf("Loader size matches\n");
-        else {
+        else
+        {
             printf("!!!!! Loader size *mis-match* !!!!!\n");
+            printf("!!!! ldrsize: %#08lx  offset: %#08lx  calc: %#08lx\n",
+                   lxhdrinfo->ldrsize, (lxhdrinfo->fpagetab - lxhdrinfo->objtab), lxhdrinfo->ldrcalc);
         }
+
+        // end header size check
+
         printf("Loader section checksum:        ");
         if (lxhdrinfo->ldrsum)
             printf("%#010lx\n", lxhdrinfo->ldrsum);
         else
             printf("No checksum\n");
 
-        // object table -- note corrected position from file start, actual offset follows in ()
         printf("Object Table:                   %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->objtabpos, lxhdrinfo->objtab, lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
         printf("Object Table Entries:           %#08lx (%lu)\n",
                lxhdrinfo->objcnt, lxhdrinfo->objcnt);
+
         printf("Object Page Table:              %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->objmappos, lxhdrinfo->objmap, lxhdrinfo->objmapsize, lxhdrinfo->objmapsize);
 
@@ -271,21 +288,19 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             printf("** No resource table.\n");
         else
             printf("\n");
-        // printf("Next offset: %#08lx\n", lxhdrinfo->rsrctab + lxhdrinfo->rsrcsize);
 
         printf("Resident Names Table:           %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->residentpos, lxhdrinfo->restab,
                lxhdrinfo->ressize, lxhdrinfo->ressize);
         printf("Resident Table Entries          %#08lx (%lu) (mod name not included)\n",
                lxhdrinfo->restabcount, lxhdrinfo->restabcount);
-        //        printf("Next offset: %#08lx\n", lxhdrinfo->restab + lxhdrinfo->rsrcsize);
 
         printf("Entry Table:                    %#08lx (%#08lx) length %#08lx (%lu)\n",
                (lxhdrinfo->enttab ? lxhdrinfo->entrytabpos : lxhdrinfo->enttab),
                lxhdrinfo->enttab, lxhdrinfo->entsize, lxhdrinfo->entsize);
 
         printf("Module Directives Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->dirpos, lxhdrinfo->dirtab, 
+               lxhdrinfo->dirpos, lxhdrinfo->dirtab,
                lxhdrinfo->dirsize, lxhdrinfo->dirsize);
         printf("Module Directives Entries:      %#08lx (%lu)  ",
                lxhdrinfo->dircnt, lxhdrinfo->dircnt);
@@ -300,20 +315,16 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         if (lxhdrinfo->pagesum != 0)
             printf("ZZXXZZ\n");
 
-        if (lxhdrinfo->dircnt)
-            printf("ZZDIRECT\n");
-
-        int kdrsizcheck = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize + lxhdrinfo->rsrcsize +
-                          lxhdrinfo->ressize + lxhdrinfo->entsize;
-        printf("Check: %#08lx  %#08lx  %#08lx\n",
-               lxhdrinfo->ldrsize, (lxhdrinfo->fpagetab - lxhdrinfo->objtab), kdrsizcheck);
-
         // ******** Start of Fixup Section ********
 
         /* The Fixup Section must immediately follow the Loader Section in the
          * executable file. Although they are defined as two separate sections,
          * the OS/2 loader currently treats these two sections as one section
          */
+        // Fixup Page Table  e32_fpagetab;   /* Offset of Fixup Page Table */
+        // Fixup Record Table e32_frectab;    /* Offset of Fixup Record Table */
+        // Import Module Name Table
+        // Import Procedure Name Table
 
         printf("\n");
 
@@ -325,8 +336,11 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         else
             printf("No checksum\n");
 
-        printf("Offset of Fixup Page Table:     %#08lx (%lu)\n",
-               lxhdrinfo->fpagetab + lxhdrinfo->exthdroffset, lxhdrinfo->fpagetab, 0, 0);
+        printf("Offset of Fixup Page Table:     %#08lx (%#08lx)\n",
+               lxhdrinfo->fpagetabpos, lxhdrinfo->fpagetab, 0, 0);
+
+        printf("Offset of Fixup Record Table:   %#08lx (%#08lx)\n",
+               lxhdrinfo->frectabpos, lxhdrinfo->frectab, 0, 0);
 
         // Import modules -->
         printf("Imported Modules Name Table:    %#08lx length %#08lx (%lu)\n",
@@ -341,6 +355,10 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             tmpimport = tmpimport->importnext;
         }
         // <-- end Import modules
+
+        printf("Import Procedure Name Table:    %#08lx (%#08lx)\n",
+               lxhdrinfo->impprocpos, lxhdrinfo->impproc, 0, 0);
+
 
         printf("*Debug Information:              %#08lx length %#08lx (%lu)\n\n",
                lxhdrinfo->debuginfo, 0, 0);

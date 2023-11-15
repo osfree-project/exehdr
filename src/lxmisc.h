@@ -131,75 +131,89 @@ typedef struct _LXHDRINFO
     char infile[CCHMAXPATH];
     uint32_t exthdroffset; // location of LX header from file start
 
-    uint8_t magic[2];         // Magic number E32_MAGIC
-    uint8_t border;           // The byte ordering for the .EXE
-    uint8_t worder;           // The word ordering for the .EXE
-    uint32_t level;           // The EXE format level for now = 0
-    uint16_t cpu;             // The CPU type
-    uint16_t os;              // The OS type
-    uint32_t ver;             // Module version
-    uint32_t mflags;          // Module flags
-    uint32_t mpages;          // Module # pages
-    uint8_t moduletype;       // MFlags-Module
-    uint8_t pmcompat;         // MFlags : PMtype
-    uint8_t noextfix;         // MFlags : NO External Fixups in .EXE
-    uint8_t nointfix;         // MFlags : NO Internal Fixups in .EXE
-    uint8_t sysdll;           // MFlags : System DLL, Internal Fixups discarded
-    uint8_t procinit;         // MFlags : Per-Process Library Initialization
-    uint8_t procterm;         // MFlags : Per-Process Library Termination
-    uint8_t noload;           // MFlags : Module not Loadable
-    uint8_t mpunsafe;         // MFlags : Not safe multi processor
-    uint32_t startobj;        // Object # for instruction pointer
-    uint32_t eip;             // Extended instruction pointer
-    uint32_t stackobj;        // Object # for stack pointer
-    uint32_t esp;             // Extended stack pointer
-    uint32_t pagesize;        // .EXE page size
-    uint32_t pageshift;       // Page alignment shift in .EXE
-    uint32_t fixupsize;       // Fixup section size
-    uint32_t fixupsum;        // Fixup section checksum
-    uint32_t itermap;         // Object iterated data map offset
-    uint32_t ldrsize;         // Loader section size
-    uint32_t ldrsum;          // Loader section checksum
-    uint32_t ldrcalc;         // Loader section calc size
-    uint32_t objtab;          // Object table offset
-    uint32_t objcnt;          // Number of objects in module
-    uint32_t objtabpos;       // actual fseek position
-    uint32_t objtabsize;      // * calculated resorce block size
-    struct LXOBJECTS *objrec; // processed object linked list
-    uint32_t objmap;          // Object page map offset
-    uint32_t objmapcnt;       // * calculated obj page count
-    uint32_t objmappos;       // * actual map offset ref file start
-    uint32_t objmapsize;      // * calculated obj page size
-    uint32_t rsrctab;         // Offset of Resource Table
-    uint32_t rsrccnt;         // Number of resource entries
-    uint32_t rsrcpos;         // * actual resource offset ref file start
-    uint32_t rsrcsize;        // * calculated resorce block size
-    uint32_t restab;          // Offset of resident name table
-    uint32_t residentpos;     // * actual resident offset ref file start
-    uint32_t ressize;         // * calculated resident block size
-    uint32_t dirtab;          // Offset of Module Directive Table
-    uint32_t dirpos;          // * actual directives offset ref file start
-    uint32_t dircnt;          // Number of module directives
-    uint32_t dirsize;         // * calculated mod dir block size
+    uint8_t magic[2];            // Magic number E32_MAGIC
+    uint8_t border;              // The byte ordering for the .EXE
+    uint8_t worder;              // The word ordering for the .EXE
+    uint32_t level;              // The EXE format level for now = 0
+    uint16_t cpu;                // The CPU type
+    uint16_t os;                 // The OS type
+    uint32_t ver;                // Module version
+    uint32_t mflags;             // Module flags
+    uint32_t mpages;             // Module # pages
+    uint8_t moduletype;          // MFlags-Module
+    uint8_t pmcompat;            // MFlags : PMtype
+    uint8_t noextfix;            // MFlags : NO External Fixups in .EXE
+    uint8_t nointfix;            // MFlags : NO Internal Fixups in .EXE
+    uint8_t sysdll;              // MFlags : System DLL, Internal Fixups discarded
+    uint8_t procinit;            // MFlags : Per-Process Library Initialization
+    uint8_t procterm;            // MFlags : Per-Process Library Termination
+    uint8_t noload;              // MFlags : Module not Loadable
+    uint8_t mpunsafe;            // MFlags : Not safe multi processor
+    uint32_t startobj;           // Object # for instruction pointer
+    uint32_t eip;                // Extended instruction pointer
+    uint32_t stackobj;           // Object # for stack pointer
+    uint32_t esp;                // Extended stack pointer
+    uint32_t pagesize;           // .EXE page size
+    uint32_t pageshift;          // Page alignment shift in .EXE
+    uint32_t fixupsize;          // Fixup section size
+    uint32_t fixupsum;           // Fixup section checksum
+    uint32_t itermap;            // Object iterated data map offset
+    uint32_t ldrsize;            // Loader section size
+    uint32_t ldrsum;             // Loader section checksum
+    uint32_t ldrcalc;            // Loader section calc size
+    uint32_t objtab;             // Object table offset
+    uint32_t objcnt;             // Number of objects in module
+    uint32_t objtabpos;          // actual fseek position
+    uint32_t objtabsize;         // * calculated resorce block size
+    struct LXOBJECTS *objrec;    // processed object linked list
+    uint32_t objmap;             // Object page map offset
+    uint32_t objmapcnt;          // * calculated obj page count
+    uint32_t objmappos;          // * actual map offset ref file start
+    uint32_t objmapsize;         // * calculated obj page size
+    uint32_t rsrctab;            // Offset of Resource Table
+    uint32_t rsrccnt;            // Number of resource entries
+    uint32_t rsrcpos;            // * actual resource offset ref file start
+    uint32_t rsrcsize;           // * calculated resorce block size
+    uint32_t restab;             // Offset of resident name table
+    uint32_t residentpos;        // * actual resident offset ref file start
+    uint32_t ressize;            // * calculated resident block size
+    uint32_t enttab;             // Offset of Entry Table
+    uint32_t entrytabpos;        // * actual entry tab offset ref file start
+    uint32_t entsize;            // calculated table size
+    struct ENTRYLIST *entrylist; // processed entry linked list
+    uint32_t dirtab;             // Offset of Module Directive Table
+    uint32_t dirpos;             // * actual directives offset ref file start
+    uint32_t dircnt;             // Number of module directives
+    uint32_t dirsize;            // * calculated mod dir block size
+    uint32_t pagesum;            // Offset of Per-Page Checksum Table
+    uint32_t pagesumpos;         // * actual pagesum offset ref file start
+    uint32_t fpagetab;           // Offset of Fixup Page Table
+    uint32_t fpagetabpos;        // * actual fpagetab offset ref file start
+    uint32_t frectab;            // Offset of Fixup Record Table
+    uint32_t frectabpos;         // * actual frectab offset ref file start
+    uint32_t impmod;             // Offset of Import Module Name Table
+    uint32_t impmodcnt;          // Number of entries in Import Module Name Table
 
-    uint32_t pagesum;    // Offset of Per-Page Checksum Table
-    uint32_t pagesumpos; // * actual pagesum offset ref file start
+    // Imports Table
+    uint32_t importpos;
+    uint32_t importcount;
+    uint32_t importsize;
+    struct IMPORTMODS *importlist;
 
-    uint32_t modulever;
+    uint32_t impproc;
+    uint32_t impprocpos;
 
     uint32_t cbnrestab; // Size of Non-resident Name Table
 
-    uint32_t fpagetab;
-    uint32_t frectab;
-
-    uint32_t enttab;      // Offset of Entry Table
-    uint32_t entrytabpos; // * actual entry tab offset ref file start
-    uint32_t entsize;     // calculated table size
-
-    struct ENTRYLIST *entrylist;
-
-    uint32_t impmod;    // Offset of Import Module Name Table
-    uint32_t impmodcnt; // Number of entries in Import Module Name Table
+    // Resident and Non-Resident Name Tables
+    char desc1[256];       // you know
+    char desc2[256];       // you know
+    uint32_t restabcount;  // number of resident entries
+    uint32_t nrestabcount; // number of non-resident entries
+    uint32_t restabrecs;   // keep track of num res tab records - easier for me
+    struct RESTABLE *restable;
+    uint32_t nrestabsize;  // non res tab size
+    uint32_t nrestabcksum; // seems always 0 - might save for check
 
     uint32_t autodata;    // Object # for automatic data object
     uint32_t debuginfo;   // Offset of the debugging information
@@ -212,25 +226,6 @@ typedef struct _LXHDRINFO
     // 20 bytes that I have not observed being used,
     // might be a good place to pass stuff so save it
     uint8_t res3[E32RESBYTES3];
-
-    // Imports Table
-    uint32_t importpos;
-    uint32_t importcount;
-    uint32_t importsize;
-    struct IMPORTMODS *importlist;
-
-    // Object Table
-
-    // Resident and Non-Resident Name Tables
-    char desc1[256]; // you know
-    char desc2[256]; // you know
-    // uint32_t residentpos;  // start position of res table ref to LX
-    uint32_t restabcount;  // number of resident entries
-    uint32_t nrestabcount; // number of non-resident entries
-    uint32_t restabrecs;   // keep track of num res tab records - easier for me
-    struct RESTABLE *restable;
-    uint32_t nrestabsize;  // non res tab size
-    uint32_t nrestabcksum; // seems always 0 - might save for check
 
 } LXHDRINFO;
 

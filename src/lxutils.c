@@ -191,22 +191,32 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     if (lxhdrinfo->dircnt) {
         lxhdrinfo->dirpos =
             lxhdrinfo->dirtab + lxhdrinfo->exthdroffset; // Directive Table actual offset
-        lxhdrinfo->dirsize = lxhdrinfo->fpagetab - lxhdrinfo->dirtab;
+        // using lxinfo->e32_fpagetab here just to keep things in order
+        // not define till a couple lines from here
+        lxhdrinfo->dirsize = lxinfo->e32_fpagetab - lxhdrinfo->dirtab;
     }
-    else
+    else {
         lxhdrinfo->dirpos = lxhdrinfo->dirtab;
-    
-
+         lxhdrinfo->dirsize =0;
+    }
 
     lxhdrinfo->itermap = lxinfo->e32_itermap; // Object iterated data map offset
 
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
+    lxhdrinfo->fpagetabpos = lxhdrinfo->fpagetab + lxhdrinfo->exthdroffset;
+
     lxhdrinfo->frectab = lxinfo->e32_frectab;
+    lxhdrinfo->frectabpos = lxhdrinfo->frectab + lxhdrinfo->exthdroffset;
 
     lxhdrinfo->cbnrestab = lxinfo->e32_cbnrestab; // Size of Non-resident Name Table
 
     lxhdrinfo->impmod = lxinfo->e32_impmod;       // Offset of Import Module Name Table
     lxhdrinfo->impmodcnt = lxinfo->e32_impmodcnt; // Number of entries in Import Module Name Table
+
+    lxhdrinfo->impproc = lxinfo->e32_impproc;
+    lxhdrinfo->impprocpos = lxhdrinfo->impproc+ lxhdrinfo->exthdroffset;
+
+
 
     lxhdrinfo->autodata = lxinfo->e32_autodata;       // Object # for automatic data object
     lxhdrinfo->debuginfo = lxinfo->e32_debuginfo;     // Offset of the debugging information
