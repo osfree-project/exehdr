@@ -202,10 +202,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         lxhdrinfo->dirsize = 0;
     }
 
-    lxhdrinfo->ldrcalc = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize +
-                         lxhdrinfo->rsrcsize + lxhdrinfo->ressize +
-                         lxhdrinfo->entsize + lxhdrinfo->dirsize;
-
     // Fixup section
 
     lxhdrinfo->fixupsize = lxinfo->e32_fixupsize; // Fixup section size
@@ -235,9 +231,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     lxhdrinfo->impprocpos = lxhdrinfo->impproc + lxhdrinfo->exthdroffset;
     lxhdrinfo->impprocsize =
         (lxhdrinfo->fixupsize + lxhdrinfo->fpagetab) - lxhdrinfo->impproc;
-
-    lxhdrinfo->fixupsize = lxhdrinfo->fpagetabsize + lxhdrinfo->frectabsize +
-                           lxhdrinfo->importsize + lxhdrinfo->impprocsize;
 
     // Data Section
 

@@ -237,6 +237,13 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("LX header offset from start     %#08lx (%lu)\n\n",
                lxhdrinfo->exthdroffset, lxhdrinfo->exthdroffset);
 
+        uint32_t ldrcalc = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize +
+                           lxhdrinfo->rsrcsize + lxhdrinfo->ressize +
+                           lxhdrinfo->entsize + lxhdrinfo->dirsize;
+
+        uint32_t fixupcalc = lxhdrinfo->fpagetabsize + lxhdrinfo->frectabsize +
+                             lxhdrinfo->importsize + lxhdrinfo->impprocsize;
+
         // ******** Start of Loader Section ********
 
         /* Just a quick check of header size.
@@ -255,13 +262,15 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Loader section size:            %#08lx (%lu) ",
                lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
         if (((lxhdrinfo->fpagetab - lxhdrinfo->objtab) - lxhdrinfo->ldrsize) == 0 &
-            lxhdrinfo->ldrcalc == lxhdrinfo->ldrsize)
+            ldrcalc == lxhdrinfo->ldrsize)
             printf("Loader size matches\n");
         else
         {
             printf("!!!!! Loader size *mis-match* !!!!!\n");
             printf("!!!! ldrsize: %#08lx  offset: %#08lx  calc: %#08lx\n",
-                   lxhdrinfo->ldrsize, (lxhdrinfo->fpagetab - lxhdrinfo->objtab), lxhdrinfo->ldrcalc);
+                   lxhdrinfo->ldrsize,
+                   (lxhdrinfo->fpagetab - lxhdrinfo->objtab),
+                   ldrcalc);
         }
 
         // end loader size check
@@ -328,10 +337,13 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         printf("Fixup section size:             %#08lx (%lu) ",
                lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
-        if (lxhdrinfo->fixupcalc == lxhdrinfo->fixupsize)
+        if (fixupcalc == lxhdrinfo->fixupsize)
             printf("Fixup size matches\n");
-        else
+        else {
             printf("!!!!! Fixup size *mis-match* !!!!!\n");
+            printf("!!!! fixupsize: %#08lx  calc: %#08lx\n",
+                   lxhdrinfo->fixupsize, fixupcalc);
+        }
 
         printf("Fixup section checksum:         ");
         if (lxhdrinfo->fixupsum)
