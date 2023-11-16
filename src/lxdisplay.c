@@ -251,9 +251,6 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         // add up all my sections -- note, I do not use Offset of Per-Page
         // Checksum Table because I have not seen it used in all the OS/2
         // files I have scanned
-        lxhdrinfo->ldrcalc = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize +
-                             lxhdrinfo->rsrcsize + lxhdrinfo->ressize +
-                             lxhdrinfo->entsize + lxhdrinfo->dirsize;
 
         printf("Loader section size:            %#08lx (%lu) ",
                lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
@@ -267,7 +264,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                    lxhdrinfo->ldrsize, (lxhdrinfo->fpagetab - lxhdrinfo->objtab), lxhdrinfo->ldrcalc);
         }
 
-        // end header size check
+        // end loader size check
 
         printf("Loader section checksum:        ");
         if (lxhdrinfo->ldrsum)
@@ -316,8 +313,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Per-Page Checksum Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->pagesumpos, lxhdrinfo->pagesum, 0, 0);
 
-        if (lxhdrinfo->pagesum != 0)
-            printf("ZZXXZZ\n");
+        printf("\n");
 
         // ******** Start of Fixup Section ********
 
@@ -330,10 +326,13 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         // Import Module Name Table
         // Import Procedure Name Table
 
-        printf("\n");
-
-        printf("Fixup section size:             %#08lx (%lu)\n",
+        printf("Fixup section size:             %#08lx (%lu) ",
                lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
+        if (lxhdrinfo->fixupcalc == lxhdrinfo->fixupsize)
+            printf("Fixup size matches\n");
+        else
+            printf("!!!!! Fixup size *mis-match* !!!!!\n");
+
         printf("Fixup section checksum:         ");
         if (lxhdrinfo->fixupsum)
             printf("%#010lx\n", lxhdrinfo->fixupsum);
@@ -364,10 +363,11 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         }
         // <-- end Import modules
 
-        printf("Import Procedure Name Table:    %#08lx (%#08lx)\n",
-               lxhdrinfo->impprocpos, lxhdrinfo->impproc, 0, 0);
+        printf("Import Procedure Name Table:    %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->impprocpos, lxhdrinfo->impproc,
+               lxhdrinfo->impprocsize, lxhdrinfo->impprocsize);
 
-        printf("*Debug Information:              %#08lx length %#08lx (%lu)\n\n",
+        printf("\n*Debug Information:             %#08lx length %#08lx (%lu)\n\n",
                lxhdrinfo->debuginfo, 0, 0);
 
         printf("Reserved words:\n");

@@ -132,14 +132,14 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     unsigned long pmcomp = lxinfo->e32_mflags & E32APPMASK;
     lxhdrinfo->pmcompat = (uint8_t)(pmcomp >> 8);
 
-    lxhdrinfo->startobj = lxinfo->e32_startobj;     // Object # for instruction pointer
-    lxhdrinfo->eip = lxinfo->e32_eip;               // Extended instruction pointer
-    lxhdrinfo->stackobj = lxinfo->e32_stackobj;     // Object # for stack pointer
-    lxhdrinfo->esp = lxinfo->e32_esp;               // Extended stack pointer
-    lxhdrinfo->pagesize = lxinfo->e32_pagesize;     // .EXE page size
-    lxhdrinfo->pageshift = lxinfo->e32_pageshift;   // Page alignment shift in .EXE
+    lxhdrinfo->startobj = lxinfo->e32_startobj;       // Object # for instruction pointer
+    lxhdrinfo->eip = lxinfo->e32_eip;                 // Extended instruction pointer
+    lxhdrinfo->stackobj = lxinfo->e32_stackobj;       // Object # for stack pointer
+    lxhdrinfo->esp = lxinfo->e32_esp;                 // Extended stack pointer
+    lxhdrinfo->pagesize = lxinfo->e32_pagesize;       // .EXE page size
+    lxhdrinfo->pageshift = lxinfo->e32_pageshift;     // Page alignment shift in .EXE
     lxhdrinfo->instpreload = lxinfo->e32_instpreload; // Number of instance pages in preload section of .EXE file
-    lxhdrinfo->instdemand = lxinfo->e32_instdemand;  // Number of instance pages in demand load section of .EXE file
+    lxhdrinfo->instdemand = lxinfo->e32_instdemand;   // Number of instance pages in demand load section of .EXE file
 
     // Loader section
     lxhdrinfo->ldrsize = lxinfo->e32_ldrsize; // Loader section size
@@ -202,6 +202,10 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         lxhdrinfo->dirsize = 0;
     }
 
+    lxhdrinfo->ldrcalc = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize +
+                         lxhdrinfo->rsrcsize + lxhdrinfo->ressize +
+                         lxhdrinfo->entsize + lxhdrinfo->dirsize;
+
     // Fixup section
 
     lxhdrinfo->fixupsize = lxinfo->e32_fixupsize; // Fixup section size
@@ -217,11 +221,25 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     lxhdrinfo->frectabpos = lxhdrinfo->frectab + lxhdrinfo->exthdroffset;
     lxhdrinfo->frectabsize = lxinfo->e32_impmod - lxhdrinfo->frectab;
 
-    lxhdrinfo->impmod = lxinfo->e32_impmod;       // Offset of Import Module Name Table
-    lxhdrinfo->impmodcnt = lxinfo->e32_impmodcnt; // Number of entries in Import Module Name Table
+    // Import Module Name Table
+    lxhdrinfo->impmod = lxinfo->e32_impmod;       // Offset
+    lxhdrinfo->impmodcnt = lxinfo->e32_impmodcnt; // Number of entries
 
+    // To determine the length of the import procedure name table add
+    // the fixup section size to the fixup page table offset, this computes
+    // the offset to the end of the fixup section, then subtract the import
+    // procedure name table offset. These values are located in the linear
+    // EXE header. The import procedure name table is followed by the data
+    // pages section.
     lxhdrinfo->impproc = lxinfo->e32_impproc;
     lxhdrinfo->impprocpos = lxhdrinfo->impproc + lxhdrinfo->exthdroffset;
+    lxhdrinfo->impprocsize =
+        (lxhdrinfo->fixupsize + lxhdrinfo->fpagetab) - lxhdrinfo->impproc;
+
+    lxhdrinfo->fixupsize = lxhdrinfo->fpagetabsize + lxhdrinfo->frectabsize +
+                           lxhdrinfo->importsize + lxhdrinfo->impprocsize;
+
+    // Data Section
 
     lxhdrinfo->cbnrestab = lxinfo->e32_cbnrestab; // Size of Non-resident Name Table
     lxhdrinfo->itermap = lxinfo->e32_itermap;     // Object iterated data map offset
@@ -270,11 +288,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         not valid anyway.
 
         */
-
-    // lxhdrinfo->objmappos = lxhdrinfo->objmap + lxhdrinfo->exthdroffset;
-    // lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab + lxhdrinfo->exthdroffset;
-    // lxhdrinfo->rsrcsize = sizeof(struct rsrc32) * lxhdrinfo->rsrccnt;
-    // lxhdrinfo->residentpos = lxinfo->e32_restab + lxhdrinfo->exthdroffset; // set position for res table read
 
     // *************************************************************
     // *********************** Import Table ************************
