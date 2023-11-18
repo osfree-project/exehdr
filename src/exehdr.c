@@ -343,6 +343,8 @@ int main(int argc, char *argv[])
  * Return:    returns error code or 0 for all good
  *************************************************************************/
 
+// Note: WLO 1.0 DLLs magic is 0x5A4F - OZ
+
 void findfiletype(EXEHDRINFO *exehdrinfo)
 {
     struct exe_hdr *headermz = {0};

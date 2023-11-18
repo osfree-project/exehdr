@@ -258,6 +258,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         // add up all my sections -- note, I do not use Offset of Per-Page
         // Checksum Table because I have not seen it used in all the OS/2
         // files I have scanned
+        printf("-- Loader Section --\n");
 
         printf("Loader section size:            %#08lx (%lu) ",
                lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
@@ -334,12 +335,14 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         // Fixup Record Table e32_frectab;    /* Offset of Fixup Record Table */
         // Import Module Name Table
         // Import Procedure Name Table
+        printf("-- Fixup Section --\n");
 
         printf("Fixup section size:             %#08lx (%lu) ",
                lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
         if (fixupcalc == lxhdrinfo->fixupsize)
             printf("Fixup size matches\n");
-        else {
+        else
+        {
             printf("!!!!! Fixup size *mis-match* !!!!!\n");
             printf("!!!! fixupsize: %#08lx  calc: %#08lx\n",
                    lxhdrinfo->fixupsize, fixupcalc);
@@ -375,11 +378,31 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         }
         // <-- end Import modules
 
-        printf("Import Procedure Name Table:    %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Import Procedure Name Table:    %#08lx (%#08lx) length %#08lx (%lu)\n\n",
                lxhdrinfo->impprocpos, lxhdrinfo->impproc,
                lxhdrinfo->impprocsize, lxhdrinfo->impprocsize);
 
-        printf("\n*Debug Information:             %#08lx length %#08lx (%lu)\n\n",
+        printf("-- Data Section --\n");
+
+        printf("Data Pages:                     %#08lx (%lu)\n",
+               lxhdrinfo->datapage, lxhdrinfo->datapage);
+
+        printf("Iterated Pages::                %#08lx (%lu)\n",
+               lxhdrinfo->itermap, lxhdrinfo->itermap);
+
+        printf("Non-resident Names Table:       %#08lx (%#08lx) length %#08lx (%lu)\n",
+               lxhdrinfo->nrestab, lxhdrinfo->nrestab, 
+               lxhdrinfo->nrestabsize, lxhdrinfo->nrestabsize);
+        printf("Non-resident Names checksum:    ");
+        if (lxhdrinfo->nressum)
+            printf("%#010lx\n", lxhdrinfo->nressum);
+        else
+            printf("No checksum\n");        
+//restabcount
+
+
+        printf("\n-- Debug Section --\n");
+        printf("*Debug Information:             %#08lx length %#08lx (%lu)\n\n",
                lxhdrinfo->debuginfo, 0, 0);
 
         printf("Reserved words:\n");
@@ -533,6 +556,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     // just sum res and non-res entries
     int restotal = lxhdrinfo->restabcount + lxhdrinfo->nrestabcount;
 
+    // remove verbose at final 
     if (!exehdrinfo->verbose & restotal > 0)
     {
         struct RESTABLE *tmpobject = lxhdrinfo->restable;

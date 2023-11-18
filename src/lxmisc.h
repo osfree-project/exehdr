@@ -156,10 +156,8 @@ typedef struct _LXHDRINFO
     uint32_t pagesize;             // .EXE page size
     uint32_t pageshift;            // Page alignment shift in .EXE
                                    //
-    uint32_t itermap;              // Object iterated data map offset
     uint32_t ldrsize;              // Loader section size
     uint32_t ldrsum;               // Loader section checksum
-    uint32_t ldrcalc;              // Loader section calc size
     uint32_t objtab;               // Object table offset
     uint32_t objcnt;               // Number of objects in module
     uint32_t objtabpos;            // actual fseek position
@@ -188,7 +186,6 @@ typedef struct _LXHDRINFO
     uint32_t pagesumpos;           // * actual pagesum offset ref file start
     uint32_t fixupsize;            // Fixup section size
     uint32_t fixupsum;             // Fixup section checksum
-    uint32_t fixupcalc;            // fixup section calc size
     uint32_t fpagetab;             // Offset of Fixup Page Table
     uint32_t fpagetabpos;          // * actual fpagetab offset ref file start
     uint32_t fpagetabsize;         // * calculated fpagetab block size
@@ -204,17 +201,22 @@ typedef struct _LXHDRINFO
     uint32_t impproc;              // Offset of Import Procedure Name Table
     uint32_t impprocpos;           // * actual impproc offset ref file start
     uint32_t impprocsize;          // * calculated impproc block size
+    uint32_t datapage;             // Offset of Enumerated Data Pages
+    uint32_t itermap;              // Object iterated data map offset
+    uint32_t nrestab;              // Offset of Non-resident Names Table
+    uint32_t cbnrestab;            // Size of Non-resident Name Table
+    uint32_t restabcount;          // number of resident entries
+    uint32_t nressum;              // Non-resident Name Table Checksum
+    uint32_t nrestabcount;         // number of non-resident entries
+    uint32_t restabrecs;           // keep track of num res tab records - easier for me
+    uint32_t nrestabsize;          // non res tab size
+    struct RESTABLE *restable;     // processed res/non-res linked list
 
-    uint32_t cbnrestab; // Size of Non-resident Name Table
 
     // Resident and Non-Resident Name Tables
-    char desc1[256];       // you know
-    char desc2[256];       // you know
-    uint32_t restabcount;  // number of resident entries
-    uint32_t nrestabcount; // number of non-resident entries
-    uint32_t restabrecs;   // keep track of num res tab records - easier for me
-    struct RESTABLE *restable;
-    uint32_t nrestabsize;  // non res tab size
+    char desc1[256]; // you know
+    char desc2[256]; // you know
+
     uint32_t nrestabcksum; // seems always 0 - might save for check
 
     uint32_t autodata;    // Object # for automatic data object

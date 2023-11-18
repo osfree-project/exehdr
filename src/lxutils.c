@@ -235,7 +235,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // Data Section
 
     lxhdrinfo->cbnrestab = lxinfo->e32_cbnrestab; // Size of Non-resident Name Table
-    lxhdrinfo->itermap = lxinfo->e32_itermap;     // Object iterated data map offset
+
+    lxhdrinfo->datapage = lxinfo->e32_datapage; // Offset of Enumerated Data Pages
+    lxhdrinfo->itermap = lxinfo->e32_itermap;   // Object iterated data map offset
+    lxhdrinfo->nrestab = lxinfo->e32_nrestab;   // Offset of Non-resident Names Table
+    lxhdrinfo->nressum = lxinfo->e32_nressum;   // Non-resident Name Table Checksum
 
     lxhdrinfo->autodata = lxinfo->e32_autodata;       // Object # for automatic data object
     lxhdrinfo->debuginfo = lxinfo->e32_debuginfo;     // Offset of the debugging information
@@ -653,6 +657,9 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
             lxhdrinfo->desc2[recsize] = 0;                          // terminate the string
             fread(&ordinal, sizeof(uint16_t), 1, fp);               // read to move pos - will be 0
 
+            // res size counter byte + string + word
+            lxhdrinfo->nrestabsize = 3 + recsize;
+
             // BULLSHIT ALERT - While the docs say the first slot in the nres table will
             // hold the module name, or with others the linker passed description, not always true.
             // I have found some DLLs that the first slot is a real record! (ex INST32.DLL)
@@ -676,6 +683,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
                 // if recsize true then capture the data
                 if (recsize)
                 {
+                    lxhdrinfo->nrestabsize = lxhdrinfo->nrestabsize + 3 + recsize;
+
                     // if this is the first pass calloc the first mem block
                     if (lxhdrinfo->nrestabcount == 0)
                     {
@@ -733,6 +742,9 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         // and I have the count so ... just in case
         if (lxhdrinfo->restabcount | lxhdrinfo->nrestabcount > 0)
             tmprestable->nextrestab = NULL;
+
+        // correct res table size by adding 1 which is the zero end table byte
+        lxhdrinfo->nrestabsize += 1;
 
     } // end res and nres processing
 
