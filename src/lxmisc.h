@@ -202,6 +202,7 @@ typedef struct _LXHDRINFO
     uint32_t impprocpos;           // * actual impproc offset ref file start
     uint32_t impprocsize;          // * calculated impproc block size
     uint32_t datapage;             // Offset of Enumerated Data Pages
+// unsigned long       e32_preload;    /* Number of preload pages */
     uint32_t itermap;              // Object iterated data map offset
     uint32_t nrestab;              // Offset of Non-resident Names Table
     uint32_t cbnrestab;            // Size of Non-resident Name Table
