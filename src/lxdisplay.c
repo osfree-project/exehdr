@@ -288,7 +288,11 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                lxhdrinfo->objcnt, lxhdrinfo->objcnt);
 
         printf("Object Page Table:              %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->objmappos, lxhdrinfo->objmap, lxhdrinfo->objmapsize, lxhdrinfo->objmapsize);
+               lxhdrinfo->objmappos, lxhdrinfo->objmap,
+               lxhdrinfo->objmapcnt * sizeof(struct o32_map),
+               lxhdrinfo->objmapcnt * sizeof(struct o32_map));
+        printf("Object Page Table Entries:      %#08lx (%lu)\n",
+               lxhdrinfo->objmapcnt, lxhdrinfo->objmapcnt);
 
         printf("Resource Table:                 %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->rsrcpos, lxhdrinfo->rsrctab,
@@ -387,19 +391,21 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Data Pages:                     %#08lx (%lu)\n",
                lxhdrinfo->datapage, lxhdrinfo->datapage);
 
-        printf("Iterated Pages::                %#08lx (%lu)\n",
+        printf("Iterated Pages:                 %#08lx (%lu)\n",
                lxhdrinfo->itermap, lxhdrinfo->itermap);
 
+        printf("Number of preload pages:        %#08lx (%lu)\n",
+               lxhdrinfo->preload, lxhdrinfo->preload);
+
         printf("Non-resident Names Table:       %#08lx (%#08lx) length %#08lx (%lu)\n",
-               lxhdrinfo->nrestab, lxhdrinfo->nrestab, 
+               lxhdrinfo->nrestab, lxhdrinfo->nrestab,
                lxhdrinfo->nrestabsize, lxhdrinfo->nrestabsize);
         printf("Non-resident Names checksum:    ");
         if (lxhdrinfo->nressum)
             printf("%#010lx\n", lxhdrinfo->nressum);
         else
-            printf("No checksum\n");        
-//restabcount
-
+            printf("No checksum\n");
+        // restabcount
 
         printf("\n-- Debug Section --\n");
         printf("*Debug Information:             %#08lx length %#08lx (%lu)\n\n",
@@ -421,11 +427,11 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         for (int x = 0; x < lxhdrinfo->objcnt; x++)
         {
             printf("%04x %08lx %08lx %08lx %08lx ",
-                   x + 1,
-                   tmpobject->o32_base,
-                   tmpobject->o32_size,
-                   tmpobject->o32_pagemap,
-                   tmpobject->o32_mapsize);
+                   x + 1,                   // number
+                   tmpobject->o32_base,     // virtual address o32_base
+                   tmpobject->o32_size,     // virtual size  o32_size
+                   tmpobject->o32_pagemap,  // map index o32_pagemap
+                   tmpobject->o32_mapsize); // map size o32_mapsize
 
             /*
              *  Format of O32_FLAGS(x)
@@ -551,12 +557,30 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
             tmpobject = tmpobject->nextobject;
         }
-    }
+
+        // dump obj page
+        struct LXOBJPAGE *objpaglist = lxhdrinfo->objpagrec;
+
+        printf(" map    physical page    flags\n");
+        printf("entry    page @  size\n");
+
+        while (objpaglist != NULL)
+        {
+            printf(" %d     %#08lx   %#08lx  %#08lx\n",
+                   objpaglist->o32_objpageindex,
+                   objpaglist->o32_pagedataoffset,
+                   objpaglist->o32_pagesize,
+                   objpaglist->o32_pageflags);
+
+            objpaglist = objpaglist->nextobjpage;
+        }
+
+    } // end object
 
     // just sum res and non-res entries
     int restotal = lxhdrinfo->restabcount + lxhdrinfo->nrestabcount;
 
-    // remove verbose at final 
+    // remove verbose at final
     if (!exehdrinfo->verbose & restotal > 0)
     {
         struct RESTABLE *tmpobject = lxhdrinfo->restable;

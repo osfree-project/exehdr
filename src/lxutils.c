@@ -142,32 +142,29 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     lxhdrinfo->instdemand = lxinfo->e32_instdemand;   // Number of instance pages in demand load section of .EXE file
 
     // Loader section
-    lxhdrinfo->ldrsize = lxinfo->e32_ldrsize; // Loader section size
-    lxhdrinfo->ldrsum = lxinfo->e32_ldrsum;   // Loader section checksum
-    lxhdrinfo->objtab = lxinfo->e32_objtab;   // Object table offset
-    lxhdrinfo->objcnt = lxinfo->e32_objcnt;   // Number of objects in module
-    lxhdrinfo->objtabpos = lxhdrinfo->objtab + lxhdrinfo->exthdroffset;
-    lxhdrinfo->objtabsize = lxhdrinfo->objcnt * sizeof(struct o32_obj);
-
-    // eee
-    lxhdrinfo->objmap = lxinfo->e32_objmap; // Object page map offset
-
-    lxhdrinfo->objmappos =
-        lxhdrinfo->objmap + lxhdrinfo->exthdroffset;
-
-    //        sizeof(struct o32_map)
-
-    lxhdrinfo->rsrctab = lxinfo->e32_rsrctab; // Offset of Resource Table
-    lxhdrinfo->rsrccnt = lxinfo->e32_rsrccnt; // Number of resource entries
-    if (lxhdrinfo->rsrctab)                   // actual position
-        lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab + lxhdrinfo->exthdroffset;
-    else
-        lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab;
-    lxhdrinfo->rsrcsize = sizeof(struct rsrc32) * lxhdrinfo->rsrccnt;
-
-    lxhdrinfo->restab = lxinfo->e32_restab; // Offset of resident name table
-    lxhdrinfo->residentpos =
-        lxinfo->e32_restab + lxhdrinfo->exthdroffset; // set position for res table read
+    lxhdrinfo->ldrsize = lxinfo->e32_ldrsize;         // Loader section size
+    lxhdrinfo->ldrsum = lxinfo->e32_ldrsum;           // Loader section checksum
+    lxhdrinfo->objtab = lxinfo->e32_objtab;           // Object table offset
+    lxhdrinfo->objcnt = lxinfo->e32_objcnt;           // Number of objects in module
+    lxhdrinfo->objtabpos = lxhdrinfo->objtab +        //
+                           lxhdrinfo->exthdroffset;   // Actual Object Table position
+    lxhdrinfo->objtabsize = lxhdrinfo->objcnt *       //
+                            sizeof(struct o32_obj);   // Object Table size
+    lxhdrinfo->objmap = lxinfo->e32_objmap;           // Object page map offset
+    lxhdrinfo->objmappos = lxhdrinfo->objmap +        //
+                           lxhdrinfo->exthdroffset;   // Actual Object Map position
+    lxhdrinfo->rsrctab = lxinfo->e32_rsrctab;         // Offset of Resource Table
+    lxhdrinfo->rsrccnt = lxinfo->e32_rsrccnt;         // Number of resource entries
+    if (lxhdrinfo->rsrctab)                           // actual position
+        lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab +     // Actual Resources position
+                             lxhdrinfo->exthdroffset; //   if exists
+    else                                              //
+        lxhdrinfo->rsrcpos = lxhdrinfo->rsrctab;      // Actual Resources position
+    lxhdrinfo->rsrcsize = sizeof(struct rsrc32) *     //   if empty
+                          lxhdrinfo->rsrccnt;         // Resource count
+    lxhdrinfo->restab = lxinfo->e32_restab;           // Offset of resident name table
+    lxhdrinfo->residentpos = lxinfo->e32_restab +     //
+                             lxhdrinfo->exthdroffset; // set position for res table read
 
     // calculate Object Page Table size after Resources and Resident
     if (lxhdrinfo->rsrccnt)
@@ -233,14 +230,12 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         (lxhdrinfo->fixupsize + lxhdrinfo->fpagetab) - lxhdrinfo->impproc;
 
     // Data Section
-
-    lxhdrinfo->cbnrestab = lxinfo->e32_cbnrestab; // Size of Non-resident Name Table
-
-    lxhdrinfo->datapage = lxinfo->e32_datapage; // Offset of Enumerated Data Pages
-    lxhdrinfo->itermap = lxinfo->e32_itermap;   // Object iterated data map offset
-    lxhdrinfo->nrestab = lxinfo->e32_nrestab;   // Offset of Non-resident Names Table
-    lxhdrinfo->nressum = lxinfo->e32_nressum;   // Non-resident Name Table Checksum
-
+    lxhdrinfo->datapage = lxinfo->e32_datapage;       // Offset of Enumerated Data Pages
+    lxhdrinfo->preload = lxinfo->e32_preload;         // Number of preload pages
+    lxhdrinfo->itermap = lxinfo->e32_itermap;         // Object iterated data map offset
+    lxhdrinfo->nrestab = lxinfo->e32_nrestab;         // Offset of Non-resident Names Table
+    lxhdrinfo->nressum = lxinfo->e32_nressum;         // Non-resident Name Table Checksum
+    lxhdrinfo->cbnrestab = lxinfo->e32_cbnrestab;     // Size of Non-resident Name Table
     lxhdrinfo->autodata = lxinfo->e32_autodata;       // Object # for automatic data object
     lxhdrinfo->debuginfo = lxinfo->e32_debuginfo;     // Offset of the debugging information
     lxhdrinfo->debuglen = lxinfo->e32_debuglen;       // The length of the debugging info. in bytes
@@ -328,6 +323,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // are numbered starting from one.
 
     lxhdrinfo->objrec = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
+    lxhdrinfo->objmapcnt = 0;
 
     // seek to start of objects
     fseek(fp, lxhdrinfo->objtabpos, SEEK_SET);
@@ -349,12 +345,68 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         tmpobject->o32_mapsize = tmpobj.o32_mapsize;
         tmpobject->o32_reserved = tmpobj.o32_reserved;
 
+        lxhdrinfo->objmapcnt += tmpobject->o32_mapsize;
+
         // get next object mem block and set tmp ptr to block
         tmpobject->nextobject = calloc(sizeof(struct LXOBJECTS), sizeof(uint8_t));
         tmpobject = tmpobject->nextobject;
     }
     // set last pointer to NULL (end), should already be NULL since using calloc
     tmpobject->nextobject = NULL;
+
+    // This is just in case current fp read position should be
+    // actual object page table offset
+    if (ftell(fp) != lxhdrinfo->objmappos)
+        printf("Object page table offset does not match!!!\n");
+
+    // *************************************************************
+    // *********************** Object Maps  ************************
+    // *************************************************************
+
+    // The structure of the object page table in conjunction with the
+    // structure of the object table allows for efficient access of a
+    // page when a page fault occurs, while still allowing the physical
+    // page data to be located in the preload page, demand load page or
+    // iterated data page sections in the linear EXE module.
+
+    if (lxhdrinfo->objmapcnt)
+    {
+        lxhdrinfo->objpagrec = calloc(sizeof(struct LXOBJPAGE), sizeof(uint8_t));
+
+        printf("%#08lx     %#08lx     %#08lx\n",
+               lxhdrinfo->objmap, lxinfo->e32_objmap, lxhdrinfo->objmappos);
+        // seek to start of objects
+        fseek(fp, lxhdrinfo->objmappos, SEEK_SET);
+
+        struct LXOBJPAGE *tmpmaprec = lxhdrinfo->objpagrec;
+
+        struct o32_map tmpmap = {0};
+
+        for (int i = 0; i < lxhdrinfo->objmapcnt; i++)
+        {
+            // read in an object page record
+            fread(&tmpmap, sizeof(struct o32_map), 1, fp);
+
+            // setup local object page block variables
+            tmpmaprec->o32_objpageindex = (i + 1);
+            tmpmaprec->o32_pagedataoffset = tmpmap.o32_pagedataoffset;
+            tmpmaprec->o32_pagesize = tmpmap.o32_pagesize;
+            tmpmaprec->o32_pageflags = tmpmap.o32_pageflags;
+
+            printf("%d    %#08lx     %#08lx     %#08lx\n",
+                   (i + 1),
+                   tmpmap.o32_pagedataoffset,
+                   tmpmap.o32_pagesize,
+                   tmpmap.o32_pageflags);
+
+            // get next object mem block and set tmp ptr to block
+            tmpmaprec->nextobjpage = calloc(sizeof(struct LXOBJPAGE), sizeof(uint8_t));
+            tmpmaprec = tmpmaprec->nextobjpage;
+        }
+
+        // set last pointer to NULL (end), should already be NULL since using calloc
+        tmpmaprec->nextobjpage = NULL;
+    }
 
     // *************************************************************
     // ***********************  Entry Table  ***********************

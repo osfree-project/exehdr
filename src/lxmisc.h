@@ -82,20 +82,28 @@ struct IMPORTMODS
 struct LXOBJECTS
 {
     struct LXOBJECTS *nextobject; // pointer to next struct
-    unsigned long o32_size;       // virtual size
-    unsigned long o32_base;       // virtual address
-    unsigned long o32_flags;      // flags
-    unsigned long o32_pagemap;    // map index
-    unsigned long o32_mapsize;    // map size
-    unsigned long o32_reserved;   // reserved
+    uint32_t o32_size;            // virtual size
+    uint32_t o32_base;            // virtual address
+    uint32_t o32_flags;           // flags
+    uint32_t o32_pagemap;         // map index - index into map table
+    uint32_t o32_mapsize;         // map size - number of map records
+    uint32_t o32_reserved;        // reserved
+};
+
+struct LXOBJPAGE
+{
+    uint16_t o32_objpageindex;     // record number
+    uint32_t o32_pagedataoffset;   // file offset of page
+    uint16_t o32_pagesize;         // # bytes of page data
+    uint16_t o32_pageflags;        // Per-Page attributes
+    struct LXOBJPAGE *nextobjpage; // pointer to next struct
 };
 
 struct bundlehdr
 {
     unsigned char b32_cnt;  /* Number of entries in this bundle */
     unsigned char b32_type; /* Bundle type */
-    // unsigned short      b32_obj;        /* Object number */
-}; /* Follows entry types */
+}; 
 
 struct ENTRYLIST
 {
@@ -167,6 +175,7 @@ typedef struct _LXHDRINFO
     uint32_t objmapcnt;            // * calculated obj page count
     uint32_t objmappos;            // * actual map offset ref file start
     uint32_t objmapsize;           // * calculated obj page size
+    struct LXOBJPAGE *objpagrec;   // processed object linked list
     uint32_t rsrctab;              // Offset of Resource Table
     uint32_t rsrccnt;              // Number of resource entries
     uint32_t rsrcpos;              // * actual resource offset ref file start
@@ -202,7 +211,7 @@ typedef struct _LXHDRINFO
     uint32_t impprocpos;           // * actual impproc offset ref file start
     uint32_t impprocsize;          // * calculated impproc block size
     uint32_t datapage;             // Offset of Enumerated Data Pages
-// unsigned long       e32_preload;    /* Number of preload pages */
+    uint32_t preload;              // Number of preload pages
     uint32_t itermap;              // Object iterated data map offset
     uint32_t nrestab;              // Offset of Non-resident Names Table
     uint32_t cbnrestab;            // Size of Non-resident Name Table
@@ -212,7 +221,6 @@ typedef struct _LXHDRINFO
     uint32_t restabrecs;           // keep track of num res tab records - easier for me
     uint32_t nrestabsize;          // non res tab size
     struct RESTABLE *restable;     // processed res/non-res linked list
-
 
     // Resident and Non-Resident Name Tables
     char desc1[256]; // you know
