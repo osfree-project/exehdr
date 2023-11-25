@@ -168,9 +168,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
     // calculate Object Page Table size after Resources and Resident
     if (lxhdrinfo->rsrccnt)
-        lxhdrinfo->objmapsize = lxhdrinfo->rsrctab - lxhdrinfo->objmap;
+        lxhdrinfo->objmapsize =
+            lxhdrinfo->rsrctab - lxhdrinfo->objmap;
     else
-        lxhdrinfo->objmapsize = lxhdrinfo->restab - lxhdrinfo->objmap;
+        lxhdrinfo->objmapsize =
+            lxhdrinfo->restab - lxhdrinfo->objmap;
 
     lxhdrinfo->enttab = lxinfo->e32_enttab; // Offset of Entry Table
     lxhdrinfo->entrytabpos =
@@ -179,7 +181,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // if there is a table set position variable to real offset
     lxhdrinfo->pagesum = lxinfo->e32_pagesum; // Offset of Per-Page Checksum Table
     if (lxhdrinfo->pagesum)                   // actual position
-        lxhdrinfo->pagesumpos = lxhdrinfo->pagesum + lxhdrinfo->exthdroffset;
+        lxhdrinfo->pagesumpos =
+            lxhdrinfo->pagesum + lxhdrinfo->exthdroffset;
     else
         lxhdrinfo->pagesumpos = lxhdrinfo->pagesum;
 
@@ -191,7 +194,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
             lxhdrinfo->dirtab + lxhdrinfo->exthdroffset; // Directive Table actual offset
         // using lxinfo->e32_fpagetab here just to keep things in order
         // not define till a couple lines from here
-        lxhdrinfo->dirsize = lxinfo->e32_fpagetab - lxhdrinfo->dirtab;
+        lxhdrinfo->dirsize =
+            lxinfo->e32_fpagetab - lxhdrinfo->dirtab;
     }
     else
     {
@@ -206,13 +210,17 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
     // Fixup Page Table offset, actual position, and size
     lxhdrinfo->fpagetab = lxinfo->e32_fpagetab;
-    lxhdrinfo->fpagetabpos = lxhdrinfo->fpagetab + lxhdrinfo->exthdroffset;
-    lxhdrinfo->fpagetabsize = lxinfo->e32_frectab - lxhdrinfo->fpagetab;
+    lxhdrinfo->fpagetabpos =
+        lxhdrinfo->fpagetab + lxhdrinfo->exthdroffset;
+    lxhdrinfo->fpagetabsize =
+        lxinfo->e32_frectab - lxhdrinfo->fpagetab;
 
     // Fixup Record Table offset, actual position, and size
     lxhdrinfo->frectab = lxinfo->e32_frectab;
-    lxhdrinfo->frectabpos = lxhdrinfo->frectab + lxhdrinfo->exthdroffset;
-    lxhdrinfo->frectabsize = lxinfo->e32_impmod - lxhdrinfo->frectab;
+    lxhdrinfo->frectabpos =
+        lxhdrinfo->frectab + lxhdrinfo->exthdroffset;
+    lxhdrinfo->frectabsize =
+        lxinfo->e32_impmod - lxhdrinfo->frectab;
 
     // Import Module Name Table
     lxhdrinfo->impmod = lxinfo->e32_impmod;       // Offset
@@ -225,7 +233,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // EXE header. The import procedure name table is followed by the data
     // pages section.
     lxhdrinfo->impproc = lxinfo->e32_impproc;
-    lxhdrinfo->impprocpos = lxhdrinfo->impproc + lxhdrinfo->exthdroffset;
+    lxhdrinfo->impprocpos =
+        lxhdrinfo->impproc + lxhdrinfo->exthdroffset;
     lxhdrinfo->impprocsize =
         (lxhdrinfo->fixupsize + lxhdrinfo->fpagetab) - lxhdrinfo->impproc;
 
