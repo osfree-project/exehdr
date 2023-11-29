@@ -1,0 +1,85 @@
+
+Operating System/2 Executable File Header Utility (EXEHDR) Clone
+Version 1.00  Michael Greene <mikeos2@gmail.com>
+Compiled with Open Watcom 2.0  Nov 25 2023
+
+0x00010c     0x00010c     0x00018c
+1    00000000     0x000068     00000000
+2    0x000068     0x001000     00000000
+3    0x001068     0x001000     00000000
+4    0x002068     0x001000     00000000
+5    0x003068     0x001000     00000000
+6    0x004068     0x001000     00000000
+7    0x005068     0x001000     00000000
+8    0x006068     0x001000     00000000
+9    0x007068     0x001000     00000000
+10    0x008068     0x00023c     00000000
+11    0x0082a4     0x001000     00000000
+12    0x0092a4     0x001000     00000000
+13    0x00a2a4     0x000666     00000000
+Module:                         exehdr
+Header type:                    LX header with DOS stub (MZ)
+Description:                    Operating System/2 EXE File Header Utility Clone
+Executable format level:        0
+CPU Type:                       Intel 80386 or upwardly compatibile
+Operating System:               Operating Sysytem/2
+
+Module type: (0)                Program module (EXE)
+PM Type:                        Compatible with PM windowing
+Number of memory pages:         0x00000d (13)
+Initial CS:EIP:                 object 2  offset 0x00499a
+Initial SS:ESP:                 object 3  offset 0x0148c0
+Automatic data object:          3 (3)
+Stack allocation:               0x012000 (73728) bytes
+Word Order:                     Little Endian
+Byte Order:                     Little Endian
+Memory page size:               0x001000 (4096) bytes
+Page shift alignment:           00000000 (0)
+Number preload instance pages:  00000000 (0)
+Number demand instance pages:   00000000 (0)
+LX header offset from start     0x000080 (128)
+
+-- Loader Section --
+Loader section size:            0x0000bb (187) Loader size matches
+Loader section checksum:        No checksum
+Object Table:                   0x000144 (0x0000c4) length 0x000048 (72)
+Object Table Entries:           0x000003 (3)
+Object Page Table:              0x00018c (0x00010c) length 0x000068 (104)
+Object Page Table Entries:      0x00000d (13)
+Resource Table:                 0x0001f4 (0x000174) length 00000000 (0)
+Resource Table Entries:         00000000 (0)  ** No resource table.
+Resident Names Table:           0x0001f4 (0x000174) length 0x00000a (10)
+Resident Table Entries          00000000 (0) (mod name not included)
+Entry Table:                    0x0001fe (0x00017e) length 0x000001 (1)
+Module Directives Table:        00000000 (00000000) length 00000000 (0)
+Module Directives Entries:      00000000 (0)  ** No directives table.
+Per-Page Checksum Table:        00000000 (00000000) length 00000000 (0)
+
+-- Fixup Section --
+Fixup section size:             0x0001e3 (483) Fixup size matches
+Fixup section checksum:         No checksum
+Offset of Fixup Page Table:     0x0001ff (0x00017f) length 0x000038 (56)
+Offset of Fixup Record Table:   0x000237 (0x0001b7) length 0x000187 (391)
+Imported Modules Name Table:    0x0003be (0x00033e) length 0x000023 (35)
+Imported Modules:               0x000005 (5)
+  1 - DOSCALLS
+  2 - NLS
+  3 - KBDCALLS
+  4 - VIOCALLS
+  5 - MSG
+Import Procedure Name Table:    0x0003e1 (0x000361) length 0x000001 (1)
+
+-- Data Section --
+Data Pages:                     0x0003e4 (996)
+Iterated Pages:                 00000000 (0)
+Number of preload pages:        00000000 (0)
+Non-resident Names Table:       0x00acee (0x00acee) length 0x000034 (52)
+Non-resident Names checksum:    No checksum
+
+-- Debug Section --
+*Debug Information:             00000000 length 00000000 (0)
+
+Reserved words:
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+Done

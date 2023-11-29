@@ -382,14 +382,13 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     {
         lxhdrinfo->objpagrec = calloc(sizeof(struct LXOBJPAGE), sizeof(uint8_t));
 
-        printf("%#08lx     %#08lx     %#08lx\n",
-               lxhdrinfo->objmap, lxinfo->e32_objmap, lxhdrinfo->objmappos);
         // seek to start of objects
         fseek(fp, lxhdrinfo->objmappos, SEEK_SET);
 
         struct LXOBJPAGE *tmpmaprec = lxhdrinfo->objpagrec;
 
         struct o32_map tmpmap = {0};
+        lxhdrinfo->objmapcnt = 0;
 
         for (int i = 0; i < lxhdrinfo->objmapcnt; i++)
         {
@@ -402,15 +401,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
             tmpmaprec->o32_pagesize = tmpmap.o32_pagesize;
             tmpmaprec->o32_pageflags = tmpmap.o32_pageflags;
 
-            printf("%d    %#08lx     %#08lx     %#08lx\n",
-                   (i + 1),
-                   tmpmap.o32_pagedataoffset,
-                   tmpmap.o32_pagesize,
-                   tmpmap.o32_pageflags);
-
             // get next object mem block and set tmp ptr to block
             tmpmaprec->nextobjpage = calloc(sizeof(struct LXOBJPAGE), sizeof(uint8_t));
             tmpmaprec = tmpmaprec->nextobjpage;
+
+            lxhdrinfo->objmapcnt += 1;
         }
 
         // set last pointer to NULL (end), should already be NULL since using calloc

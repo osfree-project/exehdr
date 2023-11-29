@@ -307,7 +307,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("Resident Names Table:           %#08lx (%#08lx) length %#08lx (%lu)\n",
                lxhdrinfo->residentpos, lxhdrinfo->restab,
                lxhdrinfo->ressize, lxhdrinfo->ressize);
-        printf("Resident Table Entries          %#08lx (%lu) (mod name not included)\n",
+        printf("Resident Table Entries          %#08lx (%lu) (module name not included)\n",
                lxhdrinfo->restabcount, lxhdrinfo->restabcount);
 
         printf("Entry Table:                    %#08lx (%#08lx) length %#08lx (%lu)\n",
@@ -417,7 +417,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("\n");
     }
 
-    if (!exehdrinfo->verbose & lxhdrinfo->objcnt != 0)
+    if (lxhdrinfo->objcnt != 0)
     {
         struct LXOBJECTS *tmpobject = lxhdrinfo->objrec;
 

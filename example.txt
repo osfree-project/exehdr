@@ -1,0 +1,247 @@
+
+LX/2 Dump V1.03 - OS/2 LX (Linear Executable) Dump Facility
+Copyright (C) by Roman Stangl, 1999 (Roman_Stangl@at.ibm.com)
+                 http://www.geocitis.com/SiliconValley/Pines/7885/
+
+
+Starting analysis of exehdr.exe
+
+Magic[2]    : LX
+Byte order  : 0 (Little endian)
+Word order  : 0 (Little endian)
+Exe level   : 0 
+CPU         : 2 (386+)
+OS          : 1 
+Version     : 00000000
+Module Flags: 00000200
+                           Global Termination
+                           PM
+                           Windowcompat
+                           Global Initialization
+Intial CS:EIP            : Object 2 Offset 000200D5
+Inital SS:ESP            : Object 3 Offset 000148C0
+Number of mem. pages     : 13 (0000000D)
+Mem page size            : 4096 bytes
+Mem page shift           : 0 (Object Page Table entry left shift)
+Loader size              : 187 (000000BB) (Resident Tables size)
+Loader checksum          : 0
+
+-> Fixup section, see below
+Fixup total size         : 000001E3 (Fixup Page, Fixup Record, Import Module
+                                     Name, Import Procedure Name Tables)
+Fixup checksum           : 00000000
+Fixup Page Table         : 000001FF
+Fixup Record Table       : 00000237
+
+-> Object section, see below
+Object Table offset      : 00000144
+Object Table count       : 3
+Object Page Table offset : 0000018C
+Obj. iterated. pages off.: 00000000
+
+-> Resource section
+Resource Table offset    : 000001F4
+Resource Table count     : 0
+
+-> Import section, see below
+Module directive tbl off.: 00000000
+Module directive tbl cnt.: 0
+Import module name Table : 000003BE length 00000023
+Import count             : 5
+Import procname offset   : 000003E1
+
+-> Resident/Nonresident (Export Table) section, see below
+Resident Table offset    : 000001F4
+Entry Table offset       : 000001FE
+Non-resident offset      : 0000ACEE
+Non-resident size        : 52 (00000034) bytes
+Non-resident chksum      : 00000000
+
+-> Loader section
+Data page offset         : 000003E4
+Preload pages            : 0
+Per-page chksum tbl. off.: 00000000
+Autodata object          : 3 (n/a for LX)
+Debug offset             : 00000000
+Debug size               : 0 (00000000)
+Instance Preload pages   : 0
+Instance Demandload pages: 0
+Heap size                : 0
+Stack size               : 73728
+
+
+Dumping Object Table:
+Obj. Rel.Base Codesize Flags    Tableidx Tablesize
+0001 00010000 00000068 00001005 00000001 00000001
+                                                  Readable
+                                                  Executable
+                                                  NonResource
+                                                  NonDiscardable
+                                                  NonShared
+                                                  Loadoncall Pages
+                                                  Valid  Pages
+                                                  Swappable
+                                                  16:16 Alias
+                                                  16-bit Descriptor
+                                                  NonConforming
+                                                  NonIOPL
+	Page Tables:
+	Tableidx Offset   Physical Size Flags
+	00000001 00000000 000003E4 0068 Valid
+
+Obj. Rel.Base Codesize Flags    Tableidx Tablesize
+0002 00020000 0000823C 00002005 00000002 00000009
+                                                  Readable
+                                                  Executable
+                                                  NonResource
+                                                  NonDiscardable
+                                                  NonShared
+                                                  Loadoncall Pages
+                                                  Valid  Pages
+                                                  Swappable
+                                                  32-bit Big Descriptor
+                                                  NonConforming
+                                                  NonIOPL
+	Page Tables:
+	Tableidx Offset   Physical Size Flags
+	00000001 00000068 0000044C 1000 Valid
+	00000002 00001068 0000144C 1000 Valid
+	00000003 00002068 0000244C 1000 Valid
+	00000004 00003068 0000344C 1000 Valid
+	00000005 00004068 0000444C 1000 Valid
+	00000006 00005068 0000544C 1000 Valid
+	00000007 00006068 0000644C 1000 Valid
+	00000008 00007068 0000744C 1000 Valid
+	00000009 00008068 0000844C 023C Valid
+
+Obj. Rel.Base Codesize Flags    Tableidx Tablesize
+0003 00030000 000148C0 00002003 0000000B 00000003
+                                                  Readable
+                                                  Writeable
+                                                  NonResource
+                                                  NonDiscardable
+                                                  NonShared
+                                                  Loadoncall Pages
+                                                  Valid  Pages
+                                                  Swappable
+                                                  32-bit Big Descriptor
+                                                  NonConforming
+                                                  NonIOPL
+	Page Tables:
+	Tableidx Offset   Physical Size Flags
+	00000001 000082A4 00008688 1000 Valid
+	00000002 000092A4 00009688 1000 Valid
+	00000003 0000A2A4 0000A688 0666 Valid
+
+
+Dumping Resource Table:
+	Empty
+
+Dumping Import modules:
+	DOSCALLS
+	NLS
+	KBDCALLS
+	VIOCALLS
+	MSG
+
+Dumping Import procedures:
+
+Dumping Resident Name Table:
+	Ordinal Object  Offset    Name
+	   0                      exehdr
+
+Dumping NonResident Name Table:
+	Ordinal Object  Offset    Name
+	   0                      Operating System/2 EXE File Header Utility Clone
+
+Dumping Entry Table:
+	Type:         Target:
+
+Dumping Fixup Page Table:
+	Page Fixup Record Offset  File Offset
+	   1 00000000             00000237
+	   2 0000002A             00000261
+	   3 0000002A             00000261
+	   4 0000002A             00000261
+	   5 0000002A             00000261
+	   6 00000030             00000267
+	   7 0000003D             00000274
+	   8 00000060             00000297
+	   9 00000089             000002C0
+	   A 00000157             0000038E
+	   B 00000187             000003BE
+	   C 00000187             000003BE
+	   D 00000187             000003BE
+
+Dumping Fixup Record Table:
+
+Page  1 Target Flags:      Src.Flags:
+	Internal Fixup     16:32  Ptr. 000B Obj:  2 Off. 7EB5
+	Internal Fixup     16:32  Ptr. 001C Obj:  2 Off. 7FDF
+	Internal Fixup     16:32  Ptr. 002E Obj:  2 Off. 7F53
+	Internal Fixup     16:32  Ptr. 003F Obj:  2 Off. 7F03
+	Internal Fixup     16:32  Ptr. 0050 Obj:  2 Off. 8032
+	Internal Fixup     16:32  Ptr. 0062 Obj:  2 Off. 7F9F
+
+Page  5 Target Flags:      Src.Flags:
+	Import by ordinal  Rel Off(32) DOSCALLS. 223 0E02 (Off.)
+
+Page  6 Target Flags:      Src.Flags:
+	Import by ordinal  Rel Off(32) DOSCALLS. 348 0D3C (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 234 0DA4 (Off.)
+
+Page  7 Target Flags:      Src.Flags:
+	Import by ordinal  Rel Off(32) DOSCALLS. 273 01CE (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 257 01E7 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 281 05EB (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 256 09CB (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 257 09F8 (Off.)
+
+Page  8 Target Flags:      Src.Flags:
+	Import by ordinal  Rel Off(32) DOSCALLS. 319 0E92 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 321 0EB8 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 321 0EE5 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 321 0F01 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 321 0F3E (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 224 0FB1 (Off.)
+
+Page  9 Target Flags:      Src.Flags:
+	Import by ordinal  Rel Off(32) DOSCALLS. 382 00F5 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 299 0290 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 299 0389 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 304 03AD (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 254 0505 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 256 055E (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 282 0572 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 282 064C (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 282 0667 (Off.)
+	Import by ordinal  Rel Off(32) NLS     .   6 0975 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 291 09A1 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 382 0ABC (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 304 0B74 (Off.)
+	Import by ordinal  16:16  Ptr. KBDCALLS.   4 0C70 (Off.)
+	Import by ordinal  16:16  Ptr. VIOCALLS.  19 0D08 (Off.)
+	Internal Fixup     16:16  Ptr. 0EB1 Obj:  1 Off. 0000
+	Internal Fixup     16:16  Ptr. 0EFF Obj:  1 Off. 0034
+	Internal Fixup     16:16  Ptr. 0F4F Obj:  1 Off. 0022
+	Internal Fixup     16:16  Ptr. 0F9B Obj:  1 Off. 0056
+	Internal Fixup     16:16  Ptr. 0FDB Obj:  1 Off. 0011
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0EA2 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0ED4 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0EF0 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0F39 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0F44 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0F69 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0F85 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0F90 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0FCC (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 426 0FF3 (Off.)
+
+Page  A Target Flags:      Src.Flags:
+	Internal Fixup     16:16  Ptr. 002E Obj:  1 Off. 0045
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 0003 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 001F (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 426 0046 (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 425 004F (Off.)
+	Import by ordinal  Rel Off(32) DOSCALLS. 426 0058 (Off.)
+	Import by ordinal  Rel Off(32) MSG     .   6 0233 (Off.)
