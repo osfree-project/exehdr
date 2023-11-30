@@ -560,11 +560,11 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         // dump obj page
         struct LXOBJPAGE *objpaglist = lxhdrinfo->objpagrec;
-
-        printf(" map    physical page    flags\n");
+printf("Count %lu\n", lxhdrinfo->objmapcnt);
+        printf("\n map    physical page    flags\n");
         printf("entry    page @  size\n");
 
-        while (objpaglist != NULL)
+        for (int i = 0; i < lxhdrinfo->objmapcnt; i++)
         {
             printf(" %d     %#08lx   %#08lx  %#08lx\n",
                    objpaglist->o32_objpageindex,
