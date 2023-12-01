@@ -193,7 +193,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         lxhdrinfo->dirpos =
             lxhdrinfo->dirtab + lxhdrinfo->exthdroffset; // Directive Table actual offset
         // using lxinfo->e32_fpagetab here just to keep things in order
-        // not define till a couple lines from here
+        // not defined till a couple lines from here
         lxhdrinfo->dirsize =
             lxinfo->e32_fpagetab - lxhdrinfo->dirtab;
     }

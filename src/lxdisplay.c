@@ -572,12 +572,14 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                    indent_space,
                    objpaglist->o32_objpageindex,
                    objpaglist->o32_pagedataoffset,
-                   0,
+                   lxhdrinfo->frectabpos + objpaglist->o32_pagedataoffset,
                    objpaglist->o32_pagesize,
                    objpaglist->o32_pageflags);
 
             objpaglist = objpaglist->nextobjpage;
         }
+
+        printf("Diff: %lu\n", lxhdrinfo->frectab - lxhdrinfo->fpagetab);
 
     } // end object
 
