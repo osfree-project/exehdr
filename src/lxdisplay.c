@@ -561,14 +561,18 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         // dump obj page
         struct LXOBJPAGE *objpaglist = lxhdrinfo->objpagrec;
 
-        printf("\n map    physical page    flags\n");
-        printf("entry    page @  size\n");
+        char *indent_space = "          ";
+        printf("\n");
+        printf("%s  map                physical    page\n", indent_space);
+        printf("%s entry     offset     page @     size     flags\n", indent_space);
 
         for (int i = 0; i < lxhdrinfo->objmapcnt; i++)
         {
-            printf(" %d     %#08lx   %#08lx  %#08lx\n",
+            printf("%s %04d     %#08lx   %#08lx  %#08lx  %#08lx\n",
+                   indent_space,
                    objpaglist->o32_objpageindex,
                    objpaglist->o32_pagedataoffset,
+                   0,
                    objpaglist->o32_pagesize,
                    objpaglist->o32_pageflags);
 
