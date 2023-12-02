@@ -182,19 +182,19 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         }
     }
 
-    printf("Number of memory pages:         %#08lx (%lu)\n",
+    printf("Number of memory pages:         %#08lX (%lu)\n",
            lxhdrinfo->mpages, lxhdrinfo->mpages);
-    printf("Initial CS:EIP:                 object %d  offset %#08lx\n",
+    printf("Initial CS:EIP:                 object %d  offset %#08lX\n",
            lxinfo->e32_startobj, lxinfo->e32_eip);
-    printf("Initial SS:ESP:                 object %d  offset %#08lx\n",
+    printf("Initial SS:ESP:                 object %d  offset %#08lX\n",
            lxinfo->e32_stackobj, lxinfo->e32_esp);
     printf("Automatic data object:          %x (%lu)\n",
            lxhdrinfo->autodata, lxhdrinfo->autodata);
     if (lxinfo->e32_heapsize)
-        printf("Extra heap allocation:          %#08lx (%lu) bytes\n",
+        printf("Extra heap allocation:          %#08lX (%lu) bytes\n",
                lxhdrinfo->heapsize, lxhdrinfo->heapsize);
     if (lxinfo->e32_stacksize)
-        printf("Stack allocation:               %#08lx (%lu) bytes\n",
+        printf("Stack allocation:               %#08lX (%lu) bytes\n",
                lxhdrinfo->stacksize, lxhdrinfo->stacksize);
 
     // verbose output
@@ -226,15 +226,15 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             break;
         }
 
-        printf("Memory page size:               %#08lx (%lu) bytes\n",
+        printf("Memory page size:               %#08lX (%lu) bytes\n",
                lxhdrinfo->pagesize, lxhdrinfo->pagesize);
-        printf("Page shift alignment:           %#08lx (%lu)\n",
+        printf("Page shift alignment:           %#08lX (%lu)\n",
                lxhdrinfo->pageshift, lxhdrinfo->pageshift);
-        printf("Number preload instance pages:  %#08lx (%lu)\n",
+        printf("Number preload instance pages:  %#08lX (%lu)\n",
                lxhdrinfo->instpreload, lxhdrinfo->instpreload);
-        printf("Number demand instance pages:   %#08lx (%lu)\n",
+        printf("Number demand instance pages:   %#08lX (%lu)\n",
                lxhdrinfo->instdemand, lxhdrinfo->instdemand);
-        printf("LX header offset from start     %#08lx (%lu)\n\n",
+        printf("LX header offset from start     %#08lX (%lu)\n\n",
                lxhdrinfo->exthdroffset, lxhdrinfo->exthdroffset);
 
         uint32_t ldrcalc = lxhdrinfo->objtabsize + lxhdrinfo->objmapsize +
@@ -260,7 +260,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         // files I have scanned
         printf("-- Loader Section --\n");
 
-        printf("Loader section size:            %#08lx (%lu) ",
+        printf("Loader section size:            %#08lX (%lu) ",
                lxhdrinfo->ldrsize, lxhdrinfo->ldrsize);
         if (((lxhdrinfo->fpagetab - lxhdrinfo->objtab) - lxhdrinfo->ldrsize) == 0 &
             ldrcalc == lxhdrinfo->ldrsize)
@@ -268,7 +268,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         else
         {
             printf("!!!!! Loader size *mis-match* !!!!!\n");
-            printf("!!!! ldrsize: %#08lx  offset: %#08lx  calc: %#08lx\n",
+            printf("!!!! ldrsize: %#08lX  offset: %#08lX  calc: %#08lX\n",
                    lxhdrinfo->ldrsize,
                    (lxhdrinfo->fpagetab - lxhdrinfo->objtab),
                    ldrcalc);
@@ -278,53 +278,53 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         printf("Loader section checksum:        ");
         if (lxhdrinfo->ldrsum)
-            printf("%#010lx\n", lxhdrinfo->ldrsum);
+            printf("%#010lX\n", lxhdrinfo->ldrsum);
         else
             printf("No checksum\n");
 
-        printf("Object Table:                   %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Object Table:                   %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->objtabpos, lxhdrinfo->objtab, lxhdrinfo->objtabsize, lxhdrinfo->objtabsize);
-        printf("Object Table Entries:           %#08lx (%lu)\n",
+        printf("Object Table Entries:           %#08lX (%lu)\n",
                lxhdrinfo->objcnt, lxhdrinfo->objcnt);
 
-        printf("Object Page Table:              %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Object Page Table:              %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->objmappos, lxhdrinfo->objmap,
                lxhdrinfo->objmapcnt * sizeof(struct o32_map),
                lxhdrinfo->objmapcnt * sizeof(struct o32_map));
-        printf("Object Page Table Entries:      %#08lx (%lu)\n",
+        printf("Object Page Table Entries:      %#08lX (%lu)\n",
                lxhdrinfo->objmapcnt, lxhdrinfo->objmapcnt);
 
-        printf("Resource Table:                 %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Resource Table:                 %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->rsrcpos, lxhdrinfo->rsrctab,
                lxhdrinfo->rsrcsize, lxhdrinfo->rsrcsize);
-        printf("Resource Table Entries:         %#08lx (%lu)  ",
+        printf("Resource Table Entries:         %#08lX (%lu)  ",
                lxhdrinfo->rsrccnt, lxhdrinfo->rsrccnt);
         if (!lxhdrinfo->rsrccnt)
             printf("** No resource table.\n");
         else
             printf("\n");
 
-        printf("Resident Names Table:           %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Resident Names Table:           %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->residentpos, lxhdrinfo->restab,
                lxhdrinfo->ressize, lxhdrinfo->ressize);
-        printf("Resident Table Entries          %#08lx (%lu) (module name not included)\n",
+        printf("Resident Table Entries          %#08lX (%lu) (module name not included)\n",
                lxhdrinfo->restabcount, lxhdrinfo->restabcount);
 
-        printf("Entry Table:                    %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Entry Table:                    %#08lX (%#08lX) length %#08lX (%lu)\n",
                (lxhdrinfo->enttab ? lxhdrinfo->entrytabpos : lxhdrinfo->enttab),
                lxhdrinfo->enttab, lxhdrinfo->entsize, lxhdrinfo->entsize);
 
-        printf("Module Directives Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Module Directives Table:        %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->dirpos, lxhdrinfo->dirtab,
                lxhdrinfo->dirsize, lxhdrinfo->dirsize);
-        printf("Module Directives Entries:      %#08lx (%lu)  ",
+        printf("Module Directives Entries:      %#08lX (%lu)  ",
                lxhdrinfo->dircnt, lxhdrinfo->dircnt);
         if (!lxhdrinfo->dircnt)
             printf("** No directives table.\n");
         else
             printf("\n");
 
-        printf("Per-Page Checksum Table:        %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Per-Page Checksum Table:        %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->pagesumpos, lxhdrinfo->pagesum, 0, 0);
 
         printf("\n");
@@ -341,36 +341,36 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         // Import Procedure Name Table
         printf("-- Fixup Section --\n");
 
-        printf("Fixup section size:             %#08lx (%lu) ",
+        printf("Fixup section size:             %#08lX (%lu) ",
                lxhdrinfo->fixupsize, lxhdrinfo->fixupsize);
         if (fixupcalc == lxhdrinfo->fixupsize)
             printf("Fixup size matches\n");
         else
         {
             printf("!!!!! Fixup size *mis-match* !!!!!\n");
-            printf("!!!! fixupsize: %#08lx  calc: %#08lx\n",
+            printf("!!!! fixupsize: %#08lX  calc: %#08lX\n",
                    lxhdrinfo->fixupsize, fixupcalc);
         }
 
         printf("Fixup section checksum:         ");
         if (lxhdrinfo->fixupsum)
-            printf("%#010lx\n", lxhdrinfo->fixupsum);
+            printf("%#010lX\n", lxhdrinfo->fixupsum);
         else
             printf("No checksum\n");
 
-        printf("Offset of Fixup Page Table:     %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Offset of Fixup Page Table:     %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->fpagetabpos, lxhdrinfo->fpagetab,
                lxhdrinfo->fpagetabsize, lxhdrinfo->fpagetabsize);
 
-        printf("Offset of Fixup Record Table:   %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Offset of Fixup Record Table:   %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->frectabpos, lxhdrinfo->frectab,
                lxhdrinfo->frectabsize, lxhdrinfo->frectabsize);
 
         // Import modules -->
-        printf("Imported Modules Name Table:    %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Imported Modules Name Table:    %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->importpos, lxhdrinfo->impmod,
                lxhdrinfo->importsize, lxhdrinfo->importsize);
-        printf("Imported Modules:               %#08lx (%lu)\n",
+        printf("Imported Modules:               %#08lX (%lu)\n",
                lxhdrinfo->impmodcnt, lxhdrinfo->impmodcnt);
 
         struct IMPORTMODS *tmpimport = lxhdrinfo->importlist;
@@ -382,38 +382,38 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         }
         // <-- end Import modules
 
-        printf("Import Procedure Name Table:    %#08lx (%#08lx) length %#08lx (%lu)\n\n",
+        printf("Import Procedure Name Table:    %#08lX (%#08lX) length %#08lX (%lu)\n\n",
                lxhdrinfo->impprocpos, lxhdrinfo->impproc,
                lxhdrinfo->impprocsize, lxhdrinfo->impprocsize);
 
         printf("-- Data Section --\n");
 
-        printf("Data Pages:                     %#08lx (%lu)\n",
+        printf("Data Pages:                     %#08lX (%lu)\n",
                lxhdrinfo->datapage, lxhdrinfo->datapage);
 
-        printf("Iterated Pages:                 %#08lx (%lu)\n",
+        printf("Iterated Pages:                 %#08lX (%lu)\n",
                lxhdrinfo->itermap, lxhdrinfo->itermap);
 
-        printf("Number of preload pages:        %#08lx (%lu)\n",
+        printf("Number of preload pages:        %#08lX (%lu)\n",
                lxhdrinfo->preload, lxhdrinfo->preload);
 
-        printf("Non-resident Names Table:       %#08lx (%#08lx) length %#08lx (%lu)\n",
+        printf("Non-resident Names Table:       %#08lX (%#08lX) length %#08lX (%lu)\n",
                lxhdrinfo->nrestab, lxhdrinfo->nrestab,
                lxhdrinfo->nrestabsize, lxhdrinfo->nrestabsize);
         printf("Non-resident Names checksum:    ");
         if (lxhdrinfo->nressum)
-            printf("%#010lx\n", lxhdrinfo->nressum);
+            printf("%#010lX\n", lxhdrinfo->nressum);
         else
             printf("No checksum\n");
         // restabcount
 
         printf("\n-- Debug Section --\n");
-        printf("*Debug Information:             %#08lx length %#08lx (%lu)\n\n",
+        printf("*Debug Information:             %#08lX length %#08lX (%lu)\n\n",
                lxhdrinfo->debuginfo, 0, 0);
 
         printf("Reserved words:\n");
         for (int x = 0; x < E32RESBYTES3; x++)
-            printf(" %#02lx", lxhdrinfo->res3[x]);
+            printf(" %#02lX", lxhdrinfo->res3[x]);
         printf("\n");
     }
 
@@ -547,13 +547,32 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             if (tmpobject->o32_flags & OBJIOPL)
                 tmpobjflag[indexobjflag++] = "IOPL";
 
-            for (int x = 0; x < indexobjflag; x++)
+            for (int i = 0; i < indexobjflag; i++)
             {
-                printf("%s", tmpobjflag[x]);
-                if (x != (indexobjflag - 1))
+                printf("%s", tmpobjflag[i]);
+                if (i != (indexobjflag - 1))
                     printf(", ");
             }
             printf("\n");
+
+            if (tmpobject->o32_mapsize != 0 & exehdrinfo->verbose)
+            {
+                char *indent_space = "          ";
+                
+                // dump obj page
+                struct LXOBJPAGE *objpaglist = lxhdrinfo->objpagrec;
+
+                printf("\n");
+                printf("%s  map                physical    page\n", indent_space);
+                printf("%s entry     offset     page @     size     flags\n", indent_space);
+
+                for (int ii = 0; ii < tmpobject->o32_mapsize; ii++)
+                {
+
+                    printf("%s %04d %d\n", indent_space, ii + 1, tmpobject->o32_mapsize);
+                }
+                printf("\n");
+            }
 
             tmpobject = tmpobject->nextobject;
         }
@@ -568,11 +587,11 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         for (int i = 0; i < lxhdrinfo->objmapcnt; i++)
         {
-            printf("%s %04d     %#08lx   %#08lx  %#08lx  %#08lx\n",
+            printf("%s %04d     %#08lX   %#08lX  %#08lX  %#08lX\n",
                    indent_space,
                    objpaglist->o32_objpageindex,
                    objpaglist->o32_pagedataoffset,
-                   lxhdrinfo->frectabpos + objpaglist->o32_pagedataoffset,
+                   objpaglist->o32_physicaladdress,
                    objpaglist->o32_pagesize,
                    objpaglist->o32_pageflags);
 
@@ -682,7 +701,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         while (entrylist != NULL)
         {
-            printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lx",
+            printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lX",
                    entrylist->ordinal,
                    entrylist->object,
                    entrylist->type,

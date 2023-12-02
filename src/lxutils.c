@@ -397,6 +397,8 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
             // setup local object page block variables
             tmpmaprec->o32_objpageindex = (i + 1);
             tmpmaprec->o32_pagedataoffset = tmpmap.o32_pagedataoffset;
+            tmpmaprec->o32_physicaladdress =
+                lxhdrinfo->datapage + (tmpmaprec->o32_pagedataoffset << lxhdrinfo->pageshift);
             tmpmaprec->o32_pagesize = tmpmap.o32_pagesize;
             tmpmaprec->o32_pageflags = tmpmap.o32_pageflags;
 

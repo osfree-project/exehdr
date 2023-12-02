@@ -94,6 +94,7 @@ struct LXOBJPAGE
 {
     uint16_t o32_objpageindex;     // record number
     uint32_t o32_pagedataoffset;   // file offset of page
+    uint32_t o32_physicaladdress;  //
     uint16_t o32_pagesize;         // # bytes of page data
     uint16_t o32_pageflags;        // Per-Page attributes
     struct LXOBJPAGE *nextobjpage; // pointer to next struct
@@ -103,7 +104,7 @@ struct bundlehdr
 {
     unsigned char b32_cnt;  /* Number of entries in this bundle */
     unsigned char b32_type; /* Bundle type */
-}; 
+};
 
 struct ENTRYLIST
 {
