@@ -1,3 +1,34 @@
+/****************************************************************************
+ *
+ *  lxmisc.h -- LX structures for exehdr
+ *
+ *  ========================================================================
+ *
+ *    Version 1.0       Michael K Greene <mikeos2@gmail.com>
+ *                      November 2023
+ *
+ *  ========================================================================
+ *
+ *  Description: Header containing LX file format structures
+ *
+ *  ========================================================================
+ *
+ *   This program is free software; you can redistribute it and/or modify
+ *   it under the terms of the GNU General Public License as published by
+ *   the Free Software Foundation; either version 2 of the License, or
+ *   (at your option) any later version.
+ *
+ *   This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU General Public License for more details.
+ *
+ *   You should have received a copy of the GNU General Public License
+ *   along with this program; if not, write to the Free Software
+ *   Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ *
+ ***************************************************************************/
+
 #ifndef LXMISC_H
 #define LXMISC_H
 
@@ -94,7 +125,7 @@ struct LXOBJPAGE
 {
     uint16_t o32_objpageindex;     // record number
     uint32_t o32_pagedataoffset;   // file offset of page
-    uint32_t o32_physicaladdress;  //
+    uint32_t o32_physicaladdress;  // 
     uint16_t o32_pagesize;         // # bytes of page data
     uint16_t o32_pageflags;        // Per-Page attributes
     struct LXOBJPAGE *nextobjpage; // pointer to next struct
@@ -132,8 +163,6 @@ struct RESTABLE
     struct ENTRYLIST *entryinfo;
 };
 
-// https://www.hackerearth.com/practice/data-structures/linked-list/singly-linked-list/tutorial/
-
 // Header of message file
 typedef struct _LXHDRINFO
 {
@@ -164,7 +193,6 @@ typedef struct _LXHDRINFO
     uint32_t esp;                  // Extended stack pointer
     uint32_t pagesize;             // .EXE page size
     uint32_t pageshift;            // Page alignment shift in .EXE
-                                   //
     uint32_t ldrsize;              // Loader section size
     uint32_t ldrsum;               // Loader section checksum
     uint32_t objtab;               // Object table offset

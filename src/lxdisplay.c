@@ -19,25 +19,6 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
 void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxinfo)
 {
-    /*
-        if (exehdrinfo->verbose)
-        {
-            printf(".EXE size (bytes)         \n");
-            printf("Magic number:             \n");
-            printf("Bytes on last page:       \n");
-            printf("Pages in file:            \n");
-            printf("Relocations:              \n");
-            printf("Paragraphs in header:     \n");
-            printf("Extra paragraphs needed:  \n");
-            printf("Extra paragraphs wanted:  \n");
-            printf("Initial stack location:   \n");
-            printf("Entry point:              \n");
-            printf("Relocation table address: \n");
-            printf("Reserved words:\n\n");
-            printf("New executable header address:  \n");
-            printf("Memory needed:            \n");
-        }
-    */
     /***********************************************************
      *
      * Non verbose display
@@ -420,6 +401,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
     if (lxhdrinfo->objcnt != 0)
     {
         struct LXOBJECTS *tmpobject = lxhdrinfo->objrec;
+        struct LXOBJPAGE *objpaglist = lxhdrinfo->objpagrec;
 
         printf("\nno.  virtual  virtual  map      map      flags\n");
         printf("     address  size     index    size\n");
@@ -558,9 +540,6 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             if (tmpobject->o32_mapsize != 0 & exehdrinfo->verbose)
             {
                 char *indent_space = "          ";
-                
-                // dump obj page
-                struct LXOBJPAGE *objpaglist = lxhdrinfo->objpagrec;
 
                 printf("\n");
                 printf("%s  map                physical    page\n", indent_space);
@@ -569,44 +548,30 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                 for (int ii = 0; ii < tmpobject->o32_mapsize; ii++)
                 {
 
-                    printf("%s %04d %d\n", indent_space, ii + 1, tmpobject->o32_mapsize);
+                    // printf("%s %04d %d\n", indent_space, ii + 1, tmpobject->o32_mapsize);
+
+                    printf("%s %04d     %#08lX   %#08lX  %#08lX  %#08lX\n",
+                           indent_space,
+                           ii + 1,
+                           objpaglist->o32_pagedataoffset,
+                           objpaglist->o32_physicaladdress,
+                           objpaglist->o32_pagesize,
+                           objpaglist->o32_pageflags);
+
+                    objpaglist = objpaglist->nextobjpage;
                 }
                 printf("\n");
             }
 
             tmpobject = tmpobject->nextobject;
         }
-
-        // dump obj page
-        struct LXOBJPAGE *objpaglist = lxhdrinfo->objpagrec;
-
-        char *indent_space = "          ";
-        printf("\n");
-        printf("%s  map                physical    page\n", indent_space);
-        printf("%s entry     offset     page @     size     flags\n", indent_space);
-
-        for (int i = 0; i < lxhdrinfo->objmapcnt; i++)
-        {
-            printf("%s %04d     %#08lX   %#08lX  %#08lX  %#08lX\n",
-                   indent_space,
-                   objpaglist->o32_objpageindex,
-                   objpaglist->o32_pagedataoffset,
-                   objpaglist->o32_physicaladdress,
-                   objpaglist->o32_pagesize,
-                   objpaglist->o32_pageflags);
-
-            objpaglist = objpaglist->nextobjpage;
-        }
-
-        printf("Diff: %lu\n", lxhdrinfo->frectab - lxhdrinfo->fpagetab);
-
     } // end object
 
     // just sum res and non-res entries
     int restotal = lxhdrinfo->restabcount + lxhdrinfo->nrestabcount;
 
     // remove verbose at final
-    if (!exehdrinfo->verbose & restotal > 0)
+    if (restotal > 0)
     {
         struct RESTABLE *tmpobject = lxhdrinfo->restable;
 
@@ -695,25 +660,5 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             tmpobject = tmpobject->nextrestab;
         }
     }
-
-    /*
-        struct ENTRYLIST *entrylist = lxhdrinfo->entrylist;
-
-        while (entrylist != NULL)
-        {
-            printf("ord: %d  obj: %d  type: %d  flags: %d  off: %#08lX",
-                   entrylist->ordinal,
-                   entrylist->object,
-                   entrylist->type,
-                   entrylist->flags,
-                   entrylist->offset);
-            if (entrylist->type == ENTRYFWD)
-                printf("  FW: %d\n", entrylist->fwmodord);
-            else
-                printf("\n");
-
-            entrylist = entrylist->nextentry;
-        }
-    */
     return;
 }
