@@ -486,6 +486,11 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             else if (exehdrinfo->verbose)
                 tmpobjflag[indexobjflag++] = "VALID";
 
+            uint32_t objtypeflg = (tmpobject->o32_flags & OBJTYPEMASK);
+            // printf("\nQQQQ:  %X   %X   %X\n", tmpobject->o32_flags, objtypeflg, OBJTYPEMASK);
+            if (objtypeflg)
+                printf("\nBingo !!!  %X\n", objtypeflg);
+
             /* This is a bit confusing but here is what I gathered from the IBM header:
              *
              * OBJTYPEMASK is the Object type mask 11100000000
@@ -509,33 +514,33 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
              * OBJDYNAMIC       Object is permanent and long locable
              * LNKNONPERM       Object is nonpermanent - should be
              */
-/*
-            uint32_t objtypeflg = (tmpobject->o32_flags & OBJTYPEMASK);
+            /*
+                        uint32_t objtypeflg = (tmpobject->o32_flags & OBJTYPEMASK);
 
-            printf("\nZOBJTYPE:  %04X", objtypeflg);
+                        printf("\nZOBJTYPE:  %04X", objtypeflg);
 
-            switch (objtypeflg)
-            {
-            case OBJNONPERM:
-                printf("OBJNONPERM\n");
-                break;
-            case OBJPERM:
-                printf("OBJPERM\n");
-                break;
-            case OBJRESIDENT:
-                printf("OBJRESIDENT\n");
-                break;
-            case OBJCONTIG:
-                printf("OBJCONTIG\n");
-                break;
-            case OBJDYNAMIC:
-                printf("OBJDYNAMIC\n");
-                break;
-            case LNKNONPERM:
-                printf("LNKNONPERM\n");
-                break;
-            } // end object type
-*/
+                        switch (objtypeflg)
+                        {
+                        case OBJNONPERM:
+                            printf("OBJNONPERM\n");
+                            break;
+                        case OBJPERM:
+                            printf("OBJPERM\n");
+                            break;
+                        case OBJRESIDENT:
+                            printf("OBJRESIDENT\n");
+                            break;
+                        case OBJCONTIG:
+                            printf("OBJCONTIG\n");
+                            break;
+                        case OBJDYNAMIC:
+                            printf("OBJDYNAMIC\n");
+                            break;
+                        case LNKNONPERM:
+                            printf("LNKNONPERM\n");
+                            break;
+                        } // end object type
+            */
             // yeah - wonder what this is for - probably never used now
             if (tmpobject->o32_flags & OBJMICRO)
                 tmpobjflag[indexobjflag++] = "MICROKERNEL";
@@ -574,13 +579,26 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             if (tmpobject->o32_flags & OBJDYNAMIC)
                 tmpobjflag[indexobjflag++] = "DYNAMIC (VDD/PDD)";
 
-            int tmpcount = indexobjflag % 3;
-            printf("\nzip:  %d  %d  %d\n", indexobjflag, indexobjflag/3, tmpcount);
+            int tmpfiller = 0;
             
+            if (indexobjflag / 3) {
+                for (int x = 0; x < (indexobjflag - (indexobjflag / 3)); x++)
+                    tmpfiller++;
+                    tmpobjflag[indexobjflag++] = "";
+            }
+
+            /*int major_count_obj_flags = indexobjflag / 3;
+            int mod_count_obj_flags = indexobjflag % 3;
+
+            if (mod_count_obj_flags)
+                major_count_obj_flags += 1;
+
+            printf("\nzip:  %d  %d  %d\n", indexobjflag, major_count_obj_flags, mod_count_obj_flags);*/
+
             for (int i = 0; i < indexobjflag; i++)
             {
                 printf("%s", tmpobjflag[i]);
-                if (i != (indexobjflag - 1))
+                if (i != (indexobjflag - 1) & tmpobjflag[i] != "" & tmpobjflag[i-1] != "")
                     printf(", ");
             }
             printf("\n");
