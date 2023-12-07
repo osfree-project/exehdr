@@ -34,6 +34,23 @@
 
 #include <stdlib.h>
 
+// So I guess there is a conflict between flag names between 286 version
+// and non-exe defines, so just in case make both available
+#ifndef OBJEXEC
+#define OBJDISCARD       0x0010L            /* Object is Discardable */
+#define OBJSHARED        0x0020L            /* Object is Shared */
+#define OBJPRELOAD       0x0040L            /* Object has preload pages  */
+#define OBJEXEC          0x0004L            /* Executable Object */
+#define OBJCONFORM       0x4000L            /* Object is conforming for code (80x86 specific)  */
+#else
+#define NSDISCARD       0x0010L             /* Object is Discardable */
+#define NSMOVE          NSDISCARD           /* Moveable object is for sure Discardable */
+#define NSSHARED        0x0020L             /* Object is Shared */
+#define NSPRELOAD       0x0040L             /* Object has preload pages  */
+#define NSEXRD          0x0004L             /* Executable Object */
+#define NSCONFORM       0x4000L             /* Object is conforming for code (80x86 specific)  */
+#endif
+
 /*
  *  Format of E32_MFLAGS(x):
  *

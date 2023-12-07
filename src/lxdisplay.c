@@ -443,11 +443,15 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
              *   +-------------------------------------- Object I/O privilege level (80x86 specific)
              */
 
+            // The following labels are from the IBM LX docs, original exehdr output,
+            // and Stangl Roman's LX2Dump.c
+
             uint8_t indexobjflag = 0;
 
             char *tmpobjflag[15];
 
-            if (tmpobject->o32_flags & NSEXRD)
+            // EXECUTABLE, READABLE, and WRITEABLE are yes/no
+            if (tmpobject->o32_flags & (NSEXRD | OBJEXEC))
                 tmpobjflag[indexobjflag++] = "EXECUTABLE";
 
             if (tmpobject->o32_flags & OBJREAD)
@@ -456,64 +460,83 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             if (tmpobject->o32_flags & OBJWRITE)
                 tmpobjflag[indexobjflag++] = "WRITEABLE";
 
+            // the following have short and verbose long output
             if (tmpobject->o32_flags & OBJRSRC)
                 tmpobjflag[indexobjflag++] = "RESOURCE";
+            else if (exehdrinfo->verbose)
+                tmpobjflag[indexobjflag++] = "NONRESOURCE";
 
-            if (tmpobject->o32_flags & NSDISCARD)
+            if (tmpobject->o32_flags & (NSDISCARD | NSMOVE | OBJDISCARD))
                 tmpobjflag[indexobjflag++] = "DISCARDABLE";
+            else if (exehdrinfo->verbose)
+                tmpobjflag[indexobjflag++] = "NONDISCARDABLE";
 
-            if (tmpobject->o32_flags & NSSHARED)
-                tmpobjflag[indexobjflag++] = "SHARED"; // X
+            if (tmpobject->o32_flags & (NSSHARED | OBJSHARED))
+                tmpobjflag[indexobjflag++] = "SHARED";
+            else if (exehdrinfo->verbose)
+                tmpobjflag[indexobjflag++] = "NONSHARED";
 
-            if (tmpobject->o32_flags & NSPRELOAD)
+            if (tmpobject->o32_flags & (NSPRELOAD | OBJPRELOAD))
                 tmpobjflag[indexobjflag++] = "PRELOAD";
+            else if (exehdrinfo->verbose)
+                tmpobjflag[indexobjflag++] = "LOADONCALL";
 
             if (tmpobject->o32_flags & OBJINVALID)
-                tmpobjflag[indexobjflag++] = "INVALID-PAGES";
+                tmpobjflag[indexobjflag++] = "INVALID";
+            else if (exehdrinfo->verbose)
+                tmpobjflag[indexobjflag++] = "VALID";
 
-            /** Took me a bit to figure below, know why? Because the OS/2 exehdr.exe is F'd up
+            /* This is a bit confusing but here is what I gathered from the IBM header:
              *
-             * OBJTYPE
+             * OBJTYPEMASK is the Object type mask 11100000000
              *
              * 10  9  8
-             *             OBJNONPERM     0x0000 NONPERMANENT zero in the .EXE but LINK386 uses 6
-             *        X    OBJPERM        0x0100 PERMANENT
-             *     X       OBJRESIDENT    0x0200 RESIDENT
-             *     X  X    OBJCONTIG      0x0300 CONTIGUOUS
-             *  X          OBJDYNAMIC     0x0400 DYNAMIC
+             *  X  X  X    OBJTYPEMASK
+             *                                                      IBM Docs Description
+             *             OBJNONPERM     0x0000 NONPERMANENT
+             *        X    OBJPERM        0x0100 PERMANENT -  Object is Resident (valid for VDDs, PDDs only)
+             *     X       OBJRESIDENT    0x0200 RESIDENT -   Reserved
+             *     X  X    OBJCONTIG      0x0300 CONTIGUOUS - Object is Resident & Contiguous (VDDs, PDDs only)
+             *  X          OBJDYNAMIC     0x0400 DYNAMIC -    Object is Resident & 'long-lockable' (VDDs, PDDs only)
              *  X  X       LNKNONPERM     0x0600 NONPERMANENT
+             *
+             * IBM exe386.h:
+             *
+             * OBJNONPERM       zero in the .EXE but LINK386 uses 6
+             * OBJPERM          Object is permanent and swappable
+             * OBJRESIDENT      Object is permanent and resident
+             * OBJCONTIG        Object is resident and contiguous
+             * OBJDYNAMIC       Object is permanent and long locable
+             * LNKNONPERM       Object is nonpermanent - should be
              */
-
+/*
             uint32_t objtypeflg = (tmpobject->o32_flags & OBJTYPEMASK);
+
+            printf("\nZOBJTYPE:  %04X", objtypeflg);
 
             switch (objtypeflg)
             {
             case OBJNONPERM:
-                if (exehdrinfo->verbose)
-                {
-                    tmpobjflag[indexobjflag++] = "NONPERMANENT";
-                }
+                printf("OBJNONPERM\n");
                 break;
             case OBJPERM:
-                tmpobjflag[indexobjflag++] = "PERMANENT";
+                printf("OBJPERM\n");
                 break;
             case OBJRESIDENT:
-                tmpobjflag[indexobjflag++] = "RESIDENT";
+                printf("OBJRESIDENT\n");
                 break;
             case OBJCONTIG:
-                tmpobjflag[indexobjflag++] = "CONTIGUOUS";
+                printf("OBJCONTIG\n");
                 break;
             case OBJDYNAMIC:
-                tmpobjflag[indexobjflag++] = "DYNAMIC";
+                printf("OBJDYNAMIC\n");
                 break;
             case LNKNONPERM:
-                if (exehdrinfo->verbose)
-                {
-                    tmpobjflag[indexobjflag++] = "NONPERMANENT";
-                }
+                printf("LNKNONPERM\n");
                 break;
             } // end object type
-
+*/
+            // yeah - wonder what this is for - probably never used now
             if (tmpobject->o32_flags & OBJMICRO)
                 tmpobjflag[indexobjflag++] = "MICROKERNEL";
 
@@ -522,13 +545,38 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
             if (tmpobject->o32_flags & OBJBIGDEF)
                 tmpobjflag[indexobjflag++] = "32-bit";
+            else
+                tmpobjflag[indexobjflag++] = "16-bit";
 
             if (tmpobject->o32_flags & OBJIOPL)
                 tmpobjflag[indexobjflag++] = "CONFORMING";
+            else if (exehdrinfo->verbose)
+                tmpobjflag[indexobjflag++] = "NONCONFORMING";
 
             if (tmpobject->o32_flags & OBJIOPL)
                 tmpobjflag[indexobjflag++] = "IOPL";
+            else if (exehdrinfo->verbose)
+                tmpobjflag[indexobjflag++] = "NONIOPL";
+            // XXXX
 
+            if (tmpobject->o32_flags & OBJPERM)
+                tmpobjflag[indexobjflag++] = "NONSWAPPABLE";
+            else if (exehdrinfo->verbose)
+                tmpobjflag[indexobjflag++] = "SWAPPABLE";
+
+            // VDDs, PDDs only flags
+            if (tmpobject->o32_flags & OBJRESIDENT)
+                tmpobjflag[indexobjflag++] = "RESIDENT (VDD/PDD)";
+
+            if (tmpobject->o32_flags & OBJCONTIG)
+                tmpobjflag[indexobjflag++] = "CONTIGUOUS (VDD/PDD)";
+
+            if (tmpobject->o32_flags & OBJDYNAMIC)
+                tmpobjflag[indexobjflag++] = "DYNAMIC (VDD/PDD)";
+
+            int tmpcount = indexobjflag % 3;
+            printf("\nzip:  %d  %d  %d\n", indexobjflag, indexobjflag/3, tmpcount);
+            
             for (int i = 0; i < indexobjflag; i++)
             {
                 printf("%s", tmpobjflag[i]);
@@ -537,35 +585,60 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
             }
             printf("\n");
 
+            // display Object Page Table when verbose
             if (tmpobject->o32_mapsize != 0 & exehdrinfo->verbose)
             {
                 char *indent_space = "          ";
 
                 printf("\n");
                 printf("%s  map                physical    page\n", indent_space);
-                printf("%s entry     offset     page @     size     flags\n", indent_space);
+                printf("%s entry     offset     page @     size    flags\n", indent_space);
 
                 for (int ii = 0; ii < tmpobject->o32_mapsize; ii++)
                 {
 
                     // printf("%s %04d %d\n", indent_space, ii + 1, tmpobject->o32_mapsize);
 
-                    printf("%s %04d     %#08lX   %#08lX  %#08lX  %#08lX\n",
+                    printf("%s %04d     %#08lX   %#08lX  %#08lX  ",
                            indent_space,
                            ii + 1,
                            objpaglist->o32_pagedataoffset,
                            objpaglist->o32_physicaladdress,
-                           objpaglist->o32_pagesize,
-                           objpaglist->o32_pageflags);
+                           objpaglist->o32_pagesize);
+
+                    // some flag descriptions from Stangl Roman
+                    // LX2Dump.c
+                    switch (objpaglist->o32_pageflags)
+                    {
+                    case VALID:
+                        printf("Valid\n");
+                        break;
+                    case ITERDATA:
+                        printf("Iterated 1 (/Exepack:1)\n");
+                        break;
+                    case INVALID:
+                        printf("Invalid Page\n");
+                        break;
+                    case ZEROED:
+                        printf("Zero Filled\n");
+                        break;
+                    case RANGE:
+                        printf("Page-Range (Unused in docs)\n");
+                        break;
+                    case ITERDATA2:
+                        printf("Iterated 2 (/Exepack:2)\n");
+                        break;
+                    default:
+                        printf("Unknown flag %#08lX\n", objpaglist->o32_pageflags);
+                    }
 
                     objpaglist = objpaglist->nextobjpage;
                 }
                 printf("\n");
             }
-
             tmpobject = tmpobject->nextobject;
-        }
-    } // end object
+        } // end Object Page Table
+    }     // end Object Table
 
     // just sum res and non-res entries
     int restotal = lxhdrinfo->restabcount + lxhdrinfo->nrestabcount;
