@@ -398,6 +398,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         printf("\n");
     }
 
+    // Object Table and Object Page Table
     if (lxhdrinfo->objcnt != 0)
     {
         struct LXOBJECTS *tmpobject = lxhdrinfo->objrec;
@@ -408,7 +409,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
         for (int x = 0; x < lxhdrinfo->objcnt; x++)
         {
-            printf("%04x %08lx %08lx %08lx %08lx ",
+            printf("%04X %08lX %08lX %08lX %08lX ",
                    x + 1,                   // number
                    tmpobject->o32_base,     // virtual address o32_base
                    tmpobject->o32_size,     // virtual size  o32_size
@@ -452,48 +453,48 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
 
             // EXECUTABLE, READABLE, and WRITEABLE are yes/no
             if (tmpobject->o32_flags & (NSEXRD | OBJEXEC))
-                tmpobjflag[indexobjflag++] = "EXECUTABLE";
+                tmpobjflag[indexobjflag++] = "Executable";
 
             if (tmpobject->o32_flags & OBJREAD)
-                tmpobjflag[indexobjflag++] = "READABLE";
+                tmpobjflag[indexobjflag++] = "Readable";
 
             if (tmpobject->o32_flags & OBJWRITE)
-                tmpobjflag[indexobjflag++] = "WRITEABLE";
+                tmpobjflag[indexobjflag++] = "Writable";
 
             // the following have short and verbose long output
             if (tmpobject->o32_flags & OBJRSRC)
-                tmpobjflag[indexobjflag++] = "RESOURCE";
+                tmpobjflag[indexobjflag++] = "Resource";
             else if (exehdrinfo->verbose)
-                tmpobjflag[indexobjflag++] = "NONRESOURCE";
+                tmpobjflag[indexobjflag++] = "NonResource";
 
             if (tmpobject->o32_flags & (NSDISCARD | NSMOVE | OBJDISCARD))
-                tmpobjflag[indexobjflag++] = "DISCARDABLE";
+                tmpobjflag[indexobjflag++] = "Discarable";
             else if (exehdrinfo->verbose)
-                tmpobjflag[indexobjflag++] = "NONDISCARDABLE";
+                tmpobjflag[indexobjflag++] = "NonDiscarable";
 
             if (tmpobject->o32_flags & (NSSHARED | OBJSHARED))
-                tmpobjflag[indexobjflag++] = "SHARED";
+                tmpobjflag[indexobjflag++] = "Shared";
             else if (exehdrinfo->verbose)
-                tmpobjflag[indexobjflag++] = "NONSHARED";
+                tmpobjflag[indexobjflag++] = "NonShared";
 
             if (tmpobject->o32_flags & (NSPRELOAD | OBJPRELOAD))
-                tmpobjflag[indexobjflag++] = "PRELOAD";
+                tmpobjflag[indexobjflag++] = "Preload";
             else if (exehdrinfo->verbose)
-                tmpobjflag[indexobjflag++] = "LOADONCALL";
+                tmpobjflag[indexobjflag++] = "LoadOnCall";
 
             if (tmpobject->o32_flags & OBJINVALID)
-                tmpobjflag[indexobjflag++] = "INVALID";
+                tmpobjflag[indexobjflag++] = "Invalid";
             else if (exehdrinfo->verbose)
-                tmpobjflag[indexobjflag++] = "VALID";
+                tmpobjflag[indexobjflag++] = "Valid";
 
             uint32_t objtypeflg = (tmpobject->o32_flags & OBJTYPEMASK);
-            // printf("\nQQQQ:  %X   %X   %X\n", tmpobject->o32_flags, objtypeflg, OBJTYPEMASK);
+
             if (objtypeflg)
                 printf("\nBingo !!!  %X\n", objtypeflg);
 
-            /* This is a bit confusing but here is what I gathered from the IBM header:
+            /* This is a bit confusing but here is what I gathered from the IBM header and docs:
              *
-             * OBJTYPEMASK is the Object type mask 11100000000
+             * OBJTYPEMASK is the Object type mask 11100000000, bits 8, 9, 10
              *
              * 10  9  8
              *  X  X  X    OBJTYPEMASK
@@ -546,67 +547,100 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
                 tmpobjflag[indexobjflag++] = "MICROKERNEL";
 
             if (tmpobject->o32_flags & OBJALIAS16)
-                tmpobjflag[indexobjflag++] = "16:16 ALIAS";
+                tmpobjflag[indexobjflag++] = "16:16 Alias";
+            else if (exehdrinfo->verbose)
+                tmpobjflag[indexobjflag++] = "No 16:16 Alias";
 
             if (tmpobject->o32_flags & OBJBIGDEF)
                 tmpobjflag[indexobjflag++] = "32-bit";
-            else
+            else if (exehdrinfo->verbose)
                 tmpobjflag[indexobjflag++] = "16-bit";
 
             if (tmpobject->o32_flags & OBJIOPL)
-                tmpobjflag[indexobjflag++] = "CONFORMING";
+                tmpobjflag[indexobjflag++] = "Conforming";
             else if (exehdrinfo->verbose)
-                tmpobjflag[indexobjflag++] = "NONCONFORMING";
+                tmpobjflag[indexobjflag++] = "NonConforming";
 
             if (tmpobject->o32_flags & OBJIOPL)
                 tmpobjflag[indexobjflag++] = "IOPL";
             else if (exehdrinfo->verbose)
-                tmpobjflag[indexobjflag++] = "NONIOPL";
+                tmpobjflag[indexobjflag++] = "NoIOPL";
             // XXXX
 
             if (tmpobject->o32_flags & OBJPERM)
-                tmpobjflag[indexobjflag++] = "NONSWAPPABLE";
+                tmpobjflag[indexobjflag++] = "NonSwappable";
             else if (exehdrinfo->verbose)
-                tmpobjflag[indexobjflag++] = "SWAPPABLE";
+                tmpobjflag[indexobjflag++] = "Swappable";
 
             // VDDs, PDDs only flags
             if (tmpobject->o32_flags & OBJRESIDENT)
-                tmpobjflag[indexobjflag++] = "RESIDENT (VDD/PDD)";
+                tmpobjflag[indexobjflag++] = "Resident (VDD/PDD)";
 
             if (tmpobject->o32_flags & OBJCONTIG)
-                tmpobjflag[indexobjflag++] = "CONTIGUOUS (VDD/PDD)";
+                tmpobjflag[indexobjflag++] = "Contiguous (VDD/PDD)";
 
             if (tmpobject->o32_flags & OBJDYNAMIC)
-                tmpobjflag[indexobjflag++] = "DYNAMIC (VDD/PDD)";
+                tmpobjflag[indexobjflag++] = "Dynamic (VDD/PDD)";
 
-            int tmpfiller = 0;
-            
-            if (indexobjflag / 3) {
-                for (int x = 0; x < (indexobjflag - (indexobjflag / 3)); x++)
-                    tmpfiller++;
-                    tmpobjflag[indexobjflag++] = "";
-            }
-
-            /*int major_count_obj_flags = indexobjflag / 3;
-            int mod_count_obj_flags = indexobjflag % 3;
-
-            if (mod_count_obj_flags)
-                major_count_obj_flags += 1;
-
-            printf("\nzip:  %d  %d  %d\n", indexobjflag, major_count_obj_flags, mod_count_obj_flags);*/
-
-            for (int i = 0; i < indexobjflag; i++)
+            // display flags
+            // below is not pretty, but gets it done
+            //
+            // if there are less than four flags I will put them on the same line
+            if (indexobjflag < 4)
             {
-                printf("%s", tmpobjflag[i]);
-                if (i != (indexobjflag - 1) & tmpobjflag[i] != "" & tmpobjflag[i-1] != "")
-                    printf(", ");
+                for (int i = 0; i < indexobjflag; i++)
+                {
+                    printf("%s", tmpobjflag[i]);
+                    if (i != (indexobjflag - 1))
+                        printf(", ");
+                }
+                printf("\n");
             }
-            printf("\n");
+            else // probably have a long list with long names so display 3 each line
+            {
+                int major_count_obj_flags = indexobjflag / 3;
+                int mod_count_obj_flags = indexobjflag % 3;
+
+                char *spacefiller = "                                         ";
+                int flagcount = 0;
+
+                for (int i = 0; i < major_count_obj_flags; i++)
+                {
+                    if (i == 0) // first line
+                        printf("%s, %s, %s",
+                               tmpobjflag[flagcount],
+                               tmpobjflag[flagcount + 1],
+                               tmpobjflag[flagcount + 2]);
+                    else // follow-on lines
+                        printf("%s%s, %s, %s",
+                               spacefiller,
+                               tmpobjflag[flagcount],
+                               tmpobjflag[flagcount + 1],
+                               tmpobjflag[flagcount + 2]);
+                    flagcount += 3;
+                    if (flagcount != (indexobjflag))
+                        printf(",");
+                    printf("\n");
+                }
+
+                // output the half line - will be one flag or two flags
+                if (mod_count_obj_flags)
+                {
+                    // blind print the first flag
+                    printf("%s%s", spacefiller, tmpobjflag[flagcount]);
+
+                    // if there is a second flag output it
+                    if (mod_count_obj_flags = 2)
+                        printf(", %s", tmpobjflag[flagcount + 1]);
+
+                    printf("\n");
+                }
+            }
 
             // display Object Page Table when verbose
             if (tmpobject->o32_mapsize != 0 & exehdrinfo->verbose)
             {
-                char *indent_space = "          ";
+                char *indent_space = "               ";
 
                 printf("\n");
                 printf("%s  map                physical    page\n", indent_space);

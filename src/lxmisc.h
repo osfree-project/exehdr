@@ -269,8 +269,8 @@ typedef struct _LXHDRINFO
     struct RESTABLE *restable;     // processed res/non-res linked list
 
     // Resident and Non-Resident Name Tables
-    char desc1[256]; // you know
-    char desc2[256]; // you know
+    char desc1[256]; // this will be the module name
+    char desc2[256]; // this will be the description if exists
 
     uint32_t nrestabcksum; // seems always 0 - might save for check
 

@@ -81,6 +81,38 @@ void processlx(EXEHDRINFO *exehdrinfo)
  * Return:    returns error code or 0 for all good
  *************************************************************************/
 
+/*
+    Loader Section (Resident)
+    Calculated size (lxhdrinfo->fpagetab - lxhdrinfo->objtab) ==  lxhdrinfo->ldrsize
+
+               +------------------+  <--+ = lxhdrinfo->objtab (lxhdrinfo->objtabpos)
+               |   Object Table   |     | = (lxhdrinfo->objtab - lxhdrinfo->objtab) (size)
+               +------------------+     | = lxhdrinfo->objmap (*lxhdrinfo->objmappos)
+               | Object Page Table|     | = *lxhdrinfo->objmapsize
+               +------------------+     | = lxhdrinfo->rsrctab (lxhdrinfo->rsrcpos)
+               |  Resource Table  |     | = lxhdrinfo->rsrccnt * 12 sizeof (size)
+               +------------------+     | = lxhdrinfo->restab (lxhdrinfo->residentpos)
+               |  Resident Name   |     | = lxinfo->enttab - lxhdrinfo->restab (size)
+               |      Table       |     | think lxinfo->enttab - lxhdrinfo->restab
+               +------------------+     | = lxinfo->enttab (lxhdrinfo->entrytabpos)
+               |   Entry Table    |     | --
+               +------------------+     | = lxinfo-> get fpos last read of entry routine
+               |   Module Format  |     |
+               | Directives Table |     |
+               |    (Optional)    |     |
+               +------------------+     | = lxinfo->
+               |     Resident     |     |
+               | Directives Data  |     |
+               |    (Optional)    |     |
+               |                  |     |
+               |  (Verify Record) |     |
+               +------------------+     | = lxhdrinfo->
+               |     Per-Page     |     |
+               |     Checksum     |     |
+               +------------------+  <--+ (lxhdrinfo->fpagetab - 1)
+
+*/
+
 int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 {
     // open input file
@@ -203,7 +235,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         lxhdrinfo->dirsize = 0;
     }
 
-    // Fixup section
+    // Fixup section parameters
 
     lxhdrinfo->fixupsize = lxinfo->e32_fixupsize; // Fixup section size
     lxhdrinfo->fixupsum = lxinfo->e32_fixupsum;   // Fixup section checksum
@@ -255,40 +287,6 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
 
     for (int x = 0; x < E32RESBYTES3; x++) // 196 bytes padding
         lxhdrinfo->res3[x] = lxinfo->e32_res3[x];
-    /*
-           Loader Section (Resident)
-        Calculated size (lxhdrinfo->fpagetab - lxhdrinfo->objtab) ==  lxhdrinfo->ldrsize
-
-                   +------------------+  <--+ = lxhdrinfo->objtab (lxhdrinfo->objtabpos)
-                   |   Object Table   |     | = (lxhdrinfo->objtab - lxhdrinfo->objtab) (size)
-                   +------------------+     | = lxhdrinfo->objmap (*lxhdrinfo->objmappos)
-                   | Object Page Table|     | = *lxhdrinfo->objmapsize
-                   +------------------+     | = lxhdrinfo->rsrctab (lxhdrinfo->rsrcpos) (Note 1)
-                   |  Resource Table  |     | = lxhdrinfo->rsrccnt * 12 sizeof (size)
-                   +------------------+     | = lxhdrinfo->restab (lxhdrinfo->residentpos)
-                   |  Resident Name   |     | = lxinfo->enttab - lxhdrinfo->restab (size)
-                   |      Table       |     | think lxinfo->enttab - lxhdrinfo->restab
-                   +------------------+     | = lxinfo->enttab (lxhdrinfo->entrytabpos)
-                   |   Entry Table    |     | --
-                   +------------------+     | = lxinfo-> get fpos last read of entry routine
-                   |   Module Format  |     |
-                   | Directives Table |     |
-                   |    (Optional)    |     |
-                   +------------------+     | = lxinfo->
-                   |     Resident     |     |
-                   | Directives Data  |     |
-                   |    (Optional)    |     |
-                   |                  |     |
-                   |  (Verify Record) |     |
-                   +------------------+     | = lxhdrinfo->
-                   |     Per-Page     |     |
-                   |     Checksum     |     |
-                   +------------------+  <--+ (lxhdrinfo->fpagetab - 1)
-        Note 1: I have seen odd stuff associated with the Resource Offset. Sometimes it is 0x00,
-        0x60, 0x80 ... in all cases rsrccnt (Number of resource entries) is 0, so the offset is
-        not valid anyway.
-
-        */
 
     // *************************************************************
     // *********************** Import Table ************************
@@ -298,7 +296,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // imported through dynamic link references. These strings are referenced
     // through the imported relocation fixups.
     lxhdrinfo->importpos = lxhdrinfo->impmod + lxhdrinfo->exthdroffset;
-    lxhdrinfo->importcount = lxinfo->e32_impmodcnt; // lxhdrinfo->impmodcnt
+    lxhdrinfo->importcount = lxinfo->e32_impmodcnt;
     lxhdrinfo->importsize = lxinfo->e32_impproc - lxinfo->e32_impmod;
 
     // head to linked list of imports
@@ -803,6 +801,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         lxhdrinfo->nrestabsize += 1;
 
     } // end res and nres processing
+
+    // Fixup Record Table
+    // By this time I found Stangl Roman's LX2Dump which helped
+
+    
 
     fclose(fp);
 
