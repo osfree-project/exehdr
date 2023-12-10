@@ -803,9 +803,46 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     } // end res and nres processing
 
     // Fixup Record Table
-    // By this time I found Stangl Roman's LX2Dump which helped
+    // By this time I found Stangl Roman's LX2Dump which helped, so at
+    // this point I had an example to judge by
 
-    
+    /*
+     * NRSRCMASK     0x0f  Source type mask
+     *
+     * NRCHAIN       0x20  List of source offset follows (Source List Flag)
+     *
+     *
+     * NRRENT           0x03  Internal entry table fixup
+     * R32BITOFF        0x10  32-bit Target Offset
+     * NR32BITADD       0x20  32-bit Additive fixup
+     * NR16OBJMOD       0x40  16-bit Object/Module ordinal
+     * NR8BITORD        0x80  8-bit import ordinal
+     */
+
+    if (lxhdrinfo->frectab != 0) // if there is a table, process it
+    {
+        uint8_t ftsource = 0;
+        uint8_t ftflags = 0;
+        uint16_t srcoff = 0;
+
+        // set to read at start of table
+        fseek(fp, lxhdrinfo->frectabpos, SEEK_SET);
+
+        // read DB Source type
+        fread(&ftsource, sizeof(uint8_t), 1, fp);
+        fread(&ftflags, sizeof(uint8_t), 1, fp);
+
+        if (ftsource == NRCHAIN)
+        {
+            uint8_t fttmp = 0;
+            fread(&fttmp, sizeof(uint8_t), 1, fp);
+        }
+        else
+        {
+            uint16_t fttmp = 0;
+            fread(&fttmp, sizeof(uint16_t), 1, fp);
+        }
+    }
 
     fclose(fp);
 
