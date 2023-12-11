@@ -832,6 +832,34 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         fread(&ftsource, sizeof(uint8_t), 1, fp);
         fread(&ftflags, sizeof(uint8_t), 1, fp);
 
+        /* Flags:
+         *
+         * NRRTYP     03h = Fixup target type mask
+         * NRRINT     00h = Internal reference
+         * NRRORD     01h = Imported reference by ordinal
+         * NRRNAM     02h = Imported reference by name
+         * NRRENT     03h = Internal reference via entry table
+         * NRADD      04h = Additive Fixup Flag
+         * NRICHAIN   08h = Internal Chaining Fixup Flag
+         * NR32BITOFF 10h = 32-bit Target Offset Flag
+         * R32BITADD  20h = 32-bit Additive Fixup Flag
+         * NR16OBJMOD 40h = 16-bit Object Number/Module Ordinal Flag
+         * NR8BITORD  80h = 8-bit Ordinal Flag
+         *
+         * From exe386 header
+         *   7 6 5 4 3 2 1 0  - bit no
+         *   | | | |   | | |
+         *   | | | |   | +-+--- Reference type
+         *   | | | |   +------- Additive fixup
+         *   | | | +----------- 32-bit Target Offset Flag (1 - 32-bit; 0 - 16-bit)
+         *   | | +------------- 32-bit Additive Flag (1 - 32-bit; 0 - 16-bit)
+         *   | +--------------- 16-bit Object/Module ordinal (1 - 16-bit; 0 - 8-bit)
+         *   +----------------- 8-bit import ordinal (1 - 8-bit;
+         *                                                0 - NR32BITOFF toggles
+         *                                                    between 16 and 32 bit
+         *                                                    ordinal)
+         */
+        
         if (ftsource == NRCHAIN)
         {
             uint8_t fttmp = 0;
@@ -842,6 +870,11 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
             uint16_t fttmp = 0;
             fread(&fttmp, sizeof(uint16_t), 1, fp);
         }
+
+
+
+
+
     }
 
     fclose(fp);

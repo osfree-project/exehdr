@@ -37,18 +37,18 @@
 // So I guess there is a conflict between flag names between 286 version
 // and non-exe defines, so just in case make both available
 #ifndef OBJEXEC
-#define OBJDISCARD       0x0010L            /* Object is Discardable */
-#define OBJSHARED        0x0020L            /* Object is Shared */
-#define OBJPRELOAD       0x0040L            /* Object has preload pages  */
-#define OBJEXEC          0x0004L            /* Executable Object */
-#define OBJCONFORM       0x4000L            /* Object is conforming for code (80x86 specific)  */
+#define OBJDISCARD 0x0010L /* Object is Discardable */
+#define OBJSHARED 0x0020L  /* Object is Shared */
+#define OBJPRELOAD 0x0040L /* Object has preload pages  */
+#define OBJEXEC 0x0004L    /* Executable Object */
+#define OBJCONFORM 0x4000L /* Object is conforming for code (80x86 specific)  */
 #else
-#define NSDISCARD       0x0010L             /* Object is Discardable */
-#define NSMOVE          NSDISCARD           /* Moveable object is for sure Discardable */
-#define NSSHARED        0x0020L             /* Object is Shared */
-#define NSPRELOAD       0x0040L             /* Object has preload pages  */
-#define NSEXRD          0x0004L             /* Executable Object */
-#define NSCONFORM       0x4000L             /* Object is conforming for code (80x86 specific)  */
+#define NSDISCARD 0x0010L /* Object is Discardable */
+#define NSMOVE NSDISCARD  /* Moveable object is for sure Discardable */
+#define NSSHARED 0x0020L  /* Object is Shared */
+#define NSPRELOAD 0x0040L /* Object has preload pages  */
+#define NSEXRD 0x0004L    /* Executable Object */
+#define NSCONFORM 0x4000L /* Object is conforming for code (80x86 specific)  */
 #endif
 
 /*
@@ -120,6 +120,15 @@
 #define E32MPUNSAFE 0x80000L // MP Unsafe
 #define OBJMICRO 0x0800      // IBM Microkernel extension
 
+#ifndef NRRTYP
+#define NRRTYP 0x03   /* Reference type mask */
+#define NRRINT 0x00   /* Internal reference */
+#define NRRORD 0x01   /* Import by ordinal */
+#define NRRNAM 0x02   /* Import by name */
+#define NRADD 0x04    /* Additive fixup */
+#define NRICHAIN 0x08 /* Internal Chaining Fixup */
+#endif
+
 struct IMPORTMODS
 {
     struct IMPORTMODS *importnext;
@@ -142,7 +151,7 @@ struct LXOBJPAGE
 {
     uint16_t o32_objpageindex;     // record number
     uint32_t o32_pagedataoffset;   // file offset of page
-    uint32_t o32_physicaladdress;  // 
+    uint32_t o32_physicaladdress;  //
     uint16_t o32_pagesize;         // # bytes of page data
     uint16_t o32_pageflags;        // Per-Page attributes
     struct LXOBJPAGE *nextobjpage; // pointer to next struct
