@@ -786,7 +786,7 @@ void displaylx(LXHDRINFO *lxhdrinfo, EXEHDRINFO *exehdrinfo, struct e32_exe *lxi
         }
     }
 
-    printf("%08lx   %08lx   %08lx %d\n", lxhdrinfo->frectab, lxhdrinfo->frectabpos, lxhdrinfo->frectabsize, lxhdrinfo->frectabsize);
+    
 
 
 

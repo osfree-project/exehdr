@@ -120,6 +120,18 @@
 #define E32MPUNSAFE 0x80000L // MP Unsafe
 #define OBJMICRO 0x0800      // IBM Microkernel extension
 
+// Fixup Record Table defines
+#ifndef NRSTYP
+#define NRSTYP          0x0f            /* Source type mask */
+#define NRSBYT          0x00            /* lo byte (8-bits)*/
+#define NRSSEG          0x02            /* 16-bit segment (16-bits) */
+#define NRSPTR          0x03            /* 16:16 pointer (32-bits) */
+#define NRSOFF          0x05            /* 16-bit offset (16-bits) */
+#define NRPTR48         0x06            /* 16:32 pointer (48-bits) */
+#define NROFF32         0x07            /* 32-bit offset (32-bits) */
+#define NRSOFF32        0x08            /* 32-bit self-relative offset (32-bits) */
+#endif
+
 #ifndef NRRTYP
 #define NRRTYP 0x03   /* Reference type mask */
 #define NRRINT 0x00   /* Internal reference */
@@ -128,6 +140,7 @@
 #define NRADD 0x04    /* Additive fixup */
 #define NRICHAIN 0x08 /* Internal Chaining Fixup */
 #endif
+// End - Fixup Record Table defines
 
 struct IMPORTMODS
 {

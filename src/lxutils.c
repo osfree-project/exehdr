@@ -832,9 +832,26 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         fread(&ftsource, sizeof(uint8_t), 1, fp);
         fread(&ftflags, sizeof(uint8_t), 1, fp);
 
-        /* Flags:
+        /* DB Source type
+         * 
+         * NRSRCMASK  0Fh = Source mask
+         * 
+         * NRSBYT     00h = Byte fixup (8-bits) (lo byte (8-bits))
+         *            01h = (undefined)
+         * NRSSEG     02h = 16-bit Selector fixup (16-bits) (16-bit segment)
+         * NRSPTR     03h = 16:16 Pointer fixup (32-bits) (16:16 pointer)
+         *            04h = (undefined)
+         * NRSOFF     05h = 16-bit Offset fixup (16-bits)
+         * NRPTR48    06h = 16:32 Pointer fixup (48-bits)
+         * NROFF32    07h = 32-bit Offset fixup (32-bits)
+         * NRSOFF32   08h = 32-bit Self-relative offset fixup (32-bits)
+         * NRALIAS    10h = Fixup to Alias Flag
+         * NRCHAIN    20h = Source List Flag
+         * 
+         * DB Flags:
          *
          * NRRTYP     03h = Fixup target type mask
+         * 
          * NRRINT     00h = Internal reference
          * NRRORD     01h = Imported reference by ordinal
          * NRRNAM     02h = Imported reference by name
@@ -848,9 +865,13 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
          *
          * From exe386 header
          *   7 6 5 4 3 2 1 0  - bit no
-         *   | | | |   | | |
-         *   | | | |   | +-+--- Reference type
-         *   | | | |   +------- Additive fixup
+         *               ---    Fixup target type mask
+         *   | | | | | | | +--- Imported reference by ordinal
+         *   | | | | | | +----- Imported reference by name
+         *   | | | | | | ***  - Internal reference via entry table
+         *   | | | | | |
+         *   | | | | | +------- Additive fixup
+         *   | | | | +--------- Internal Chaining Fixup Flag
          *   | | | +----------- 32-bit Target Offset Flag (1 - 32-bit; 0 - 16-bit)
          *   | | +------------- 32-bit Additive Flag (1 - 32-bit; 0 - 16-bit)
          *   | +--------------- 16-bit Object/Module ordinal (1 - 16-bit; 0 - 8-bit)
@@ -859,22 +880,24 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
          *                                                    between 16 and 32 bit
          *                                                    ordinal)
          */
-        
-        if (ftsource == NRCHAIN)
+        if (ftsource & NRCHAIN)
         {
             uint8_t fttmp = 0;
             fread(&fttmp, sizeof(uint8_t), 1, fp);
+            srcoff = (uint16_t)fttmp;
+            printf("%d\n", fttmp);
+
         }
         else
         {
             uint16_t fttmp = 0;
             fread(&fttmp, sizeof(uint16_t), 1, fp);
+            srcoff = fttmp;
+            printf("%d\n", fttmp);
         }
 
-
-
-
-
+        // printf("%08lx   %08lx   %08lx %d\n", lxhdrinfo->frectab, lxhdrinfo->frectabpos, lxhdrinfo->frectabsize, lxhdrinfo->frectabsize);
+        printf("XXX %08lx   %08lx   %08lx   %08lx\n", lxhdrinfo->frectabpos, ftsource, ftflags, srcoff);
     }
 
     fclose(fp);
