@@ -806,24 +806,61 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // By this time I found Stangl Roman's LX2Dump which helped, so at
     // this point I had an example to judge by
 
-    /*
-     * NRSRCMASK     0x0f  Source type mask
-Internal Fixup Record
-Import by Ordinal Fixup Record
-Import by Name Fixup Record
-Internal Entry Table Fixup Record
-Internal Chaining Fixups
-      
-     * NRRENT           0x03  Internal entry table fixup
-     * 
-     * NRCHAIN       0x20  List of source offset follows (Source List Flag)
-     *
-     *
+    /* Stangl comments: 
+       The Fixup record is a variable size record that
+       can best be interpreted as a stream of bytes.
+       We thus use a common structure that gets filled
+       from the stream step by step, while the stream
+       pointer points to the next byte to read from stream 
+    */
 
-     * R32BITOFF        0x10  32-bit Target Offset
-     * NR32BITADD       0x20  32-bit Additive fixup
-     * NR16OBJMOD       0x40  16-bit Object/Module ordinal
-     * NR8BITORD        0x80  8-bit import ordinal
+    /* DB Source type
+     *
+     * NRSRCMASK  0Fh = Source mask
+     *
+     * NRSBYT     00h = Byte fixup (8-bits) (lo byte (8-bits))
+     *            01h = (undefined)
+     * NRSSEG     02h = 16-bit Selector fixup (16-bits) (16-bit segment)
+     * NRSPTR     03h = 16:16 Pointer fixup (32-bits) (16:16 pointer)
+     *            04h = (undefined)
+     * NRSOFF     05h = 16-bit Offset fixup (16-bits)
+     * NRPTR48    06h = 16:32 Pointer fixup (48-bits)
+     * NROFF32    07h = 32-bit Offset fixup (32-bits)
+     * NRSOFF32   08h = 32-bit Self-relative offset fixup (32-bits)
+     * NRALIAS    10h = Fixup to Alias Flag
+     * NRCHAIN    20h = Source List Flag
+     *
+     * DB Flags:
+     *
+     * NRRTYP     03h = Fixup target type mask
+     *
+     * NRRINT     00h = Internal reference                  - Internal Fixup Record
+     * NRRORD     01h = Imported reference by ordinal       - Import by Ordinal Fixup Record
+     * NRRNAM     02h = Imported reference by name          - Import by Name Fixup Record
+     * NRRENT     03h = Internal reference via entry table  - Internal Entry Table Fixup Record
+     * NRADD      04h = Additive Fixup Flag
+     * NRICHAIN   08h = Internal Chaining Fixup Flag        - Internal Chaining Fixups
+     * NR32BITOFF 10h = 32-bit Target Offset Flag
+     * R32BITADD  20h = 32-bit Additive Fixup Flag
+     * NR16OBJMOD 40h = 16-bit Object Number/Module Ordinal Flag
+     * NR8BITORD  80h = 8-bit Ordinal Flag
+     *
+     * From exe386 header
+     *   7 6 5 4 3 2 1 0  - bit no
+     *               ---    Fixup target type mask
+     *   | | | | | | | +--- Imported reference by ordinal
+     *   | | | | | | +----- Imported reference by name
+     *   | | | | | | ***  - Internal reference via entry table
+     *   | | | | | |
+     *   | | | | | +------- Additive fixup
+     *   | | | | +--------- Internal Chaining Fixup Flag
+     *   | | | +----------- 32-bit Target Offset Flag (1 - 32-bit; 0 - 16-bit)
+     *   | | +------------- 32-bit Additive Flag (1 - 32-bit; 0 - 16-bit)
+     *   | +--------------- 16-bit Object/Module ordinal (1 - 16-bit; 0 - 8-bit)
+     *   +----------------- 8-bit import ordinal (1 - 8-bit;
+     *                                                0 - NR32BITOFF toggles
+     *                                                    between 16 and 32 bit
+     *                                                    ordinal)
      */
     if (lxhdrinfo->frectab != 0) // if there is a table, process it
     {
@@ -838,54 +875,6 @@ Internal Chaining Fixups
         fread(&ftsource, sizeof(uint8_t), 1, fp);
         fread(&ftflags, sizeof(uint8_t), 1, fp);
 
-        /* DB Source type
-         * 
-         * NRSRCMASK  0Fh = Source mask
-         * 
-         * NRSBYT     00h = Byte fixup (8-bits) (lo byte (8-bits))
-         *            01h = (undefined)
-         * NRSSEG     02h = 16-bit Selector fixup (16-bits) (16-bit segment)
-         * NRSPTR     03h = 16:16 Pointer fixup (32-bits) (16:16 pointer)
-         *            04h = (undefined)
-         * NRSOFF     05h = 16-bit Offset fixup (16-bits)
-         * NRPTR48    06h = 16:32 Pointer fixup (48-bits)
-         * NROFF32    07h = 32-bit Offset fixup (32-bits)
-         * NRSOFF32   08h = 32-bit Self-relative offset fixup (32-bits)
-         * NRALIAS    10h = Fixup to Alias Flag
-         * NRCHAIN    20h = Source List Flag
-         * 
-         * DB Flags:
-         *
-         * NRRTYP     03h = Fixup target type mask
-         * 
-         * NRRINT     00h = Internal reference
-         * NRRORD     01h = Imported reference by ordinal
-         * NRRNAM     02h = Imported reference by name
-         * NRRENT     03h = Internal reference via entry table
-         * NRADD      04h = Additive Fixup Flag
-         * NRICHAIN   08h = Internal Chaining Fixup Flag
-         * NR32BITOFF 10h = 32-bit Target Offset Flag
-         * R32BITADD  20h = 32-bit Additive Fixup Flag
-         * NR16OBJMOD 40h = 16-bit Object Number/Module Ordinal Flag
-         * NR8BITORD  80h = 8-bit Ordinal Flag
-         *
-         * From exe386 header
-         *   7 6 5 4 3 2 1 0  - bit no
-         *               ---    Fixup target type mask
-         *   | | | | | | | +--- Imported reference by ordinal
-         *   | | | | | | +----- Imported reference by name
-         *   | | | | | | ***  - Internal reference via entry table
-         *   | | | | | |
-         *   | | | | | +------- Additive fixup
-         *   | | | | +--------- Internal Chaining Fixup Flag
-         *   | | | +----------- 32-bit Target Offset Flag (1 - 32-bit; 0 - 16-bit)
-         *   | | +------------- 32-bit Additive Flag (1 - 32-bit; 0 - 16-bit)
-         *   | +--------------- 16-bit Object/Module ordinal (1 - 16-bit; 0 - 8-bit)
-         *   +----------------- 8-bit import ordinal (1 - 8-bit;
-         *                                                0 - NR32BITOFF toggles
-         *                                                    between 16 and 32 bit
-         *                                                    ordinal)
-         */
         if (ftsource & NRCHAIN)
         {
             uint8_t fttmp = 0;
