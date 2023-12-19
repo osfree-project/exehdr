@@ -806,12 +806,12 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     // By this time I found Stangl Roman's LX2Dump which helped, so at
     // this point I had an example to judge by
 
-    /* Stangl comments: 
+    /* Stangl comments:
        The Fixup record is a variable size record that
        can best be interpreted as a stream of bytes.
        We thus use a common structure that gets filled
        from the stream step by step, while the stream
-       pointer points to the next byte to read from stream 
+       pointer points to the next byte to read from stream
     */
 
     /* DB Source type
@@ -854,6 +854,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
      *   | | | | | |
      *   | | | | | +------- Additive fixup
      *   | | | | +--------- Internal Chaining Fixup Flag
+     *   | | | |
      *   | | | +----------- 32-bit Target Offset Flag (1 - 32-bit; 0 - 16-bit)
      *   | | +------------- 32-bit Additive Flag (1 - 32-bit; 0 - 16-bit)
      *   | +--------------- 16-bit Object/Module ordinal (1 - 16-bit; 0 - 8-bit)
@@ -875,6 +876,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         fread(&ftsource, sizeof(uint8_t), 1, fp);
         fread(&ftflags, sizeof(uint8_t), 1, fp);
 
+        //   the entry has the Source List Flat set (NRCHAIN) */
         if (ftsource & NRCHAIN)
         {
             uint8_t fttmp = 0;
@@ -887,11 +889,14 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
             uint16_t fttmp = 0;
             fread(&fttmp, sizeof(uint16_t), 1, fp);
             srcoff = fttmp;
-            printf("%d\n", fttmp);
+            , fttmp);
         }
 
+        if (ftsource & NR16OBJMOD)
+            printf("NR16OBJMOD\n");
+
         // printf("%08lx   %08lx   %08lx %d\n", lxhdrinfo->frectab, lxhdrinfo->frectabpos, lxhdrinfo->frectabsize, lxhdrinfo->frectabsize);
-        printf("XXX %08lx   %08lx   %08lx   %08lx\n", lxhdrinfo->frectabpos, ftsource, ftflags, srcoff);
+        printf("XXX %08lx   %08lx   %08lx   %08lx\n", ftsource, ftflags, srcoff);
     }
 
     fclose(fp);

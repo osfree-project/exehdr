@@ -122,14 +122,14 @@
 
 // Fixup Record Table defines
 #ifndef NRSTYP
-#define NRSTYP          0x0f            /* Source type mask */
-#define NRSBYT          0x00            /* lo byte (8-bits)*/
-#define NRSSEG          0x02            /* 16-bit segment (16-bits) */
-#define NRSPTR          0x03            /* 16:16 pointer (32-bits) */
-#define NRSOFF          0x05            /* 16-bit offset (16-bits) */
-#define NRPTR48         0x06            /* 16:32 pointer (48-bits) */
-#define NROFF32         0x07            /* 32-bit offset (32-bits) */
-#define NRSOFF32        0x08            /* 32-bit self-relative offset (32-bits) */
+#define NRSTYP 0x0f   /* Source type mask */
+#define NRSBYT 0x00   /* lo byte (8-bits)*/
+#define NRSSEG 0x02   /* 16-bit segment (16-bits) */
+#define NRSPTR 0x03   /* 16:16 pointer (32-bits) */
+#define NRSOFF 0x05   /* 16-bit offset (16-bits) */
+#define NRPTR48 0x06  /* 16:32 pointer (48-bits) */
+#define NROFF32 0x07  /* 32-bit offset (32-bits) */
+#define NRSOFF32 0x08 /* 32-bit self-relative offset (32-bits) */
 #endif
 
 #ifndef NRRTYP
@@ -200,6 +200,13 @@ struct RESTABLE
     uint16_t ordinal;
     uint16_t type;
     struct ENTRYLIST *entryinfo;
+};
+
+struct FIXUPREC
+{
+    uint8_t ftsource;
+    uint8_t ftflags;
+    uint16_t srcoff;
 };
 
 // Header of message file
