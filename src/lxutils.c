@@ -868,35 +868,50 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         uint8_t ftsource = 0;
         uint8_t ftflags = 0;
         uint16_t srcoff = 0;
+        uint16_t targdata = 0;
 
         // set to read at start of table
         fseek(fp, lxhdrinfo->frectabpos, SEEK_SET);
 
-        // read DB Source type
+        // read DB Source type and flags
         fread(&ftsource, sizeof(uint8_t), 1, fp);
         fread(&ftflags, sizeof(uint8_t), 1, fp);
 
-        //   the entry has the Source List Flat set (NRCHAIN) */
+        // 'Source List' Flag (NRCHAIN) is set, the SRCOFF field is
+        // compressed to a byte else is word
         if (ftsource & NRCHAIN)
         {
             uint8_t fttmp = 0;
             fread(&fttmp, sizeof(uint8_t), 1, fp);
             srcoff = (uint16_t)fttmp;
-            printf("%d\n", fttmp);
+            printf("1 %d\n", fttmp);
         }
         else
         {
             uint16_t fttmp = 0;
             fread(&fttmp, sizeof(uint16_t), 1, fp);
             srcoff = fttmp;
-            , fttmp);
+            printf("2 %d\n", fttmp);
         }
 
+        // When NR16OBJMOD set, the object number or module ordinal
+        // number is 16-bits, otherwise it is 8-bits.
         if (ftsource & NR16OBJMOD)
-            printf("NR16OBJMOD\n");
+        {
+            uint16_t fttmp = 0;
+            fread(&fttmp, sizeof(uint16_t), 1, fp);
+            targdata = fttmp;
+            printf("NR16OBJMOD 1 %d\n", fttmp);
+        }
+        else
+        {
+            uint8_t fttmp = 0;
+            fread(&fttmp, sizeof(uint8_t), 1, fp);
+            targdata = (uint16_t)fttmp;
+            printf("NR16OBJMOD 2 %d\n", fttmp);
+        }
 
-        // printf("%08lx   %08lx   %08lx %d\n", lxhdrinfo->frectab, lxhdrinfo->frectabpos, lxhdrinfo->frectabsize, lxhdrinfo->frectabsize);
-        printf("XXX %08lx   %08lx   %08lx   %08lx\n", ftsource, ftflags, srcoff);
+        printf("XXX %08lx   %08lx   %08lx   %08lx\n", ftsource, ftflags, srcoff, targdata);
     }
 
     fclose(fp);
