@@ -207,6 +207,7 @@ struct FIXUPREC
     uint8_t ftsource;
     uint8_t ftflags;
     uint16_t srcoff;
+    uint16_t targdata;
 };
 
 // Header of message file
