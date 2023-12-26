@@ -869,7 +869,9 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
      * Note - SRCOFF stored in FIXUPREC as uint16_t in either case
      * 
      *  - if NR16OBJMOD read 16 bit 
-     *    else reae
+     *    else read 8 bit
+     * 
+     * 
      */
     if (lxhdrinfo->frectab != 0) // if there is a table, process it
     {
