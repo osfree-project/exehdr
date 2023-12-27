@@ -862,16 +862,16 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
      *                                                0 - NR32BITOFF toggles
      *                                                    between 16 and 32 bit
      *                                                    ordinal)
-     * 
+     *
      * Read source and flags
      *  - if source & NRCHAIN then SRCOFF uint8_t
      *    else SRCOFF uint16_t
      * Note - SRCOFF stored in FIXUPREC as uint16_t in either case
-     * 
-     *  - if NR16OBJMOD read 16 bit 
+     *
+     *  - if NR16OBJMOD read 16 bit
      *    else read 8 bit
-     * 
-     * 
+     *
+     *
      */
     if (lxhdrinfo->frectab != 0) // if there is a table, process it
     {
@@ -922,6 +922,20 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         }
 
         printf("XXX %08lx   %08lx   %08lx   %08lx\n", ftsource, ftflags, srcoff, targdata);
+    }
+
+    if (lxhdrinfo->fpagetabsize)
+    {
+        uint16_t numptabentries = lxhdrinfo->fpagetabsize / 4;
+        uint32_t ptabentry = 0;
+
+        fseek(fp, lxhdrinfo->fpagetabpos, SEEK_SET);
+
+        for (int x = 0; x < numptabentries; x++)
+        {
+            fread(&ptabentry, sizeof(uint32_t), 1, fp);
+            printf("%d   %08lx\n", x + 1, ptabentry);
+        }
     }
 
     fclose(fp);
