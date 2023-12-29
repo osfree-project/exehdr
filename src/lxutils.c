@@ -440,7 +440,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
     {
         if (currentbundle.b32_cnt) // if count then have a bundle
         {
-            uint16_t offsetword = 0;
+            uint16_t offsetword = 0; 
 
             // things to do if this is not an EMPTY bundle
             if (currentbundle.b32_type != EMPTY)
