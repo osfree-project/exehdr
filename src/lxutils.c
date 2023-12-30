@@ -938,6 +938,7 @@ int getlxinfo(LXHDRINFO *lxhdrinfo, struct e32_exe *lxinfo)
         }
     }
 
+
     fclose(fp);
 
     return 0;
