@@ -30,7 +30,7 @@ jobs:
           # На всякий случай удаляем ветку __mirror из локального клона, если она вдруг появится в источнике
           git branch -D __mirror 2>/dev/null || true
           
-          git remote add github https://x-access-token:${{ secrets.GITHUB_TOKEN }}@https://github.com{{ github.repository }}.git
+          git remote add github "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@https://github.com{{ github.repository }}.git"
           
           # Пушим все ветки (кроме __mirror) и теги
           git push github --force "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
