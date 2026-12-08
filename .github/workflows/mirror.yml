@@ -21,16 +21,17 @@ jobs:
 
       - name: Clone, strip large files and push
         run: |
-          git clone --mirror https://greenenet.ddns.net/os2project/exehdr/ repo
+          git clone --mirror https://ddns.net repo
           cd repo
-          
+
           # Удаляем все файлы больше 100 МБ из истории
           git filter-repo --strip-blobs-bigger-than 100M --force
-          
+
           # На всякий случай удаляем ветку __mirror из локального клона, если она вдруг появится в источнике
           git branch -D __mirror 2>/dev/null || true
-          
+
           git remote add github "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@https://github.com{{ github.repository }}.git"
-          
+
           # Пушим все ветки (кроме __mirror) и теги
-          git push github --force "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
+          git push github --force "+refs/heads/*:refs/heads/*" "^refs/heads/__mirror" "+refs/tags/*:refs/tags/*"
+
