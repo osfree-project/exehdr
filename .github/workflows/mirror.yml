@@ -21,7 +21,7 @@ jobs:
 
       - name: Clone, strip large files and push
         run: |
-          git clone --mirror https://ddns.net repo
+          git clone --mirror https://greenenet.ddns.net/os2project/exehdr/ repo
           cd repo
 
           # Удаляем все файлы больше 100 МБ из истории
