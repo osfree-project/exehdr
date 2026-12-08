@@ -19,7 +19,7 @@ jobs:
       - name: Install git-filter-repo
         run: pip install git-filter-repo
 
-       - name: Clone, strip large files and push
+      - name: Clone, strip large files and push
         run: |
           git clone --mirror https://greenenet.ddns.net/os2project/exehdr/ repo
           cd repo
