@@ -19,7 +19,7 @@ jobs:
       - name: Install git-filter-repo
         run: pip install git-filter-repo
 
-      - name: Clone, strip large files and push
+       - name: Clone, strip large files and push
         run: |
           git clone --mirror https://greenenet.ddns.net/os2project/exehdr/ repo
           cd repo
@@ -27,6 +27,10 @@ jobs:
           # Удаляем все файлы больше 100 МБ из истории
           git filter-repo --strip-blobs-bigger-than 100M --force
           
-          # Защищаем ветку __mirror от перезаписи при пуше
+          # На всякий случай удаляем ветку __mirror из локального клона, если она вдруг появится в источнике
+          git branch -D __mirror 2>/dev/null || true
+          
           git remote add github https://x-access-token:${{ secrets.GITHUB_TOKEN }}@https://github.com{{ github.repository }}.git
-          git push github --prune --force "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
+          
+          # Пушим все ветки (кроме __mirror) и теги
+          git push github --force "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
